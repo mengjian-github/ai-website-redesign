@@ -1,74 +1,139 @@
-import { payment } from './billing.mjs';
-import config from '../lib/site-config.json';
-const enc=new TextEncoder();
-export const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
-export const secret=()=>b64(crypto.getRandomValues(new Uint8Array(32)));
-export const hash=async s=>b64(await crypto.subtle.digest('SHA-256',enc.encode(s)));
-export const now=()=>Math.floor(Date.now()/1000);
-export const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
-export const go=(location,cookie)=>new Response(null,{status:302,headers:{location,'Cache-Control':'no-store',...(cookie?{'Set-Cookie':cookie}:{})}});
-const bake=(key,value,age)=>`${key}=${value}; Max-Age=${age}; Path=/; HttpOnly; Secure; SameSite=Lax`;
-const read=(r,key)=>r.headers.get('cookie')?.split(/;\s*/).find(x=>x.startsWith(key+'='))?.slice(key.length+1)||'';
-const fail=(error,status=400)=>json({error},status);
-export async function event(db,{name,path,props,sid},server=false){
- if(!/^[a-z][a-z0-9_]{1,39}$/.test(name||'')||(!server&&['purchase','refund','checkout_started'].includes(name)))return fail('invalid_event');
- const session=config.runtimePrivacy.analytics==='session' && typeof sid==='string' && /^[a-zA-Z0-9_-]{8,100}$/.test(sid);
- const safe={};
- for(const [k,v] of Object.entries(props||{}).slice(0,32)){
-  if(!/^(retry|probe|where|reason|moment|offer|variant|tier|plan|product|amount_usd|currency|experiment|operation|capability|tool|format|duration|error|code|source|action|value|funnel|funnel_id|attempt_id|checkout_ref)$/.test(k)||(!session&&['attempt_id','checkout_ref'].includes(k)))continue;
-  if(['number','boolean'].includes(typeof v)||typeof v==='string'&&/^[\w .:/-]{1,96}$/.test(v))safe[k]=v;
- }
- const route=typeof path==='string'&&/^\/[a-zA-Z0-9_/-]*$/.test(path)?path.slice(0,200):'/';
- await db.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind('evt_'+crypto.randomUUID().replaceAll('-','').slice(0,16),name,route,JSON.stringify(safe),new Date().toISOString(),session?sid:'').run();return json({ok:true});
+import { ensureAllowance } from "./allowance.mjs";
+import { beginCheckout, beginPortal, paymentStatus, paymentWebhook } from "./billing.mjs";
+import { activePlan, allowanceFor, b64, canonicalTier, cookie, cookies, currentUser, directionsFor, hash, hmac, json, page, paymentKey, randomToken, wantsHtml } from "./core.mjs";
+
+const secureCookie = request => new URL(request.url).protocol === "https:";
+const safeNext = value => typeof value === "string" && value.startsWith("/") && !value.startsWith("//") ? value : "/";
+const sessionHint = (value, age, secure) => cookie("shipsite_session_hint", value, age, secure, false);
+
+async function googleStart(request, env) {
+  const url = new URL(request.url);
+  const next = safeNext(url.searchParams.get("next") || url.searchParams.get("returnTo"));
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+    if (wantsHtml(request)) return Response.redirect(`${url.origin}/api/auth/google/callback?error=auth_not_configured`, 302);
+    return json({ error: "auth_not_configured", message: "Google sign-in is not connected. The free editor needs no account." }, 409);
+  }
+  const state = randomToken(), browserState = randomToken(), verifier = randomToken(), nonce = randomToken();
+  const challenge = b64(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
+  await env.DB.prepare("INSERT INTO auth_states(state_hash,cookie_hash,verifier,nonce,next_path,expires_at) VALUES(?,?,?,?,?,?)").bind(await hash(state), await hash(browserState), verifier, nonce, next, Date.now() + 600000).run();
+  const target = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  target.search = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: `${url.origin}/api/auth/google/callback`, response_type: "code", scope: "openid email profile", state, nonce, code_challenge: challenge, code_challenge_method: "S256" });
+  return new Response(null, { status: 303, headers: { location: target.href, "set-cookie": cookie("__oauth", browserState, 600, secureCookie(request)) } });
 }
-async function login(r,env,url,ready){
- const db=env.DB,params=url.searchParams,redirect_uri=url.origin+'/api/auth/google/callback',bad=()=>go('/?sign_in=google_auth_failed',bake('oauth','',0));
- if(!ready)return go('/?sign_in=google_auth_not_configured');
- if(url.pathname.endsWith('/start')){
-  const next=params.get('next')||params.get('returnTo')||'/',state=secret(),cookie=secret(),verifier=secret(),nonce=secret();
-  const target=/^\/(?!\/)[a-zA-Z0-9_/?&=.-]*$/.test(next)?next:'/';
-  await db.prepare('INSERT INTO auth_states VALUES(?,?,?,?,?,?)').bind(await hash(state),await hash(cookie),verifier,nonce,target,now()+600).run();
-  return go('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,redirect_uri,scope:'openid email',response_type:'code',state,nonce,code_challenge:await hash(verifier),code_challenge_method:'S256'}),bake('oauth',cookie,600));
- }
- const saved=await db.prepare('DELETE FROM auth_states WHERE state_hash=? AND cookie_hash=? AND expires_at>? RETURNING *').bind(await hash(params.get('state')||''),await hash(read(r,'oauth')),now()).first();
- if(!saved||!params.get('code'))return bad();
- try{
- const token=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,redirect_uri,code:params.get('code'),code_verifier:saved.verifier,grant_type:'authorization_code'})}).then(res=>res.json());
- // ID token is received directly from Google's authenticated TLS token endpoint, never from the browser.
- const payload=JSON.parse(atob(token.id_token.split('.')[1].replaceAll('-','+').replaceAll('_','/')));
- if(!payload.sub||!payload.email||payload.email_verified!==true||payload.aud!==env.GOOGLE_CLIENT_ID||!['accounts.google.com','https://accounts.google.com'].includes(payload.iss)||payload.nonce!==saved.nonce||!(payload.exp>now()))return bad();
- const user=await db.prepare('INSERT INTO users(id,google_sub,email,created_at) VALUES(?,?,?,?) ON CONFLICT(google_sub) DO UPDATE SET email=excluded.email RETURNING id').bind(crypto.randomUUID(),payload.sub,payload.email,now()).first();
- const key=secret(),ttl=30*86400;
- await db.prepare('INSERT INTO sessions VALUES(?,?,?,?)').bind(await hash(key),user.id,'session',now()+ttl).run();
- return go(saved.next_path,bake('shipsite_session',key,ttl));
- }catch{return bad()}
+
+async function googleCallback(request, env) {
+  const url = new URL(request.url), error = url.searchParams.get("error");
+  if (error) return page("Sign-in is not available", "Google sign-in has not been connected for this site. You can still use every free editor feature without an account.");
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return wantsHtml(request) ? page("Sign-in is not available", "Google sign-in is not connected. The free editor remains available without an account.", 409) : json({ error: "auth_not_configured" }, 409);
+  const state = url.searchParams.get("state"), code = url.searchParams.get("code"), saved = cookies(request).__oauth;
+  if (!state || !code || !saved) return json({ error: "invalid_state" }, 409);
+  const row = await env.DB.prepare("SELECT * FROM auth_states WHERE state_hash=? AND cookie_hash=? AND expires_at>?").bind(await hash(state), await hash(saved), Date.now()).first();
+  if (!row) return json({ error: "invalid_state" }, 409);
+  await env.DB.prepare("DELETE FROM auth_states WHERE state_hash=?").bind(await hash(state)).run();
+  try {
+    const tokenResponse = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: `${url.origin}/api/auth/google/callback`, grant_type: "authorization_code", code_verifier: row.verifier }) });
+    if (!tokenResponse.ok) return json({ error: "token_exchange_failed" }, 409);
+    const tokens = await tokenResponse.json();
+    const profileResponse = await fetch("https://openidconnect.googleapis.com/v1/userinfo", { headers: { authorization: `Bearer ${tokens.access_token}` } });
+    if (!profileResponse.ok) return json({ error: "profile_failed" }, 409);
+    const profile = await profileResponse.json();
+    if (!profile.sub || !profile.email) return json({ error: "profile_incomplete" }, 409);
+    const existing = await env.DB.prepare("SELECT id FROM users WHERE google_sub=?").bind(profile.sub).first();
+    const id = existing?.id || `google:${profile.sub}`;
+    await env.DB.prepare("INSERT INTO users(id,google_sub,email,name,picture,created_at) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET email=excluded.email,name=excluded.name,picture=excluded.picture").bind(id, profile.sub, profile.email, profile.name || null, profile.picture || null, Date.now()).run();
+    const token = randomToken(), expires = Date.now() + 30 * 86400000;
+    await env.DB.prepare("INSERT INTO sessions(token_hash,user_id,kind,expires_at) VALUES(?,?,'session',?)").bind(await hash(token), id, expires).run();
+    const secure = secureCookie(request);
+    return new Response(null, { status: 303, headers: { location: safeNext(row.next_path), "set-cookie": [cookie("__session", token, 2592000, secure), sessionHint("1", 2592000, secure), cookie("__oauth", "", 0, secure)] } });
+  } catch { return json({ error: "oauth_failed" }, 409); }
 }
-export async function api(r,env){
- const url=new URL(r.url),p=url.pathname,db=env.DB,ready=!!(env.GOOGLE_CLIENT_ID&&env.GOOGLE_CLIENT_SECRET);
- const post=['/api/auth/logout','/api/pay/webhook','/api/_site/contact','/api/_site/events'].includes(p);
- if(r.method!==(post?'POST':'GET'))return fail('method_not_allowed',405);
- if(post&&p!='/api/pay/webhook'&&r.headers.get('origin')&&r.headers.get('origin')!==url.origin)return fail('invalid_origin',403);
- if(p.startsWith('/api/_site/')){
-  if(Number(r.headers.get('content-length'))>24000)return fail('body_too_large',413);
-  const data=await r.json().catch(()=>null);if(!data)return fail('invalid_json');
-  if(p.endsWith('/events'))return event(db,data);
-  const {email,message,name='',subject=''}=data;
-  if(typeof email!=='string'||!/^\S+@[^@\s]+\.[^@\s]+$/.test(email)||email.length>254)return fail('invalid_email');
-  if(typeof message!=='string'||!message.trim()||message.length>4000||typeof name!=='string'||name.length>100||typeof subject!=='string'||subject.length>150)return fail('invalid_message');
-  const t=Math.floor(now()/600)*600;
-  const bucket=await hash('contact:'+t+':'+r.headers.get('CF-Connecting-IP'));
-  const count=await db.prepare('INSERT INTO rate_limits VALUES(?,?,1,?) ON CONFLICT(bucket_hash,window_start) DO UPDATE SET hits=hits+1 RETURNING hits').bind(bucket,t,t+600).first();
-  if(count.hits>12)return fail('rate_limited',429);
-  await db.prepare('INSERT OR IGNORE INTO shipsite_contact_messages(id,request_key,email,name,subject,message,created_at) VALUES(?,?,?,?,?,?,?)').bind(crypto.randomUUID(),await hash(r.headers.get('Idempotency-Key')||crypto.randomUUID()),email,name,subject,message.trim(),now()).run();return json({ok:true});
- }
- if(p==='/api/auth/config')return json({sign_in_ready:ready});
- if(['/api/auth/google/start','/api/auth/google/callback'].includes(p))return login(r,env,url,ready);
- const key=await hash(read(r,'shipsite_session'));
- if(p==='/api/auth/logout'){
-  await db.prepare('DELETE FROM sessions WHERE token_hash=?').bind(key).run();const response=json({ok:true});response.headers.set('Set-Cookie',bake('shipsite_session','',0));return response;
- }
- const user=await db.prepare('SELECT users.* FROM users JOIN sessions ON sessions.user_id=users.id WHERE token_hash=? AND expires_at>?').bind(key,now()).first();
- if(p==='/api/auth/me')return json({user:user?{id:user.id,email:user.email}:null});
- if(p.startsWith('/api/pay/'))return payment(r,env,user,url,ready);
- return fail('not_found',404);
+
+async function me(request, env) {
+  const user = await currentUser(request, env);
+  if (!user) return json({ signedIn: false, user: null, plan: "free", subscription: false }, 401);
+  const plan = await activePlan(env, user.id), tier = canonicalTier(plan?.tier || "free");
+  return json({ signedIn: true, user: { email: user.email, name: user.name || null, picture: user.picture || null }, plan: tier, subscription: Boolean(plan), tier: plan?.tier || "free", entitlement: { enhancedExportsPerMonth: allowanceFor(tier), directionsPerReport: directionsFor(tier), paidUntil: plan?.paid_until || null } });
+}
+
+async function logout(request, env) {
+  const token = cookies(request).__session;
+  if (token) await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(await hash(token)).run();
+  const secure = secureCookie(request), headers = { "set-cookie": [cookie("__session", "", 0, secure), sessionHint("", 0, secure)] };
+  if (request.headers.get("x-requested-with") === "fetch" || !wantsHtml(request)) return json({ ok: true }, 200, headers);
+  return new Response(null, { status: 303, headers: { ...headers, location: "/" } });
+}
+
+function contactProblem(body) {
+  if (body.website || body.attachment || body.attachments) return "Attachments are not accepted.";
+  const email = String(body.email || "").trim(), message = String(body.message || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) return "Enter a valid email address.";
+  if (message.length < 10 || message.length > 5000) return "Write a message between 10 and 5000 characters.";
+  for (const field of ["name", "subject", "pageUrl", "clientRequestId"]) if (String(body[field] || "").length > 500) return "One of the fields is too long.";
+  return "";
+}
+async function contact(request, env) {
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_json" }, 400);
+  const problem = contactProblem(body);
+  if (problem) return json({ error: "validation", message: problem }, 400);
+  const ip = request.headers.get("cf-connecting-ip") || "unknown", bucket = await hash(`contact|${ip}`), now = Date.now(), windowStart = Math.floor(now / 3600000) * 3600000;
+  await env.DB.prepare("INSERT INTO rate_limits(bucket_hash,window_start,hits,expires_at) VALUES(?,?,1,?) ON CONFLICT(bucket_hash,window_start) DO UPDATE SET hits=hits+1").bind(bucket, windowStart, windowStart + 3700000).run();
+  const hits = await env.DB.prepare("SELECT hits FROM rate_limits WHERE bucket_hash=? AND window_start=?").bind(bucket, windowStart).first();
+  if (Number(hits?.hits || 0) > 5) return json({ error: "rate_limited", message: "Too many messages. Try again later." }, 429);
+  const email = String(body.email).trim(), message = String(body.message).trim(), day = new Date(now).toISOString().slice(0, 10);
+  const requestKey = await hash(`${ip}|${email}|${message}|${day}`), id = requestKey.slice(0, 40);
+  const inserted = await env.DB.prepare("INSERT OR IGNORE INTO shipsite_contact_messages(id,request_key,created_at,ip,email,name,subject,message,page_url,metadata_json) VALUES(?,?,?,?,?,?,?,?,?,?)").bind(id, requestKey, now, ip, email, String(body.name || "").slice(0, 200), String(body.subject || "").slice(0, 200), message, String(body.pageUrl || "").slice(0, 500), JSON.stringify({ clientRequestId: String(body.clientRequestId || "").slice(0, 200) })).run();
+  return json({ stored: true, duplicate: !inserted.meta.changes, id, message: "Your message was stored. Expect a reply at the email you provided." });
+}
+
+const eventNames = new Set(["page_view", "task_start", "task_complete", "task_error", "export", "paywall_shown", "cta_click", "price_view", "first_paid_use", "checkout_completed", "checkout_expired"]);
+async function event(request, env) {
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object" || !eventNames.has(body.name)) return json({ error: "invalid_event" }, 400);
+  const path = String(body.path || "").slice(0, 500);
+  if (!path.startsWith("/")) return json({ error: "invalid_path" }, 400);
+  const aggregate = !body.sid, allowed = ["capability", "operation", "state", "reason", "retry", "probe", "format", "where", "moment", "offer", "tier", "variant", "experiment"];
+  const source = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  const props = Object.fromEntries(Object.entries(source).filter(([key]) => !["sid", "attempt_id", "checkout_reference"].includes(key) && (!aggregate || allowed.includes(key))).slice(0, 30));
+  if (JSON.stringify(props).length > 8192) return json({ error: "invalid_props" }, 400);
+  await env.DB.prepare("INSERT INTO shipsite_page_reviews(id,created_at,page_url,metadata_json) VALUES(?,?,?,?)").bind(crypto.randomUUID(), Date.now(), path, JSON.stringify({ name: body.name, props, ...(aggregate ? {} : { sid: String(body.sid).slice(0, 200) }) })).run();
+  return json({ accepted: true });
+}
+
+export async function api(request, env) {
+  const url = new URL(request.url), path = url.pathname, method = request.method;
+  if (path === "/api/health" && method === "GET") return json({ ok: true });
+  if (path === "/api/auth/config" && method === "GET") return json({ sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET), googleClientId: env.GOOGLE_CLIENT_ID || null });
+  if (path === "/api/auth/google/start" && method === "GET") return googleStart(request, env);
+  if (path === "/api/auth/google/callback" && method === "GET") return googleCallback(request, env);
+  if (path === "/api/auth/me" && method === "GET") return me(request, env);
+  if (path === "/api/auth/logout" && method === "POST") return logout(request, env);
+  if (path === "/api/_site/contact" && method === "POST") return contact(request, env);
+  if (path === "/api/_site/events" && method === "POST") return event(request, env);
+  if (path === "/api/pay/status" && method === "GET") return json(await paymentStatus(env));
+  if (path === "/api/pay/plan" && method === "GET") {
+    const user = await currentUser(request, env);
+    if (!user) return json({ signedIn: false, plan: "free", entitlement: { kind: "local_standard", enhancedExportsPerMonth: 0, directionsPerReport: 0 } });
+    const plan = await activePlan(env, user.id), tier = canonicalTier(plan?.tier || "free");
+    return json({ signedIn: true, plan: tier, tier: plan?.tier || "free", subscription: Boolean(plan), entitlement: { enhancedExportsPerMonth: allowanceFor(tier), directionsPerReport: directionsFor(tier), paidUntil: plan?.paid_until || null } });
+  }
+  if (path === "/api/pay/allowance" && method === "GET") return ensureAllowance(request, env);
+  if (path === "/api/pay/allowance-key" && method === "GET") {
+    const key = await env.DB.prepare("SELECT public_jwk FROM quota_keys WHERE active=1").first();
+    if (!key) return json({ error: "no_active_key" }, 404);
+    return json(JSON.parse(key.public_jwk));
+  }
+  if (path === "/api/pay/checkout" && method === "GET") {
+    const user = await currentUser(request, env);
+    if (!user) return Response.redirect(`${url.origin}/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`, 303);
+    try { return await beginCheckout(request, env, user); } catch (error) { return wantsHtml(request) ? page("Checkout is not available", "The secure checkout could not be opened. No payment was taken. You can keep using the complete free editor.", 503) : json({ error: error.code || "payment_not_connected" }, 503); }
+  }
+  if (path === "/api/pay/portal" && method === "GET") {
+    const user = await currentUser(request, env);
+    if (!user) return Response.redirect(`${url.origin}/api/auth/google/start?next=/api/pay/portal`, 303);
+    try { return await beginPortal(request, env, user); } catch (error) { return wantsHtml(request) ? page("Billing portal is not available", "Billing management is unavailable for this account. Contact the site with your purchase reference.", 503) : json({ error: error.code || "portal_unavailable" }, 503); }
+  }
+  if (path === "/api/pay/return" && method === "GET") return page("Checkout return", "A return to this page does not grant a paid plan. Access is enabled only after the payment provider's signed confirmation is processed. Your free editor and saved downloads remain available.");
+  if (path === "/api/pay/webhook" && method === "POST") return paymentWebhook(request, env);
+  return json({ error: "not_found" }, 404);
 }

@@ -1,46 +1,50 @@
-import {now,json,b64,hash} from './api.mjs';
-const enc = new TextEncoder();
-function monthWindow(anchor, time) {
- const start = new Date(anchor*1000), today = new Date(time*1000);
- let offset = (today.getUTCFullYear()-start.getUTCFullYear())*12 + today.getUTCMonth()-start.getUTCMonth();
- function edge(n) {
-  const d = new Date(start);
-  d.setUTCMonth(start.getUTCMonth()+n+1,0);
-  d.setUTCDate(Math.min(d.getUTCDate(),start.getUTCDate()));
-  return d.getTime()/1000;
- }
- if(edge(offset)>time)offset--;
- return [edge(offset),edge(offset+1)];
+import { activePlan, allowanceFor, b64, canonicalTier, currentUser, directionsFor, json, randomToken } from "./core.mjs";
+
+export async function makeToken(env, userId, browser, periodStart, expiresAt, amount, kid, privateJwk) {
+  const key = await crypto.subtle.importKey("jwk", JSON.parse(privateJwk), { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const payload = { sub: userId, browser_hash: browser, period_start: periodStart, exp: Math.floor(expiresAt / 1000), amount, kid };
+  const encoded = b64(new TextEncoder().encode(JSON.stringify(payload)));
+  const signature = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(encoded));
+  return `${encoded}.${b64(signature)}`;
 }
-const limits = (n,d)=>({enhanced_exports_per_month:n,directions_per_report:d});
-export async function allowance(r,db,user,url) {
- const claim=url.searchParams.get('claim')==='1', browser=r.headers.get('X-Browser-Id');
- if(claim){
-  if((r.headers.get('Origin')||url.origin)!==url.origin||r.headers.get('Sec-Fetch-Site')!=='same-origin'||!['purchase','restore'].includes(r.headers.get('X-Claim-Intent')))return json({error:'invalid_claim_origin'},403);
-  if(!/^[A-Za-z0-9_-]{43}$/.test(browser||''))return json({error:'invalid_browser_id'},400);
- }
- const t=now();
- const plan=user && await db.prepare("SELECT * FROM plans WHERE user_id=? AND paid_until>? AND refunded_at IS NULL AND status IN ('active','canceling','cancelled','canceled')").bind(user.id,t).first();
- if(!plan)return json({tier:'free',limits:limits(0,0),period_end:null,renewal_at:null,unallocated:0,grant:null});
- const [start,end]=monthWindow(plan.anchor_at,t), exp=Math.min(end,plan.paid_until);
- const studio=plan.tier.startsWith('studio'), count=studio?80:20, directions=studio?3:1;
- let grant=null;
- if(claim){
-  const digest=await hash(browser);
-  const k=await db.prepare('SELECT kid FROM quota_keys WHERE active=1').first();
-  if(!k)return json({error:'quota_unavailable'},503);
-  await db.prepare(`INSERT OR IGNORE INTO quota_batches(id,user_id,period_start,expires_at,browser_hash,tier,amount,directions,kid,issued_at)
-   SELECT ?,?,?,?,?,?,remaining,?,?,? FROM (SELECT ?-COALESCE(SUM(amount),0) AS remaining FROM quota_batches WHERE user_id=? AND period_start=?) WHERE remaining>0 AND EXISTS (SELECT 1 FROM plans WHERE user_id=? AND refunded_at IS NULL AND paid_until>? AND tier=?)`)
-   .bind(crypto.randomUUID(),user.id,start,exp,digest,plan.tier,directions,k.kid,t,count,user.id,start,user.id,t,plan.tier).run();
-  const batch=await db.prepare('SELECT b.*,k.private_jwk FROM quota_batches b JOIN quota_keys k USING(kid) WHERE user_id=? AND period_start=? AND browser_hash=? AND expires_at>?').bind(user.id,start,digest,t).first();
-  if(batch){
-   const {kid}=batch;
-   const key=await crypto.subtle.importKey('jwk',JSON.parse(batch.private_jwk),{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
-   const claims={sub:user.id,browser_hash:digest,batch_id:batch.id,tier:batch.tier,count:batch.amount,directions:batch.directions,period_start:start,exp:batch.expires_at,kid};
-   const payload=[{alg:'ES256',kid},claims].map(v=>b64(enc.encode(JSON.stringify(v)))).join('.');
-   grant=payload+'.'+b64(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,enc.encode(payload)));
+
+async function signingKey(env) {
+  let key = await env.DB.prepare("SELECT * FROM quota_keys WHERE active=1").first();
+  if (key) return key;
+  const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  const privateJwk = JSON.stringify(await crypto.subtle.exportKey("jwk", pair.privateKey));
+  const publicJwk = JSON.stringify(await crypto.subtle.exportKey("jwk", pair.publicKey));
+  const kid = randomToken().slice(0, 24), now = Date.now();
+  await env.DB.prepare("INSERT INTO quota_keys(kid,private_jwk,public_jwk,active,created_at) VALUES(?,?,?,1,?)").bind(kid, privateJwk, publicJwk, now).run();
+  key = await env.DB.prepare("SELECT * FROM quota_keys WHERE kid=?").bind(kid).first();
+  return key;
+}
+
+export async function ensureAllowance(request, env) {
+  const user = await currentUser(request, env);
+  if (!user) return json({ error: "authentication_required" }, 401);
+  const plan = await activePlan(env, user.id);
+  const tier = canonicalTier(plan?.tier || "free");
+  const url = new URL(request.url), browser = url.searchParams.get("browser") || "";
+  if (!/^[A-Za-z0-9_-]{16,200}$/.test(browser)) return json({ error: "invalid_browser" }, 400);
+  if (!plan) return json({ tier: "free", directions: 0, amount: 0, remaining: 0, token: null, publicKey: null });
+  const now = new Date(), period = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+  const next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
+  const periodStart = period.getTime();
+  const expiresAt = Math.min(next.getTime(), Number(plan.paid_until));
+  const existing = await env.DB.prepare("SELECT * FROM quota_batches WHERE user_id=? AND period_start=? AND browser_hash=?").bind(user.id, periodStart, browser).first();
+  let batch = existing;
+  if (!batch) {
+    const assigned = await env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM quota_batches WHERE user_id=? AND period_start=?").bind(user.id, periodStart).first();
+    const remaining = Math.max(0, allowanceFor(tier) - Number(assigned?.total || 0));
+    if (remaining < 1) return json({ error: "allowance_exhausted", tier, directions: directionsFor(tier), amount: 0, remaining: 0 }, 409);
+    const id = randomToken().slice(0, 32), key = await signingKey(env), issuedAt = Date.now();
+    await env.DB.prepare("INSERT OR IGNORE INTO quota_batches(id,user_id,period_start,expires_at,browser_hash,tier,amount,directions,kid,issued_at) VALUES(?,?,?,?,?,?,?,?,?,?)").bind(id, user.id, periodStart, expiresAt, browser, tier, remaining, directionsFor(tier), key.kid, issuedAt).run();
+    batch = await env.DB.prepare("SELECT * FROM quota_batches WHERE user_id=? AND period_start=? AND browser_hash=?").bind(user.id, periodStart, browser).first();
   }
- }
- const {allocated}=await db.prepare('SELECT COALESCE(SUM(amount),0) AS allocated FROM quota_batches WHERE user_id=? AND period_start=?').bind(user.id,start).first();
- return json({tier:plan.tier,limits:limits(count,directions),period_end:exp,renewal_at:plan.renewal_at,unallocated:Math.max(0,count-allocated),grant});
+  if (!batch) return json({ error: "allowance_unavailable" }, 409);
+  const key = await env.DB.prepare("SELECT * FROM quota_keys WHERE kid=?").bind(batch.kid).first();
+  if (!key?.private_jwk) return json({ error: "signing_key_unavailable" }, 503);
+  const token = await makeToken(env, user.id, browser, periodStart, Number(batch.expires_at), Number(batch.amount), batch.kid, key.private_jwk);
+  return json({ tier: batch.tier, directions: batch.directions, amount: batch.amount, remaining: batch.amount, periodStart, expiresAt: batch.expires_at, token, publicKey: JSON.parse(key.public_jwk) });
 }

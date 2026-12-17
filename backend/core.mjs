@@ -1,0 +1,37 @@
+const enc = new TextEncoder();
+export const json = (value, status = 200, headers = {}) => new Response(JSON.stringify(value), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff", ...headers } });
+export const wantsHtml = request => (request.headers.get("accept") || "").includes("text/html");
+const escape = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+export const page = (title, body, status = 200, action = "Return to the free editor", href = "/") => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${escape(title)} — AI Website Redesign</title><style>body{font:17px/1.65 system-ui,sans-serif;max-width:680px;margin:8vh auto;padding:24px;color:#11263a;background:#f4f8fa}main{background:#fff;padding:36px;border-radius:18px}a{display:inline-block;background:#087ca7;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none}</style></head><body><main><h1>${escape(title)}</h1><p>${escape(body)}</p><a href="${escape(href)}">${escape(action)}</a></main></body></html>`, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
+export const b64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+export async function hmac(value, secret) { const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]); return b64(await crypto.subtle.sign("HMAC", key, enc.encode(value))); }
+export async function hash(value) { return b64(await crypto.subtle.digest("SHA-256", enc.encode(String(value)))); }
+export const randomToken = () => b64(crypto.getRandomValues(new Uint8Array(32)));
+export function cookies(request) { const result = {}; for (const part of (request.headers.get("cookie") || "").split(";")) { const at = part.indexOf("="); if (at < 0) continue; try { result[part.slice(0, at).trim()] = decodeURIComponent(part.slice(at + 1).trim()); } catch { /* Ignore malformed cookies. */ } } return result; }
+export function cookie(name, value, maxAge, secure = true, httpOnly = true) { return `${name}=${encodeURIComponent(value)}; Path=/; ${httpOnly ? "HttpOnly; " : ""}SameSite=Lax; Max-Age=${maxAge}${secure ? "; Secure" : ""}`; }
+export async function currentUser(request, env, kind = "session") {
+  const token = cookies(request)[kind === "buyer" ? "__buyer" : "__session"];
+  if (!token || !env.DB) return null;
+  const tokenHash = await hash(token);
+  return env.DB.prepare("SELECT u.id,u.email,u.customer_id,s.kind,s.expires_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.kind=? AND s.expires_at>?").bind(tokenHash, kind, Date.now()).first();
+}
+export async function activePlan(env, userId) {
+  if (!userId) return null;
+  return env.DB.prepare("SELECT * FROM plans WHERE user_id=? AND refunded_at IS NULL AND paid_until>? AND status IN ('active','trialing','past_due')").bind(userId, Date.now()).first();
+}
+export const canonicalTier = tier => String(tier || "").replace(/-year$/, "");
+export const allowanceFor = tier => canonicalTier(tier) === "studio" ? 80 : canonicalTier(tier) === "pro" ? 20 : 0;
+export const directionsFor = tier => canonicalTier(tier) === "studio" ? 3 : canonicalTier(tier) === "pro" ? 1 : 0;
+export function paymentKey(env) { return env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY; }
+export function priceCatalog(env) { return env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test"; }
+export async function stripe(env, path, options = {}) {
+  const key = paymentKey(env);
+  if (!key) throw Object.assign(new Error("Payment credentials are not configured."), { code: "payment_not_configured" });
+  const headers = { authorization: `Bearer ${key}`, ...(options.headers || {}) };
+  if (options.body) headers["content-type"] = "application/x-www-form-urlencoded";
+  const response = await fetch(`https://api.stripe.com/v1/${path}`, { method: options.method || "GET", headers, body: options.body });
+  const data = await response.json();
+  if (!response.ok) throw Object.assign(new Error(data?.error?.message || "Stripe request failed."), { code: data?.error?.code || "stripe_error", status: response.status });
+  return data;
+}
+export const form = values => { const body = new URLSearchParams(); for (const [key, value] of Object.entries(values)) if (value !== undefined && value !== null && value !== "") body.set(key, String(value)); return body; };

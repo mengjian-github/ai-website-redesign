@@ -6,555 +6,302 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "AI Website Redesign | Free Screenshot Editor",
-    "description": "AI Website Redesign is a free browser editor for reviewing a webpage screenshot. Check contrast, build a responsive draft, and download your work.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Editor",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "6bec174e052acf9d226f0946519d0cad0bb1adb311b1a5ddc464620d94b43d60",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:bd655671d84d3707d5657988fd21eca01f56332a64848f291264f5781ad7b783",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "AI Website Redesign Privacy",
-    "description": "Find out what stays in your browser and what you share when you contact the site or pay for a plan.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "98792b6753f809b05002e92d5b56a13a43811345fdd362e825c7e7785a64e077",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:d725258617959a6a22d33e0a9a00680914afaae07c385594247552f9e12f92cd",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "AI Website Redesign Contact",
-    "description": "Write to the site owner about editor results, feature requests, billing or privacy.",
-    "index": false,
-    "canonical": "/https://aiwebsiteredesign.net/contact/",
-    "navLabel": "AI Website Redesign Contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b34a2c8dbeada7f1024e9bce7cb9e17c4059f76faa81b5730845444446a5f156",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:8db98c4c62613bb2f35659d4b4d86b0863e6021f4b579f11201be1f68c584f88",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "AI Website Redesign Pricing",
-    "description": "Compare free editing, Review Pro and Studio for enhanced redesign reports.",
-    "index": false,
-    "canonical": "/https://aiwebsiteredesign.net/pricing/",
-    "navLabel": "AI Website Redesign Pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "0d3e81059dcb8cdd89349d24cefc43114e82164f6e9aaf154f45cd496af69ec6",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:2e5db1702eb199e3c2023cfe2b5274714d23843dd26d900f9b4a63eefa574989",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "AI Website Redesign Terms",
-    "description": "Read the terms for using screenshots, reviewing mockups and buying a subscription.",
-    "index": false,
-    "canonical": "/https://aiwebsiteredesign.net/terms/",
-    "navLabel": "AI Website Redesign Terms",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "fd4473405d7a9b377b10bb5f19f418ff316f7e6f8e77f59fa0ac8022cef3c17f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b37fd004dd877f0a7bd602ccb1216832767e4b591eb58fcba8c1f975e7ccabb2",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "AI Website Redesign Cookies",
-    "description": "Understand how browser storage differs from your downloaded editor files and where to find checkout privacy information.",
-    "index": false,
-    "canonical": "/https://aiwebsiteredesign.net/cookies/",
-    "navLabel": "AI Website Redesign Cookies",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e89da5515e9b9a490391cf3f675fce667d148326e32133d733f070fe93d15bf8",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:8793759bd85b68a6c55188457b95af80f6622f4ba832567e2fc56aa993223f8f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "AI Website Redesign Refund Policy",
-    "description": "Find out how to request a refund for a paid redesign plan and what to include.",
-    "index": false,
-    "canonical": "/https://aiwebsiteredesign.net/refund/",
-    "navLabel": "AI Website Redesign Refund Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "830910f292f6b491e0198820b26721d36131c3dc31126acae3575ccb47119437",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:bd9499fea5f6f5f3b53b1efdf5619acb8f28668709a2fd1940b21b5bab2cf0be",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Website Redesign | Free Screenshot Editor",
+      "description": "AI Website Redesign is a free browser editor for reviewing a webpage screenshot. Check contrast, build a responsive draft, and download your work.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Editor",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "6bec174e052acf9d226f0946519d0cad0bb1adb311b1a5ddc464620d94b43d60",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:bd655671d84d3707d5657988fd21eca01f56332a64848f291264f5781ad7b783",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "AI Website Redesign Privacy",
+      "description": "Find out what stays in your browser and what you share when you contact the site or pay for a plan.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "98792b6753f809b05002e92d5b56a13a43811345fdd362e825c7e7785a64e077",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d725258617959a6a22d33e0a9a00680914afaae07c385594247552f9e12f92cd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "AI Website Redesign Contact",
+      "description": "Write to the site owner about editor results, feature requests, billing or privacy.",
+      "index": false,
+      "canonical": "/https://aiwebsiteredesign.net/contact/",
+      "navLabel": "AI Website Redesign Contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b34a2c8dbeada7f1024e9bce7cb9e17c4059f76faa81b5730845444446a5f156",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8db98c4c62613bb2f35659d4b4d86b0863e6021f4b579f11201be1f68c584f88",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Website Redesign Pricing",
+      "description": "Compare free editing, Review Pro and Studio for enhanced redesign reports.",
+      "index": false,
+      "canonical": "/https://aiwebsiteredesign.net/pricing/",
+      "navLabel": "AI Website Redesign Pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "0d3e81059dcb8cdd89349d24cefc43114e82164f6e9aaf154f45cd496af69ec6",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:2e5db1702eb199e3c2023cfe2b5274714d23843dd26d900f9b4a63eefa574989",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "AI Website Redesign Terms",
+      "description": "Read the terms for using screenshots, reviewing mockups and buying a subscription.",
+      "index": false,
+      "canonical": "/https://aiwebsiteredesign.net/terms/",
+      "navLabel": "AI Website Redesign Terms",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "fd4473405d7a9b377b10bb5f19f418ff316f7e6f8e77f59fa0ac8022cef3c17f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b37fd004dd877f0a7bd602ccb1216832767e4b591eb58fcba8c1f975e7ccabb2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "AI Website Redesign Cookies",
+      "description": "Understand how browser storage differs from your downloaded editor files and where to find checkout privacy information.",
+      "index": false,
+      "canonical": "/https://aiwebsiteredesign.net/cookies/",
+      "navLabel": "AI Website Redesign Cookies",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e89da5515e9b9a490391cf3f675fce667d148326e32133d733f070fe93d15bf8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8793759bd85b68a6c55188457b95af80f6622f4ba832567e2fc56aa993223f8f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "AI Website Redesign Refund Policy",
+      "description": "Find out how to request a refund for a paid redesign plan and what to include.",
+      "index": false,
+      "canonical": "/https://aiwebsiteredesign.net/refund/",
+      "navLabel": "AI Website Redesign Refund Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "830910f292f6b491e0198820b26721d36131c3dc31126acae3575ccb47119437",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:bd9499fea5f6f5f3b53b1efdf5619acb8f28668709a2fd1940b21b5bab2cf0be",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    }
+  ],
   "nav": [
-  {
-    "label": "Editor",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Editor",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#42d3ea",
-  "surface": "#ffffff",
-  "text": "#092737",
-  "accent": "#003f59",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [
-    "",
-    ""
-  ],
-  "typeScale": 1.25,
-  "headingWeight": 750,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#42d3ea",
     "surface": "#ffffff",
     "text": "#092737",
     "accent": "#003f59",
-    "secondary": "#eaf7f9",
-    "gradient": {
-      "angle": 195,
-      "from": "#3ac1d9",
-      "to": "#2ea7bf"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "",
+      ""
+    ],
+    "typeScale": 1.25,
+    "headingWeight": 750,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#42d3ea",
+      "surface": "#ffffff",
+      "text": "#092737",
+      "accent": "#003f59",
+      "secondary": "#eaf7f9",
+      "gradient": {
+        "angle": 195,
+        "from": "#3ac1d9",
+        "to": "#2ea7bf"
+      },
+      "font": "'Public Sans', sans-serif",
+      "headingFont": "'Schibsted Grotesk', sans-serif"
     },
-    "font": "'Public Sans', sans-serif",
-    "headingFont": "'Schibsted Grotesk', sans-serif"
-  },
-  "variantDefaults": {
-    "primary": "",
-    "secondary": "",
-    "upload": "",
-    "input": "",
-    "select": "",
-    "slider": "",
-    "actions": "",
-    "cards": "",
-    "table": "",
-    "faq": "",
-    "plans": "",
-    "tool": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1,
-      "section": 0.9
+    "variantDefaults": {
+      "primary": "",
+      "secondary": "",
+      "upload": "",
+      "input": "",
+      "select": "",
+      "slider": "",
+      "actions": "",
+      "cards": "",
+      "table": "",
+      "faq": "",
+      "plans": "",
+      "tool": ""
     },
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 1,
-      "ease": "ease-out"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Measure a color pair",
-    "lede": "Build a responsive mockup with local components, then compare before and after."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 0.9
       },
-      {
-        "type": "group",
-        "variant": "青蓝选区底上的整面输入转双点并看",
-        "children": [
-          {
-            "type": "hero"
-          },
-          {
-            "type": "tool",
-            "variant": "取样角只在输入后落到原图，测得的两色紧贴比值，新版独立重排",
-            "capability": "redesign"
-          },
-          {
-            "type": "prose",
-            "variant": "工具下的冻结短答"
-          }
-        ]
-      },
-      {
-        "type": "stack",
-        "variant": "从截图到可交付决定",
-        "children": [
-          {
-            "type": "cards",
-            "source": "prepare"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "steps",
-                "source": "measure",
-                "span": 7
-              },
-              {
-                "type": "aside",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "measure"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "steps",
-            "source": "edit-and-compare"
-          },
-          {
-            "type": "dataGrid",
-            "source": "downloads-and-limits"
-          },
-          {
-            "type": "steps",
-            "source": "review"
-          },
-          {
-            "type": "prose",
-            "source": "fit"
-          }
-        ]
-      },
-      {
-        "type": "faq"
-      },
-      {
-        "type": "actions",
-        "source": "return-to-editor"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 1,
+        "ease": "ease-out"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "compare",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "trust"
-        },
-        {
-          "type": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Measure a color pair",
+      "lede": "Build a responsive mockup with local components, then compare before and after."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "真实联系表单 data-shipsite-contact 和发送状态"
-        },
-        {
-          "type": "prose",
-          "source": "editor"
-        },
-        {
-          "type": "prose",
-          "source": "account"
-        },
-        {
-          "type": "prose",
-          "source": "scope"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "local-work"
-        },
-        {
-          "type": "prose",
-          "source": "shared-details"
-        },
-        {
-          "type": "prose",
-          "source": "requests"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "review"
-        },
-        {
-          "type": "prose",
-          "source": "subscriptions"
-        },
-        {
-          "type": "prose",
-          "source": "independence"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "editing"
-        },
-        {
-          "type": "prose",
-          "source": "checkout"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "request"
-        },
-        {
-          "type": "prose",
-          "source": "renewal"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -637,399 +384,673 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "compare",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "真实联系表单 data-shipsite-contact 和发送状态"
+          },
+          {
+            "type": "prose",
+            "source": "editor"
+          },
+          {
+            "type": "prose",
+            "source": "account"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "local-work"
+          },
+          {
+            "type": "prose",
+            "source": "shared-details"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "review"
+          },
+          {
+            "type": "prose",
+            "source": "subscriptions"
+          },
+          {
+            "type": "prose",
+            "source": "independence"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "editing"
+          },
+          {
+            "type": "prose",
+            "source": "checkout"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "request"
+          },
+          {
+            "type": "prose",
+            "source": "renewal"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "青蓝选区底上的整面输入转双点并看",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "取样角只在输入后落到原图，测得的两色紧贴比值，新版独立重排",
+                "capability": "redesign"
+              },
+              {
+                "type": "prose",
+                "variant": "工具下的冻结短答"
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "variant": "从截图到可交付决定",
+            "children": [
+              {
+                "type": "cards",
+                "source": "prepare"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "measure",
+                    "span": 7
+                  },
+                  {
+                    "type": "aside",
+                    "span": 5,
+                    "children": [
+                      {
+                        "type": "media",
+                        "source": "measure"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "steps",
+                "source": "edit-and-compare"
+              },
+              {
+                "type": "dataGrid",
+                "source": "downloads-and-limits"
+              },
+              {
+                "type": "steps",
+                "source": "review"
+              },
+              {
+                "type": "prose",
+                "source": "fit"
+              }
+            ]
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "return-to-editor"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "redesign",
-    "title": "AI Website Redesign Editor",
-    "jtbd": "From a local screenshot or sample, extract a palette, let the user mark regions and pick color pairs to measure contrast, build an editable mockup with mobile/desktop previews, and export CSS tokens, standalone HTML and a ranked checklist.",
-    "inputs": [
-      {
-        "id": "file",
-        "kind": "file",
-        "label": "Choose a screenshot",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "1440 × 1000 PNG, JPEG or WebP, 1–4 MB",
-          "content": "webpage screenshot"
-        }
-      },
-      {
-        "id": "x",
-        "kind": "number",
-        "label": "X"
-      },
-      {
-        "id": "y",
-        "kind": "number",
-        "label": "Y"
-      },
-      {
-        "id": "w",
-        "kind": "number",
-        "label": "Width"
-      },
-      {
-        "id": "h",
-        "kind": "number",
-        "label": "Height"
-      },
-      {
-        "id": "region",
-        "kind": "text",
-        "label": "Region name"
-      },
-      {
-        "id": "fg",
-        "kind": "text",
-        "label": "Foreground pixel"
-      },
-      {
-        "id": "bg",
-        "kind": "text",
-        "label": "Background pixel"
-      },
-      {
-        "id": "use",
-        "kind": "select",
-        "label": "Text size",
-        "options": [
-          {
-            "value": "unknown",
-            "label": "Unconfirmed"
-          },
-          {
-            "value": "normal",
-            "label": "Normal"
-          },
-          {
-            "value": "large",
-            "label": "Large"
-          }
-        ]
-      },
-      {
-        "id": "heading",
-        "kind": "text",
-        "label": "Heading"
-      },
-      {
-        "id": "body",
-        "kind": "text",
-        "label": "Body"
-      },
-      {
-        "id": "ink",
-        "kind": "text",
-        "label": "Text color"
-      },
-      {
-        "id": "fill",
-        "kind": "text",
-        "label": "Background color"
-      },
-      {
-        "id": "font",
-        "kind": "select",
-        "label": "Font",
-        "options": [
-          {
-            "value": "sans",
-            "label": "Sans serif"
-          },
-          {
-            "value": "serif",
-            "label": "Serif"
-          }
-        ]
-      },
-      {
-        "id": "spacing",
-        "kind": "select",
-        "label": "Spacing",
-        "options": [
-          {
-            "value": "compact",
-            "label": "Compact"
-          },
-          {
-            "value": "roomy",
-            "label": "Roomy"
-          }
-        ]
-      },
-      {
-        "id": "layout",
-        "kind": "select",
-        "label": "Layout",
-        "options": [
-          {
-            "value": "stack",
-            "label": "Stacked"
-          },
-          {
-            "value": "split",
-            "label": "Split"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Review draft",
-      "description": "[data-palette] 展示大写十六进制候选；#fg 和 #bg 是区域内真实色值选择器，值为大写十六进制并记录坐标；[data-ratio] 为相对亮度比，整数不补零。#sample 载入原创预约页，#edit 展开编辑，#heading live 更新 [data-draft] 的真实标题；#mobile、#desktop 用 aria-pressed 表示宽度。Downloads 分别"
-    },
-    "acceptance": [
-      {
-        "id": "pixel",
-        "given": {},
-        "expect": [],
-        "actions": [
-          {
-            "do": "wait",
-            "ms": 450
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-palette]",
-            "contains": "#000000"
-          }
-        ],
-        "files": {
-          "file": {
-            "name": "pixel.png",
-            "mimeType": "image/png",
-            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
-          }
-        }
-      },
-      {
-        "id": "region",
-        "given": {},
-        "expect": [],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "file",
-            "fixture": "image-png"
-          },
-          {
-            "do": "wait",
-            "ms": 450
-          },
-          {
-            "do": "click",
-            "target": "Mark region"
-          },
-          {
-            "do": "select",
-            "target": "#fg",
-            "value": "#FFFFFF"
-          },
-          {
-            "do": "select",
-            "target": "#bg",
-            "value": "#FFFFFF"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-ratio]",
-            "contains": "1:1"
-          },
-          {
-            "do": "click",
-            "target": "Save pair to checklist"
-          },
-          {
-            "do": "click",
-            "target": "Downloads"
-          },
-          {
-            "do": "assert-count",
-            "target": "a[download='review-checklist.txt']",
-            "min": 1
-          }
-        ]
-      },
-      {
-        "id": "sample",
-        "given": {},
-        "expect": [],
-        "actions": [
-          {
-            "do": "click",
-            "target": "#sample"
-          },
-          {
-            "do": "wait",
-            "ms": 500
-          },
-          {
-            "do": "click",
-            "target": "#edit"
-          },
-          {
-            "do": "type",
-            "target": "#heading",
-            "text": "Saturday appointments"
-          },
-          {
-            "do": "click",
-            "target": "#mobile"
-          },
-          {
-            "do": "assert-attr",
-            "target": "#mobile",
-            "attr": "aria-pressed",
-            "equals": "true"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-draft]",
-            "contains": "Saturday appointments"
-          },
-          {
-            "do": "click",
-            "target": "#desktop"
-          },
-          {
-            "do": "assert-attr",
-            "target": "#desktop",
-            "attr": "aria-pressed",
-            "equals": "true"
-          },
-          {
-            "do": "click",
-            "target": "Downloads"
-          },
-          {
-            "do": "assert-count",
-            "target": "a[download='design-tokens.css'],a[download='redesign.html'],a[download='review-checklist.txt']",
-            "min": 3
-          }
-        ]
-      },
-      {
-        "id": "broken",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Choose a readable PNG, JPEG or WebP."
-          }
-        ],
-        "files": {
-          "file": {
-            "name": "broken.png",
-            "mimeType": "image/png",
-            "base64": "YmFk"
+    {
+      "id": "redesign",
+      "title": "AI Website Redesign Editor",
+      "jtbd": "From a local screenshot or sample, extract a palette, let the user mark regions and pick color pairs to measure contrast, build an editable mockup with mobile/desktop previews, and export CSS tokens, standalone HTML and a ranked checklist.",
+      "inputs": [
+        {
+          "id": "file",
+          "kind": "file",
+          "label": "Choose a screenshot",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "1440 × 1000 PNG, JPEG or WebP, 1–4 MB",
+            "content": "webpage screenshot"
           }
         },
-        "expectedState": "error"
-      }
+        {
+          "id": "x",
+          "kind": "number",
+          "label": "X"
+        },
+        {
+          "id": "y",
+          "kind": "number",
+          "label": "Y"
+        },
+        {
+          "id": "w",
+          "kind": "number",
+          "label": "Width"
+        },
+        {
+          "id": "h",
+          "kind": "number",
+          "label": "Height"
+        },
+        {
+          "id": "region",
+          "kind": "text",
+          "label": "Region name"
+        },
+        {
+          "id": "fg",
+          "kind": "text",
+          "label": "Foreground pixel"
+        },
+        {
+          "id": "bg",
+          "kind": "text",
+          "label": "Background pixel"
+        },
+        {
+          "id": "use",
+          "kind": "select",
+          "label": "Text size",
+          "options": [
+            {
+              "value": "unknown",
+              "label": "Unconfirmed"
+            },
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "large",
+              "label": "Large"
+            }
+          ]
+        },
+        {
+          "id": "heading",
+          "kind": "text",
+          "label": "Heading"
+        },
+        {
+          "id": "body",
+          "kind": "text",
+          "label": "Body"
+        },
+        {
+          "id": "ink",
+          "kind": "text",
+          "label": "Text color"
+        },
+        {
+          "id": "fill",
+          "kind": "text",
+          "label": "Background color"
+        },
+        {
+          "id": "font",
+          "kind": "select",
+          "label": "Font",
+          "options": [
+            {
+              "value": "sans",
+              "label": "Sans serif"
+            },
+            {
+              "value": "serif",
+              "label": "Serif"
+            }
+          ]
+        },
+        {
+          "id": "spacing",
+          "kind": "select",
+          "label": "Spacing",
+          "options": [
+            {
+              "value": "compact",
+              "label": "Compact"
+            },
+            {
+              "value": "roomy",
+              "label": "Roomy"
+            }
+          ]
+        },
+        {
+          "id": "layout",
+          "kind": "select",
+          "label": "Layout",
+          "options": [
+            {
+              "value": "stack",
+              "label": "Stacked"
+            },
+            {
+              "value": "split",
+              "label": "Split"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Review draft",
+        "description": "[data-palette] 展示大写十六进制候选；#fg 和 #bg 是区域内真实色值选择器，值为大写十六进制并记录坐标；[data-ratio] 为相对亮度比，整数不补零。#sample 载入原创预约页，#edit 展开编辑，#heading live 更新 [data-draft] 的真实标题；#mobile、#desktop 用 aria-pressed 表示宽度。Downloads 分别"
+      },
+      "acceptance": [
+        {
+          "id": "pixel",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "wait",
+              "ms": 450
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-palette]",
+              "contains": "#000000"
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "pixel.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+            }
+          }
+        },
+        {
+          "id": "region",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "file",
+              "fixture": "image-png"
+            },
+            {
+              "do": "wait",
+              "ms": 450
+            },
+            {
+              "do": "click",
+              "target": "Mark region"
+            },
+            {
+              "do": "select",
+              "target": "#fg",
+              "value": "#FFFFFF"
+            },
+            {
+              "do": "select",
+              "target": "#bg",
+              "value": "#FFFFFF"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-ratio]",
+              "contains": "1:1"
+            },
+            {
+              "do": "click",
+              "target": "Save pair to checklist"
+            },
+            {
+              "do": "click",
+              "target": "Downloads"
+            },
+            {
+              "do": "assert-count",
+              "target": "a[download='review-checklist.txt']",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "id": "sample",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "#sample"
+            },
+            {
+              "do": "wait",
+              "ms": 500
+            },
+            {
+              "do": "click",
+              "target": "#edit"
+            },
+            {
+              "do": "type",
+              "target": "#heading",
+              "text": "Saturday appointments"
+            },
+            {
+              "do": "click",
+              "target": "#mobile"
+            },
+            {
+              "do": "assert-attr",
+              "target": "#mobile",
+              "attr": "aria-pressed",
+              "equals": "true"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-draft]",
+              "contains": "Saturday appointments"
+            },
+            {
+              "do": "click",
+              "target": "#desktop"
+            },
+            {
+              "do": "assert-attr",
+              "target": "#desktop",
+              "attr": "aria-pressed",
+              "equals": "true"
+            },
+            {
+              "do": "click",
+              "target": "Downloads"
+            },
+            {
+              "do": "assert-count",
+              "target": "a[download='design-tokens.css'],a[download='redesign.html'],a[download='review-checklist.txt']",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "id": "broken",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Choose a readable PNG, JPEG or WebP."
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "broken.png",
+              "mimeType": "image/png",
+              "base64": "YmFk"
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Your screenshot, edits and standard downloads stay in this tab until you save files. No image upload."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "From a local screenshot or sample, extract a palette, let the user mark regions and pick color pairs to measure contrast, build an editable mockup with mobile/desktop previews, and export CSS tokens, standalone HTML and a ranked checklist."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Your screenshot, edits and standard downloads stay in this tab until you save files. No image upload."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["From a local screenshot or sample, extract a palette, let the user mark regions and pick color pairs to measure contrast, build an editable mockup with mobile/desktop previews, and export CSS tokens, standalone HTML and a ranked checklist."],"requiresAuth":true,"requiresBilling":true},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"none","requiresConsent":true},
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "none",
+    "requiresConsent": true
+  },
   "demandSelectionHash": "6482f3f1155c5054f08ae11c46087e81460093821b3c9d28c6295f7f3bfb829e",
   "assetPlan": [
-  {
-    "path": "/images/entities/enhanced-exports-per-month.svg",
-    "subject": "Enhanced exports per month",
-    "purpose": "",
-    "alt": "Enhanced exports per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Enhanced exports per month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/directions-per-enhanced-report.svg",
-    "subject": "Directions per enhanced report",
-    "purpose": "",
-    "alt": "Directions per enhanced report",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Directions per enhanced report",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/enhanced-exports-per-month.svg",
+      "subject": "Enhanced exports per month",
+      "purpose": "",
+      "alt": "Enhanced exports per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Enhanced exports per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/directions-per-enhanced-report.svg",
+      "subject": "Directions per enhanced report",
+      "purpose": "",
+      "alt": "Directions per enhanced report",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Directions per enhanced report",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#42D3EA;--text:#092737;--surface:#FFFFFF;--surface-alt:#EAF7F9;--accent:#003F59;--on-accent:#FFFFFF;--line:#477282;--radius:18px}body{background:var(--background);color:var(--text);font-family:'Public Sans',sans-serif}h1,h2,h3{font-family:'Schibsted Grotesk',sans-serif;letter-spacing:-.035em;font-weight:750}p,li{line-height:1.6;text-wrap:pretty}h1,h2,h3{text-wrap:balance}.ss-tool,.ss-section{background:var(--surface)}.ss-tool{border-radius:var(--radius)}.ss-drop{background:var(--surface-alt);border:2px dashed var(--line);border-radius:10px}.ss-drop:hover,.ss-drop.drag-over{border-color:var(--accent);background:#CBF2F8}.ss-drop.drag-over{border-style:solid}.ss-primary,.ss-secondary,select,input:not([type=file]),textarea{border:2px solid var(--line);border-radius:7px;background:white;color:var(--text);transition:background-color 120ms,color 120ms,border-color 120ms}.ss-primary{background:var(--accent);color:white;border-color:var(--accent)}.ss-primary:hover{background:#002D40}.ss-primary:active{background:#001B28;transform:translateY(2px)}.ss-secondary:hover,input:hover,textarea:hover,select:hover{background:#D4F6FB;border-color:var(--accent)}.ss-secondary:active,[aria-pressed=true]{background:#A3EAF4;border-color:var(--text);text-decoration:underline}a,summary,.quiet{color:var(--accent);text-decoration:underline;text-underline-offset:.18em;cursor:pointer}a:hover,summary:hover,.quiet:hover{color:#00151D;text-decoration-thickness:3px}a:active,.quiet:active{transform:translateY(2px)}:focus-visible{outline:3px solid #092737;outline-offset:3px}:is(button,input,textarea,select):is(:disabled,[aria-disabled=true]){background:#DCE8EC;color:#455D69;border-color:#68828C}.ss-primary[aria-disabled=true]{background:#497283;color:white}select{appearance:none}input[type=range]{accent-color:var(--accent)}[data-ratio],td{font-variant-numeric:tabular-nums}[role=alert]{color:#8B1031}[data-state=success] [data-draft]{animation:reveal 180ms ease-out}@keyframes reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "redesign"
+    "executableCapabilityIds": [
+      "redesign"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Editor",
-    "links": [
-      {
-        "label": "Editor",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Policies",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      }
-    ]
-  }
-],
-  "footerNote": "AI Website Redesign is an independent site run by its owner and is not affiliated with the brands it names."
+    {
+      "title": "Editor",
+      "links": [
+        {
+          "label": "Editor",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AI Website Redesign is an independent site run by its owner and is not affiliated with the brands it names.",
+  "requiresBilling": true
 }

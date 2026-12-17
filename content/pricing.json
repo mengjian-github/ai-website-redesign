@@ -2,40 +2,12 @@
   "title": "AI Website Redesign Pricing",
   "description": "Compare free editing, Review Pro and Studio for enhanced redesign reports.",
   "h1": "Pricing",
-  "heroText": "Use the editor to plan your changes, or choose a paid plan if you need enhanced reports for design reviews.",
+  "heroText": "Use the complete local editor free. Upgrade when you need enhanced report exports: Review Pro starts at $10 for the first month, then $20/month.",
   "ctas": [
     {
       "label": "Open the free editor",
-      "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Choose Review Pro monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "review-pro"
-    },
-    {
-      "label": "Choose Review Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "review-pro-yearly"
-    },
-    {
-      "label": "Choose Studio monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Choose Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly"
+      "href": "/#editor",
+      "variant": "primary"
     }
   ],
   "sections": [
@@ -46,23 +18,53 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. Work from the sample or your screenshot without signing in, and take the prioritized checklist into your next review."
+          "body": "$0. Work from the sample or your screenshot without signing in, and take the prioritized checklist into your next review.",
+          "price": "$0",
+          "period": "Free local editor",
+          "cta": {
+            "label": "Use the free editor",
+            "href": "/#editor"
+          }
         },
         {
           "title": "Review Pro",
-          "body": "$10 today · ~~$20/month~~. $10 for your first month for new customers, then $20/month. For individual design reviews."
+          "body": "$10 today · ~~$20/month~~. $10 for your first month for new customers, then $20/month. For individual design reviews.",
+          "price": "$10 first month",
+          "period": "Then $20/month",
+          "cta": {
+            "label": "Start Review Pro",
+            "href": "/api/pay/checkout?plan=pro"
+          }
         },
         {
           "title": "Review Pro (yearly)",
-          "body": "$16.67/month equivalent · save 17% against regular monthly pricing · billed $200 yearly."
+          "body": "$16.67/month equivalent · save 17% against regular monthly pricing · billed $200 yearly.",
+          "price": "$16.67/month",
+          "period": "Billed $200 yearly",
+          "cta": {
+            "label": "Choose Review Pro yearly",
+            "href": "/api/pay/checkout?plan=pro-year"
+          }
         },
         {
           "title": "Studio",
-          "body": "$50 a month. For frequent reviews that compare design alternatives."
+          "body": "$50 a month. For frequent reviews that compare design alternatives.",
+          "price": "$50/month",
+          "period": "80 enhanced exports each month",
+          "cta": {
+            "label": "Choose Studio",
+            "href": "/api/pay/checkout?plan=studio"
+          }
         },
         {
           "title": "Studio (yearly)",
-          "body": "$41.67/month equivalent · save 17% against monthly pricing · billed $500 yearly."
+          "body": "$41.67/month equivalent · save 17% against monthly pricing · billed $500 yearly.",
+          "price": "$41.67/month",
+          "period": "Billed $500 yearly",
+          "cta": {
+            "label": "Choose Studio yearly",
+            "href": "/api/pay/checkout?plan=studio-year"
+          }
         }
       ]
     },

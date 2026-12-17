@@ -20,7 +20,7 @@ export default function Editor({t}:{t:UiStrings}){
  <Dropzone over={over} className="capture">
  <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="8" width="54" height="46" rx="6"/><path d="M6 21h52M32 46V29m-7 7 7-7 7 7"/><circle cx="14" cy="15" r="1"/><circle cx="21" cy="15" r="1"/></svg>
  <strong>{t.drop}</strong>
- <label className="file-label" htmlFor="screenshot">{t.choose}</label>
+ <label className="file-label ss-primary" htmlFor="screenshot">{t.choose}</label>
  <input className="screenshot-input" data-tool-input="file" type="file" aria-label={t.choose} id="screenshot" accept="image/png,image/jpeg,image/webp" disabled={working} onChange={e=>{const f=e.target.files?.[0];if(f)void start(f);e.target.value=''}}/>
  {working&&<p role="status">{t.loading}</p>}
  {error&&<p role="alert">{error}</p>}

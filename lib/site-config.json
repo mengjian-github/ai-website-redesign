@@ -944,14 +944,7 @@
     "requiresAuth": false,
     "requiresBilling": false
   },
-  "publicSalesAllowed": true,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
+  "publicSalesAllowed": false,
   "runtimePrivacy": {
     "analytics": "none",
     "requiresConsent": true
@@ -1052,5 +1045,12 @@
     }
   ],
   "footerNote": "AI Website Redesign is an independent site run by its owner and is not affiliated with the brands it names.",
-  "requiresBilling": true
+  "requiresBilling": true,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }

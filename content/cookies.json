@@ -1,23 +1,25 @@
 {
-  "title": "AI Website Redesign Cookies",
-  "description": "Understand how browser storage differs from your downloaded editor files and where to find checkout privacy information.",
-  "h1": "Cookies",
-  "heroText": "Cookies and site storage are managed in your browser. They are separate from files you download from the editor.",
+  "title": "Cookie Policy — AI Website Redesign",
+  "description": "Cookie Policy for AI Website Redesign: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for AI Website Redesign. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "editing",
-      "title": "Free editor access",
-      "body": "You do not need to sign in to [use the free editor](/). For details on what happens to your screenshot, see the [privacy notice](/privacy/)."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. This site does not measure visits."
     },
     {
-      "id": "checkout",
-      "title": "Checkout cookies",
-      "body": "Review the notices shown at checkout for information about cookies used for payment. You can review or clear site data in your browser settings."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-17"
   }
 }

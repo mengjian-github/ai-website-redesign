@@ -935,8 +935,8 @@
     "privacyNote": "Your screenshot, edits and standard downloads stay in this tab until you save files. No image upload."
   }
 ],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["From a local screenshot or sample, extract a palette, let the user mark regions and pick color pairs to measure contrast, build an editable mockup with mobile/desktop previews, and export CSS tokens, standalone HTML and a ranked checklist."],"requiresAuth":true,"requiresBilling":false},
-  "publicSalesAllowed": false,
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["From a local screenshot or sample, extract a palette, let the user mark regions and pick color pairs to measure contrast, build an editable mockup with mobile/desktop previews, and export CSS tokens, standalone HTML and a ranked checklist."],"requiresAuth":true,"requiresBilling":true},
+  "publicSalesAllowed": true,
   "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
   "runtimePrivacy": {"analytics":"none","requiresConsent":true},
   "demandSelectionHash": "6482f3f1155c5054f08ae11c46087e81460093821b3c9d28c6295f7f3bfb829e",

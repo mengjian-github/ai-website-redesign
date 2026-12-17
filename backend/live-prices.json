@@ -1,0 +1,23 @@
+{
+  "pro": {
+    "product": "prod_VpQb7YoDEO22Tz",
+    "price": "price_1UnljzGILeKe9UoaBGjjZAYv",
+    "amount": 2000,
+    "coupon": "prj_deb0e1d8-85b_pro_half_once"
+  },
+  "pro-year": {
+    "product": "prod_VpQba9Mkuqwi8L",
+    "price": "price_1Unlk0GILeKe9UoagxQriVXb",
+    "amount": 20000
+  },
+  "studio": {
+    "product": "prod_VpQbn9D6VDSjwS",
+    "price": "price_1Unlk1GILeKe9Uoavy763GCq",
+    "amount": 5000
+  },
+  "studio-year": {
+    "product": "prod_VpQbdmCTClGW1f",
+    "price": "price_1Unlk2GILeKe9UoaSkSkQjmY",
+    "amount": 50000
+  }
+}

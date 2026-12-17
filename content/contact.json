@@ -1,0 +1,34 @@
+{
+  "title": "AI Website Redesign Contact",
+  "description": "Write to the site owner about editor results, feature requests, billing or privacy.",
+  "h1": "Contact",
+  "heroText": "Use the form to write to the owner. Include an address for a reply; response times vary.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "editor",
+      "title": "Editor feedback",
+      "body": "For a wrong result, describe the input, what you expected and what happened. For example, include the foreground color in an unexpected contrast reading, or the layout presets involved in a desktop preview issue.",
+      "items": [
+        {
+          "title": "Feature requests",
+          "body": "Describe what you were trying to finish and what you needed from the editor to do it."
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "title": "Billing and privacy",
+      "body": "For billing, include the plan and purchase reference, never card details. For a privacy or deletion request, identify what you previously shared; see the [privacy notice](/privacy/) for context."
+    },
+    {
+      "id": "scope",
+      "title": "What support covers",
+      "body": "Support is for this editor and its plans. The owner cannot edit or publish changes to your live site for you."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

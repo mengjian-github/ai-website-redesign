@@ -1,0 +1,245 @@
+{
+  "title": "AI Website Redesign | Free Screenshot Editor",
+  "description": "AI Website Redesign is a free browser editor for reviewing a webpage screenshot. Check contrast, build a responsive draft, and download your work.",
+  "h1": "AI Website Redesign Editor",
+  "heroText": "Use AI Website Redesign to turn a webpage screenshot into an editable one-page draft for review before you change the live site. Start free without signing in.",
+  "ctas": [
+    {
+      "label": "Choose a screenshot",
+      "href": "/#editor",
+      "primary": true
+    },
+    {
+      "label": "Try a sample",
+      "href": "/#sample",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "prepare",
+      "title": "Choose a useful screenshot",
+      "body": "Start with a page you own or have permission to use. Pick the view that makes the design decision easiest to see.",
+      "items": [
+        {
+          "title": "Frame the decision",
+          "body": "If the brief is to make appointment booking easier, capture the heading, the booking action and the content competing for attention. A screenshot of the footer alone won't explain where visitors first encounter the action."
+        },
+        {
+          "title": "Keep a clean reference",
+          "body": "Dismiss temporary notices if they aren't part of the review. If a cookie notice or dialog is itself the issue, leave it visible and make that the subject rather than comparing it against a draft of the underlying page."
+        },
+        {
+          "title": "Exclude private details",
+          "body": "Crop out account information, customer records and browser tabs that aren't needed for the discussion. If the layout depends on the length of a name or address, use representative fictional text in the draft."
+        },
+        {
+          "title": "Recover from a bad file",
+          "body": "If the browser can't read the image, make a fresh capture and try again. Changing a filename extension doesn't repair image data."
+        }
+      ]
+    },
+    {
+      "id": "measure",
+      "title": "Measure a color pair",
+      "body": "The extracted color palette gives you candidates from the image. Mark a region yourself, then choose the foreground color and background color whose contrast ratio you want to check.",
+      "steps": [
+        {
+          "title": "Identify the surface",
+          "body": "Mark a specific part of the page, such as a button label and its fill. Use solid areas where possible: edge pixels around a letter may blend ink and background, while a shadow may add colors absent from the intended design."
+        },
+        {
+          "title": "Read the ratio",
+          "body": "The calculation compares the relative luminance of the two selected colors. Identical colors give 1:1; black and white give 21:1. These endpoints explain the scale, rather than describing the quality of the page around the sample."
+        },
+        {
+          "title": "Keep the evidence attached",
+          "body": "A reading belongs with its two color values and the region you inspected. For text over a photo or gradient, a single pair describes one spot; another part of the same line can sit over a lighter or darker patch."
+        },
+        {
+          "title": "Label the proposed change",
+          "body": "A darker label is a suggestion, not something detected in the original. Compare the replacement pair on its own merits. Keep wider accessibility checks, such as keyboard use and visible focus, for the real page."
+        }
+      ]
+    },
+    {
+      "id": "edit-and-compare",
+      "title": "Edit for two widths",
+      "body": "Build a responsive mockup with local components, then compare before and after. The screenshot stays a fixed reference; it's the draft that reflows when you change the preview width.",
+      "steps": [
+        {
+          "title": "Set the reading order",
+          "body": "Choose a layout preset that makes the next step clear. For a service page, start with the offer, put the action near it, and put supporting details after it if readers don't need those details to understand the action."
+        },
+        {
+          "title": "Match type to purpose",
+          "body": "Give the main heading a different role from the short lead and longer body paragraphs. Test with the wording you plan to use: a layout that fits a two-word title can feel cramped when the real offer takes two lines."
+        },
+        {
+          "title": "Use spacing to group",
+          "body": "Place a caption near the content it explains and leave more space between unrelated sections. Check that labels still read as part of their own group when neighboring content becomes taller."
+        },
+        {
+          "title": "Inspect the narrow draft",
+          "body": "Use the mobile preview to see what moves below the fold and what wraps. If the action follows a long introduction, try shortening that introduction before reducing its type size."
+        },
+        {
+          "title": "Check the wide draft",
+          "body": "In the desktop preview, watch for text that stretches across too much space or columns that give a minor block too much weight. Compare where your eye lands first, not whether blocks occupy the old pixel positions."
+        }
+      ]
+    },
+    {
+      "id": "downloads-and-limits",
+      "title": "Take the review files",
+      "body": "All three standard downloads are included in the free editor. Choose the file that fits the next conversation, whether you're sharing a visual direction, discussing styles with a developer, or agreeing what to fix first.",
+      "items": [
+        {
+          "title": "CSS design tokens",
+          "body": "Use the exported custom properties as a reference for agreed values such as colors and spacing. A developer can map them to the existing stylesheet without adopting the draft's page structure."
+        },
+        {
+          "title": "Standalone HTML",
+          "body": "Open the mockup as a single local file, without the editor or the original site. Use it to discuss the layout, not as a drop-in replacement for production features such as a booking flow or content management."
+        },
+        {
+          "title": "Prioritized checklist",
+          "body": "Use the ranked list to plan the next round of work. Keep observations, which can be checked against the recorded color pair, distinct from recommendations, which still need a decision or follow-up test."
+        },
+        {
+          "title": "Enhanced review reports",
+          "body": "For recurring client work, [compare paid report plans](/pricing/). They add review reports that bring the draft and its rationale together. The report is prepared on your device; you go online to buy or restore access."
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "title": "Run a focused review",
+      "body": "Ask reviewers to make one decision at a time. A page can look more polished while still leaving the reader unsure what to do next.",
+      "steps": [
+        {
+          "title": "Name the person and task",
+          "body": "Try a prompt such as: ‘You're a new patient checking whether this clinic takes appointments on Saturdays. Where would you start?’ This gives reviewers a concrete reason to read the page rather than asking which version they like best."
+        },
+        {
+          "title": "Separate disagreement types",
+          "body": "If reviewers miss the same action, ask what they thought it would do. A vague label calls for different wording; a clear label that nobody notices calls for a change in prominence or placement."
+        },
+        {
+          "title": "Decide what should stay",
+          "body": "Write down one familiar cue worth preserving, such as the name of a service returning customers already recognize. A useful redesign can move a block without also renaming it and changing the terms customers use to find it."
+        },
+        {
+          "title": "Assign the follow-up",
+          "body": "Leave the meeting with a person and a place to verify each accepted change. For instance, ask the developer to check the real appointment flow in staging instead of treating agreement on the mockup as approval to publish."
+        }
+      ]
+    },
+    {
+      "id": "fit",
+      "title": "Choose your starting point",
+      "body": "Use this editor when you have an existing page and want to decide the changes yourself. If you need ideas before you have a direction, a generator serves a different purpose.",
+      "items": [
+        {
+          "title": "Generated starting points",
+          "body": "[Redesignr](https://www.redesignr.ai/) offers up to three editable AI redesigns from a URL or screenshot, as of December 17, 2026. That suits a brief where exploring several generated approaches is the work you want to do first."
+        },
+        {
+          "title": "Check the handoff",
+          "body": "The [Redesignr pricing page](https://www.redesignr.ai/pricing) lists HTML export as a paid feature, as of December 17, 2026. If you need to take an actual page file to a review, check what your chosen tool lets you keep before committing to a workflow."
+        },
+        {
+          "title": "Independent editor",
+          "body": "AI Website Redesign is an independent site run by its owner and is not affiliated with the brands it names. The editor uses deterministic measurements and manual editing, not a model that infers a new design."
+        }
+      ]
+    },
+    {
+      "id": "return-to-editor",
+      "title": "Choose a screenshot",
+      "body": "[Choose a screenshot to start your draft](/#editor)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does my screenshot leave my device?",
+      "answer": "No. The browser reads your image on your device without uploading it. See [how your files are handled](/privacy/) for the difference between editor data and visiting the site."
+    },
+    {
+      "question": "Can I recover my original fonts or links?",
+      "answer": "No. The image contains pixels, not font files or link destinations. If exact brand typography or navigation matters to the review, confirm it against your own style guide or the live page."
+    },
+    {
+      "question": "Can I keep working if the connection drops?",
+      "answer": "Yes. Once the editor has loaded, you can finish the standard workflow without a connection. Keep the loaded page open if you're about to go offline rather than relying on being able to reload the site."
+    },
+    {
+      "question": "What if I only have a desktop capture?",
+      "answer": "You can use it as your reference. For a review of the original site's behavior at small widths, capture that view separately or open the original on a phone; a desktop image cannot show where the original page would wrap."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AI Website Redesign",
+    "url": "https://aiwebsiteredesign.net/",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any with a web browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Website Redesign",
+        "url": "https://aiwebsiteredesign.net/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any with a web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does my screenshot leave my device?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The browser reads your image on your device without uploading it. See how your files are handled for the difference between editor data and visiting the site."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I recover my original fonts or links?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The image contains pixels, not font files or link destinations. If exact brand typography or navigation matters to the review, confirm it against your own style guide or the live page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I keep working if the connection drops?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Once the editor has loaded, you can finish the standard workflow without a connection. Keep the loaded page open if you're about to go offline rather than relying on being able to reload the site."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I only have a desktop capture?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can use it as your reference. For a review of the original site's behavior at small widths, capture that view separately or open the original on a phone; a desktop image cannot show where the original page would wrap."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

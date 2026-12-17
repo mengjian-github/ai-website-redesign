@@ -1,0 +1,34 @@
+{
+  "title": "AI Website Redesign Privacy",
+  "description": "Find out what stays in your browser and what you share when you contact the site or pay for a plan.",
+  "h1": "Privacy",
+  "heroText": "The editor reads your webpage screenshot in your browser. It does not send the image to the site.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "local-work",
+      "title": "Your editor files",
+      "body": "The color palette and responsive mockup are processed on your device. Downloads are files you save yourself, so manage copies through your device’s file controls."
+    },
+    {
+      "id": "shared-details",
+      "title": "What you choose to share",
+      "body": "The contact form sends your message and reply details to the site owner. Billing is separate from the editor; use the checkout privacy notice to see how payment details are handled."
+    },
+    {
+      "id": "requests",
+      "title": "Privacy requests",
+      "body": "Use the [contact form for privacy requests](/contact/) to ask about information you shared, or to request a correction or deletion."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy",
+    "url": "https://aiwebsiteredesign.net/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Website Redesign"
+    }
+  }
+}

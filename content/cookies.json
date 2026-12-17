@@ -1,0 +1,23 @@
+{
+  "title": "AI Website Redesign Cookies",
+  "description": "Understand how browser storage differs from your downloaded editor files and where to find checkout privacy information.",
+  "h1": "Cookies",
+  "heroText": "Cookies and site storage are managed in your browser. They are separate from files you download from the editor.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "editing",
+      "title": "Free editor access",
+      "body": "You do not need to sign in to [use the free editor](/). For details on what happens to your screenshot, see the [privacy notice](/privacy/)."
+    },
+    {
+      "id": "checkout",
+      "title": "Checkout cookies",
+      "body": "Review the notices shown at checkout for information about cookies used for payment. You can review or clear site data in your browser settings."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

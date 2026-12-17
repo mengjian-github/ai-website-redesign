@@ -1,0 +1,28 @@
+{
+  "title": "AI Website Redesign Terms",
+  "description": "Read the terms for using screenshots, reviewing mockups and buying a subscription.",
+  "h1": "Terms",
+  "heroText": "Use the editor only with screenshots you own or have permission to use.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "review",
+      "title": "Check before publishing",
+      "body": "A mockup is a design draft. Check your live site separately for keyboard access, readable text and behavior across screen sizes before applying changes."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscription renewals",
+      "body": "Paid plans renew at the interval shown at checkout unless canceled before renewal. See [plan prices and inclusions](/pricing/) or [contact the owner about a subscription](/contact/)."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "AI Website Redesign is an independent site run by its owner and is not affiliated with the brands it names."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

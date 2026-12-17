@@ -1,0 +1,23 @@
+{
+  "title": "AI Website Redesign Refund Policy",
+  "description": "Find out how to request a refund for a paid redesign plan and what to include.",
+  "h1": "Refund Policy",
+  "heroText": "If a paid feature you purchased is not delivered, contact the owner for delivery or a refund.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Request a refund",
+      "body": "Use the [contact form for refund requests](/contact/). Include the plan, purchase reference and charge date, plus a short description of the issue; do not send payment credentials."
+    },
+    {
+      "id": "renewal",
+      "title": "Future charges",
+      "body": "If you also want to stop the next charge, say so in your message. See the [subscription terms](/terms/) for renewal details."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

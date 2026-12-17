@@ -1,0 +1,16 @@
+{
+  "name": "AI Website Redesign",
+  "short_name": "AI Website Redesign",
+  "description": "Turn a webpage screenshot into an editable redesign for review. Measure contrast, compare mobile and desktop, and download three free files on your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#42d3ea",
+  "theme_color": "#42d3ea",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

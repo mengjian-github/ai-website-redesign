@@ -1046,11 +1046,13 @@
   ],
   "footerNote": "AI Website Redesign is an independent site run by its owner and is not affiliated with the brands it names.",
   "requiresBilling": true,
+  "contactEmail": "hello@aiwebsiteredesign.net",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
       "google_sign_in"
     ]
-  }
+  },
+  "attribution": false
 }

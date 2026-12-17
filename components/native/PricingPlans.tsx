@@ -17,7 +17,7 @@ export default function PricingPlans({ items, t }: { items: Plan[]; t: UiStrings
       <p><CopyText text={item.body} /></p>
     </div>
     <div className="price-card__offer"><strong>{item.price}</strong><span>{item.period}</span></div>
-    {item.cta && (() => { const product = new URL(item.cta.href, "https://local.invalid").searchParams.get("plan"); return <a className="ss-secondary price-card__action" href={item.cta.href} {...(product ? { "data-shipsite-checkout": true, "data-product": product, "data-shipsite-cta": true, "data-shipsite-moment": "page", "data-shipsite-offer": product === "pro" ? "pro_month_intro" : "standard" } : {})}>{item.cta.label}</a>; })()}
+    {item.cta && (() => { const product = new URL(item.cta.href, "https://local.invalid").searchParams.get("plan"); return product ? <span className="ss-secondary price-card__action" aria-disabled="true">{t.comingSoon}</span> : <a className="ss-secondary price-card__action" href={item.cta.href}>{item.cta.label}</a>; })()}
   </article>;
   return <div className="pricing-plans" data-billing={billing}>
     <div className="billing-switch" role="group" aria-label={t.billingPeriod}>

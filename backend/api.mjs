@@ -50,7 +50,7 @@ async function googleCallback(request, env) {
 
 async function me(request, env) {
   const user = await currentUser(request, env);
-  if (!user) return json({ signedIn: false, user: null, plan: "free", subscription: false }, 401);
+  if (!user) return json({ signedIn: false, user: null, plan: "free", subscription: false });
   const plan = await activePlan(env, user.id), tier = canonicalTier(plan?.tier || "free");
   return json({ signedIn: true, user: { email: user.email, name: user.name || null, picture: user.picture || null }, plan: tier, subscription: Boolean(plan), tier: plan?.tier || "free", entitlement: { enhancedExportsPerMonth: allowanceFor(tier), directionsPerReport: directionsFor(tier), paidUntil: plan?.paid_until || null } });
 }
@@ -67,11 +67,17 @@ function contactProblem(body) {
   if (body.website || body.attachment || body.attachments) return "Attachments are not accepted.";
   const email = String(body.email || "").trim(), message = String(body.message || "").trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) return "Enter a valid email address.";
-  if (message.length < 10 || message.length > 5000) return "Write a message between 10 and 5000 characters.";
+  if (message.length < 10 || message.length > 4000) return "Write a message between 10 and 4000 characters.";
   for (const field of ["name", "subject", "pageUrl", "clientRequestId"]) if (String(body[field] || "").length > 500) return "One of the fields is too long.";
   return "";
 }
 async function contact(request, env) {
+  const sourceOrigin = request.headers.get("Origin");
+  if (sourceOrigin) {
+    try {
+      if (new URL(sourceOrigin).origin !== new URL(request.url).origin) return fail("Submit the form from this site.", 403, { error: "cross_origin" });
+    } catch { return fail("Submit the form from this site.", 403, { error: "cross_origin" }); }
+  }
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_json" }, 400);
   const problem = contactProblem(body);
@@ -80,23 +86,23 @@ async function contact(request, env) {
   await env.DB.prepare("INSERT INTO rate_limits(bucket_hash,window_start,hits,expires_at) VALUES(?,?,1,?) ON CONFLICT(bucket_hash,window_start) DO UPDATE SET hits=hits+1").bind(bucket, windowStart, windowStart + 3700000).run();
   const hits = await env.DB.prepare("SELECT hits FROM rate_limits WHERE bucket_hash=? AND window_start=?").bind(bucket, windowStart).first();
   if (Number(hits?.hits || 0) > 5) return json({ error: "rate_limited", message: "Too many messages. Try again later." }, 429);
-  const email = String(body.email).trim(), message = String(body.message).trim(), day = new Date(now).toISOString().slice(0, 10);
-  const requestKey = await hash(`${ip}|${email}|${message}|${day}`), id = requestKey.slice(0, 40);
+  const email = String(body.email).trim(), message = String(body.message).trim(), windowKey = Math.floor(now / 300000);
+  const requestKey = await hash(`${ip}|${email}|${message}|${windowKey}`), id = requestKey.slice(0, 40);
   const inserted = await env.DB.prepare("INSERT OR IGNORE INTO shipsite_contact_messages(id,request_key,created_at,ip,email,name,subject,message,page_url,metadata_json) VALUES(?,?,?,?,?,?,?,?,?,?)").bind(id, requestKey, now, ip, email, String(body.name || "").slice(0, 200), String(body.subject || "").slice(0, 200), message, String(body.pageUrl || "").slice(0, 500), JSON.stringify({ clientRequestId: String(body.clientRequestId || "").slice(0, 200) })).run();
-  return json({ stored: true, duplicate: !inserted.meta.changes, id, message: "Your message was stored. Expect a reply at the email you provided." });
+  return json({ ok: true, stored: true, duplicate: !inserted.meta.changes, id, message: "Your message was stored. Expect a reply at the email you provided." }, 201);
 }
 
-const eventNames = new Set(["page_view", "task_start", "task_complete", "task_error", "export", "paywall_shown", "cta_click", "price_view", "first_paid_use", "checkout_completed", "checkout_expired"]);
+const eventNames = new Set(["page_view", "task_start", "task_complete", "task_error", "export", "paywall_shown", "cta_click", "price_view", "first_paid_use", "checkout_completed", "checkout_expired", "first_tool_use", "result_download", "result_export", "result_share", "sample_used", "error_shown", "second_run", "adjustment_after_result", "example_loaded"]);
 async function event(request, env) {
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== "object" || !eventNames.has(body.name)) return json({ error: "invalid_event" }, 400);
   const path = String(body.path || "").slice(0, 500);
   if (!path.startsWith("/")) return json({ error: "invalid_path" }, 400);
-  const aggregate = !body.sid, allowed = ["capability", "operation", "state", "reason", "retry", "probe", "format", "where", "moment", "offer", "tier", "variant", "experiment"];
+  const aggregate = !body.sid, allowed = ["capability", "operation", "state", "reason", "retry", "probe", "format", "where", "moment", "offer", "tier", "variant", "experiment", "rating"];
   const source = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
   const props = Object.fromEntries(Object.entries(source).filter(([key]) => !["sid", "attempt_id", "checkout_reference"].includes(key) && (!aggregate || allowed.includes(key))).slice(0, 30));
   if (JSON.stringify(props).length > 8192) return json({ error: "invalid_props" }, 400);
-  await env.DB.prepare("INSERT INTO shipsite_page_reviews(id,created_at,page_url,metadata_json) VALUES(?,?,?,?)").bind(crypto.randomUUID(), Date.now(), path, JSON.stringify({ name: body.name, props, ...(aggregate ? {} : { sid: String(body.sid).slice(0, 200) }) })).run();
+  await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)").bind(crypto.randomUUID(), body.name, path, JSON.stringify(props), new Date().toISOString(), aggregate ? null : String(body.sid).slice(0, 200)).run();
   return json({ accepted: true });
 }
 
@@ -124,9 +130,7 @@ export async function api(request, env) {
     return json(JSON.parse(key.public_jwk));
   }
   if (path === "/api/pay/checkout" && method === "GET") {
-    const user = await currentUser(request, env);
-    if (!user) return Response.redirect(`${url.origin}/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`, 303);
-    try { return await beginCheckout(request, env, user); } catch (error) { return wantsHtml(request) ? page("Checkout is not available", "The secure checkout could not be opened. No payment was taken. You can keep using the complete free editor.", 503) : json({ error: error.code || "payment_not_connected" }, 503); }
+    return wantsHtml(request) ? page("Subscriptions are not on sale", "New subscriptions are paused for this launch. The standard editor and all three local downloads remain free.", 403, "Open the free editor", "/#editor") : json({ error: "sales_paused" }, 403);
   }
   if (path === "/api/pay/portal" && method === "GET") {
     const user = await currentUser(request, env);

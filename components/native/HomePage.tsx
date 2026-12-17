@@ -10,6 +10,6 @@ export default function HomePage({content,config,route}:NativeRouteProps){
  <HeroTool title={content.h1} intro={content.heroText} id="editor"><Editor t={t}/></HeroTool>
  {content.sections.map(s=><Section key={s.id} id={s.id} title={s.title}><p><CopyText text={s.body}/></p>{s.steps&&<Points items={s.steps.map(x=>({title:x.title,text:x.body}))}/>}{s.items&&<Points items={s.items.map(x=>({title:x.title,text:x.body}))}/>}</Section>)}
  {content.faq?.length?<Section title={t.faq}><Faq items={content.faq}/></Section>:null}
- <Section><a href="#editor">{t.choose}</a></Section>
+ <Section><a className="quiet return-editor" href="#editor">{t.choose}</a></Section>
  </main><SiteFooter config={config}/></>
 }

@@ -19,138 +19,138 @@
     {
       "id": "prepare",
       "title": "Choose a useful screenshot",
-      "body": "Start with a page you own or have permission to use. Pick the view that makes the design decision easiest to see.",
+      "body": "Start with a page you own or have permission to use. The editor accepts PNG, JPEG, and WebP images up to 16 million pixels, with neither side longer than 16,384 pixels.",
       "items": [
         {
           "title": "Frame the decision",
-          "body": "If the brief is to make appointment booking easier, capture the heading, the booking action and the content competing for attention. A screenshot of the footer alone won't explain where visitors first encounter the action."
+          "body": "Capture the heading, the action, and the content competing for attention. If the brief is to make booking easier, a footer-only image will not show where visitors first encounter the booking choice."
         },
         {
           "title": "Keep a clean reference",
-          "body": "Dismiss temporary notices if they aren't part of the review. If a cookie notice or dialog is itself the issue, leave it visible and make that the subject rather than comparing it against a draft of the underlying page."
+          "body": "Dismiss temporary notices when they are not part of the review. If a dialog or cookie notice is the problem, leave it visible and make that the subject instead of drafting the page hidden beneath it."
         },
         {
           "title": "Exclude private details",
-          "body": "Crop out account information, customer records and browser tabs that aren't needed for the discussion. If the layout depends on the length of a name or address, use representative fictional text in the draft."
+          "body": "Crop out account information, customer records, and unrelated browser tabs before choosing the file. Use representative fictional wording in the draft when real names or addresses are not needed."
         },
         {
           "title": "Recover from a bad file",
-          "body": "If the browser can't read the image, make a fresh capture and try again. Changing a filename extension doesn't repair image data."
+          "body": "If decoding fails, make a fresh capture rather than renaming the extension. For an oversized image, crop or resize it within the stated pixel limits. The file input accepts another image without leaving the editor."
         }
       ]
     },
     {
       "id": "measure",
       "title": "Measure a color pair",
-      "body": "The extracted color palette gives you candidates from the image. Mark a region yourself, then choose the foreground color and background color whose contrast ratio you want to check.",
+      "body": "The selected region supplies real color candidates. Mark an area yourself, choose foreground and background pixels, confirm the text-size category, and save the pair to the checklist.",
       "steps": [
         {
           "title": "Identify the surface",
-          "body": "Mark a specific part of the page, such as a button label and its fill. Use solid areas where possible: edge pixels around a letter may blend ink and background, while a shadow may add colors absent from the intended design."
+          "body": "Drag across the screenshot, tap two corners, or open Pixel bounds to enter X, Y, width, and height. Reset region selects the whole image. Coordinates are clamped to the canvas during pointer marking; typed bounds are checked before they apply."
         },
         {
           "title": "Read the ratio",
-          "body": "The calculation compares the relative luminance of the two selected colors. Identical colors give 1:1; black and white give 21:1. These endpoints explain the scale, rather than describing the quality of the page around the sample."
+          "body": "Choose the two actual sampled values and their text size. The editor calculates relative-luminance contrast: identical colors give 1:1, while black and white give 21:1. Normal text uses 4.5:1 as the AA threshold and large text uses 3:1."
         },
         {
           "title": "Keep the evidence attached",
-          "body": "A reading belongs with its two color values and the region you inspected. For text over a photo or gradient, a single pair describes one spot; another part of the same line can sit over a lighter or darker patch."
+          "body": "A saved pair includes its two hex values, coordinates, text-size category, ratio, and result. For text over a photograph or gradient, one pair describes one place; inspect other parts of the same line separately."
         },
         {
           "title": "Label the proposed change",
-          "body": "A darker label is a suggestion, not something detected in the original. Compare the replacement pair on its own merits. Keep wider accessibility checks, such as keyboard use and visible focus, for the real page."
+          "body": "A replacement color is a suggestion, not something inferred from the original. Use a pixel for the draft when you want to test it, then recheck the rendered heading and button. Keyboard use and visible focus still require testing on the real page."
         }
       ]
     },
     {
       "id": "edit-and-compare",
       "title": "Edit for two widths",
-      "body": "Build a responsive mockup with local components, then compare before and after. The screenshot stays a fixed reference; it's the draft that reflows when you change the preview width.",
+      "body": "The screenshot stays a fixed reference. Edit draft opens the working controls for the new one-page mockup, and the preview updates as you type or change a setting.",
       "steps": [
         {
           "title": "Set the reading order",
-          "body": "Choose a layout preset that makes the next step clear. For a service page, start with the offer, put the action near it, and put supporting details after it if readers don't need those details to understand the action."
+          "body": "Write the heading, body, and button text yourself; the editor does not OCR the image. Choose Stacked for one reading column or Split to place the heading beside the supporting copy at wider widths."
         },
         {
           "title": "Match type to purpose",
-          "body": "Give the main heading a different role from the short lead and longer body paragraphs. Test with the wording you plan to use: a layout that fits a two-word title can feel cramped when the real offer takes two lines."
+          "body": "Switch between the generic sans-serif and serif stacks. Test the actual wording you plan to use: a heading that fits in two words can need a different layout when the real offer takes two lines."
         },
         {
           "title": "Use spacing to group",
-          "body": "Place a caption near the content it explains and leave more space between unrelated sections. Check that labels still read as part of their own group when neighboring content becomes taller."
+          "body": "Choose Compact or Roomy to change the draft's spacing token and preview padding. The standalone file carries that choice into its main layout gap and outer padding."
         },
         {
           "title": "Inspect the narrow draft",
-          "body": "Use the mobile preview to see what moves below the fold and what wraps. If the action follows a long introduction, try shortening that introduction before reducing its type size."
+          "body": "Press Mobile to constrain the preview to a phone-sized column. Split content stacks at this width. Check heading wraps, paragraph length, and whether the action remains easy to find."
         },
         {
           "title": "Check the wide draft",
-          "body": "In the desktop preview, watch for text that stretches across too much space or columns that give a minor block too much weight. Compare where your eye lands first, not whether blocks occupy the old pixel positions."
+          "body": "Press Desktop to restore the wider preview. The split preset uses two columns only at the wider viewport; the same HTML file includes that responsive rule when you download it."
         }
       ]
     },
     {
       "id": "downloads-and-limits",
       "title": "Take the review files",
-      "body": "All three standard downloads are included in the free editor. Choose the file that fits the next conversation, whether you're sharing a visual direction, discussing styles with a developer, or agreeing what to fix first.",
+      "body": "Open Downloads after a screenshot or sample is loaded. The editor creates three ordinary local files from the current draft and checklist; no account or payment is required.",
       "items": [
         {
           "title": "CSS design tokens",
-          "body": "Use the exported custom properties as a reference for agreed values such as colors and spacing. A developer can map them to the existing stylesheet without adopting the draft's page structure."
+          "body": "design-tokens.css contains custom properties for text color, background, font stack, spacing, and up to six ranked sample colors. It is a handoff reference, not a replacement stylesheet for the source site."
         },
         {
           "title": "Standalone HTML",
-          "body": "Open the mockup as a single local file, without the editor or the original site. Use it to discuss the layout, not as a drop-in replacement for production features such as a booking flow or content management."
+          "body": "redesign.html contains the edited heading, body, action text, inline responsive CSS, and the selected tokens. It does not embed the uploaded screenshot or recreate bookings, navigation, forms, or content management."
         },
         {
-          "title": "Prioritized checklist",
-          "body": "Use the ranked list to plan the next round of work. Keep observations, which can be checked against the recorded color pair, distinct from recommendations, which still need a decision or follow-up test."
+          "title": "Ranked checklist",
+          "body": "review-checklist.txt lists failing saved pairs first, followed by passing pairs and follow-up reminders. Without saved pairs it records that no screenshot pairs were verified. It is a review aid, not an audit certification."
         },
         {
-          "title": "Enhanced review reports",
-          "body": "For recurring client work, [compare paid report plans](/pricing/). They add review reports that bring the draft and its rationale together. The report is prepared on your device; you go online to buy or restore access."
+          "title": "Keep the source open",
+          "body": "Generated downloads survive after you close the tab, but the live canvas, current edits, and checklist do not. Save all files you need before Start over or a reload. Planned enhanced report tiers are shown as coming soon on the pricing page."
         }
       ]
     },
     {
       "id": "review",
       "title": "Run a focused review",
-      "body": "Ask reviewers to make one decision at a time. A page can look more polished while still leaving the reader unsure what to do next.",
+      "body": "Use the mockup to make one decision at a time. A page can look more polished while still leaving the reader unsure what to do next.",
       "steps": [
         {
           "title": "Name the person and task",
-          "body": "Try a prompt such as: ‘You're a new patient checking whether this clinic takes appointments on Saturdays. Where would you start?’ This gives reviewers a concrete reason to read the page rather than asking which version they like best."
+          "body": "Try a prompt such as: ‘You are a new patient checking whether this clinic takes appointments on Saturdays. Where would you start?’ A concrete task produces more useful feedback than asking which version people prefer."
         },
         {
           "title": "Separate disagreement types",
-          "body": "If reviewers miss the same action, ask what they thought it would do. A vague label calls for different wording; a clear label that nobody notices calls for a change in prominence or placement."
+          "body": "If reviewers miss the same action, ask what they expected it to do. A vague label calls for different wording; a clear label that nobody notices calls for a change in prominence or placement."
         },
         {
           "title": "Decide what should stay",
-          "body": "Write down one familiar cue worth preserving, such as the name of a service returning customers already recognize. A useful redesign can move a block without also renaming it and changing the terms customers use to find it."
+          "body": "Record one familiar cue worth preserving, such as a service name returning customers recognize. A redesign can rearrange content without also renaming it and changing the terms people use to find it."
         },
         {
           "title": "Assign the follow-up",
-          "body": "Leave the meeting with a person and a place to verify each accepted change. For instance, ask the developer to check the real appointment flow in staging instead of treating agreement on the mockup as approval to publish."
+          "body": "Give each accepted change an owner and a place to verify it. Agreement on the local mockup is not approval to publish; check the real appointment flow, content, and accessibility states in staging."
         }
       ]
     },
     {
       "id": "fit",
       "title": "Choose your starting point",
-      "body": "Use this editor when you have an existing page and want to decide the changes yourself. If you need ideas before you have a direction, a generator serves a different purpose.",
+      "body": "Use this editor when you have an existing screenshot and want to direct the changes yourself. It combines deterministic pixel measurements with manual drafting rather than generating several inferred design directions.",
       "items": [
         {
-          "title": "Generated starting points",
-          "body": "[Redesignr](https://www.redesignr.ai/) offers up to three editable AI redesigns from a URL or screenshot, as of December 17, 2026. That suits a brief where exploring several generated approaches is the work you want to do first."
+          "title": "A fixed visual reference",
+          "body": "The original remains available while you select a region and compare the proposed draft. That suits a review where the team needs to discuss specific observed colors and deliberate layout changes."
         },
         {
-          "title": "Check the handoff",
-          "body": "The [Redesignr pricing page](https://www.redesignr.ai/pricing) lists HTML export as a paid feature, as of December 17, 2026. If you need to take an actual page file to a review, check what your chosen tool lets you keep before committing to a workflow."
+          "title": "A transparent handoff",
+          "body": "The HTML and CSS show exactly what the tool produced. There is no hidden model output or claim that original source code was recovered. Developers can adopt individual values without adopting the whole mockup."
         },
         {
-          "title": "Independent editor",
-          "body": "AI Website Redesign is an independent site run by its owner and is not affiliated with the brands it names. The editor uses deterministic measurements and manual editing, not a model that infers a new design."
+          "title": "An independent scope",
+          "body": "AI Website Redesign is an independent site and is not affiliated with products or trademarks it describes. It does not generate branding, publish a site, or verify permissions for the screenshot you choose."
         }
       ]
     },
@@ -163,19 +163,19 @@
   "faq": [
     {
       "question": "Does my screenshot leave my device?",
-      "answer": "No. The browser reads your image on your device without uploading it. See [how your files are handled](/privacy/) for the difference between editor data and visiting the site."
+      "answer": "No. The browser decodes the image and reads its pixels locally. The editor does not upload the screenshot. See the [privacy policy](/privacy/) for the separate handling of a contact message."
     },
     {
-      "question": "Can I recover my original fonts or links?",
-      "answer": "No. The image contains pixels, not font files or link destinations. If exact brand typography or navigation matters to the review, confirm it against your own style guide or the live page."
+      "question": "Can I recover the original fonts, links, or wording?",
+      "answer": "No. A screenshot contains pixels, not font files, link destinations, or selectable source text. The draft uses editable starter copy and a generic sans or serif font. Confirm brand typography and real destinations against the site you are reviewing."
     },
     {
       "question": "Can I keep working if the connection drops?",
-      "answer": "Yes. Once the editor has loaded, you can finish the standard workflow without a connection. Keep the loaded page open if you're about to go offline rather than relying on being able to reload the site."
+      "answer": "Yes. After the editor has loaded, image decoding, color measurement, draft editing, preview changes, and file generation run in the tab. Keep the page open; a reload needs the site again and clears the current workspace."
     },
     {
       "question": "What if I only have a desktop capture?",
-      "answer": "You can use it as your reference. For a review of the original site's behavior at small widths, capture that view separately or open the original on a phone; a desktop image cannot show where the original page would wrap."
+      "answer": "You can still use it as a fixed reference and make a stacked or split draft. The mobile preview shows how that new draft reflows; it does not reveal how the original site behaves on a phone. Capture the original separately for that comparison."
     }
   ],
   "schema": {

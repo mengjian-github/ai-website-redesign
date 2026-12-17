@@ -50,7 +50,7 @@ export default function ContactForm({ t }: { t: UiStrings }) {
       <option value="privacy">{t.contactPrivacy}</option>
       <option value="other">{t.contactOther}</option>
     </select></label>
-    <label><span>{t.contactMessage}</span><textarea name="message" required minLength={10} maxLength={8000} rows={7} /></label>
+    <label><span>{t.contactMessage}</span><textarea name="message" required minLength={10} maxLength={4000} rows={7} /></label>
     <div className="contact-form__submit">
       <button className="ss-primary" type="submit" disabled={state === "working"} aria-busy={state === "working"}>{state === "working" ? t.contactSending : t.contactSend}</button>
       <p data-shipsite-status role="status" aria-live="polite" data-state={state}>{status}</p>

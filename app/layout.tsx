@@ -7,6 +7,8 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import { AnalyticsTags, type AnalyticsConfig } from "../components/AnalyticsTags";
+import { siteConfig } from "../lib/site-config";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -14,5 +16,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <>{children}<AnalyticsTags analyticsTags={(siteConfig as typeof siteConfig & { analyticsTags?: AnalyticsConfig }).analyticsTags} production={process.env.NEXT_PUBLIC_BUILD_ENV === "production"} /></>;
 }

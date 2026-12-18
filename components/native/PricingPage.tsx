@@ -17,7 +17,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         <h1>{content.h1}</h1><p className="page-lede"><CopyText text={content.heroText} /></p>
         {content.ctas.map(cta => <a className="ss-primary" href={cta.href} key={cta.href}>{cta.label}</a>)}
       </header>
-      <section className="pricing-section ss-container" id={plans.id}>
+      <section className="pricing-section" id={plans.id}>
         <h2 className="sr-only">{plans.title}</h2>
         <PricingPlans items={plans.items || []} t={t} />
       </section>

@@ -29,29 +29,30 @@ export default function HomePage({content,config,route}:NativeRouteProps){
    </div>
    <p>Draft contrast reads <strong>13.14:1</strong>. That’s the draft’s text and background, not a second measurement of the green button. The previews help you spot awkward breaks, but you still need to <a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">check reflow</a> on the live page.</p>
  </Section>
- <Section title="Repeat the review in the editor">
+ <Section>
+   <details className="ss-faq-item">
+   <summary><h2>Repeat the review in the editor</h2></summary>
    <ol className="ss-flow">
      <li>Choose <strong>Try a sample</strong>, then <strong>Mark region</strong>. Open the pixel bounds and enter x 52, y 366, width 280 and height 78. Choose <strong>Apply region</strong>.</li>
      <li>Select #FFFFFF (141, 397) for Foreground pixel and #287262 (52, 366) for Background pixel. Set <strong>Text size</strong> to <strong>Normal</strong> to repeat the 5.72:1 check. Avoid blended shades along the letter edges.</li>
      <li>Open <strong>Edit draft</strong> and enter “Book a clinic visit” as the heading. Leave the other settings alone. Switch between <strong>Desktop</strong> and <strong>Mobile</strong>.</li>
    </ol>
    <p>Treat the first draft from website redesign AI as a starting point. Use the <a href="#editor">AI website redesigner</a> with your screenshot and compare the proposed wording with the action your page actually offers.</p>
+   </details>
  </Section>
- {content.sections.map(s=>s.steps ? (
+ {content.sections.map(s=>(s.steps || s.items) ? (
    <Section key={s.id} id={s.id}>
      <details className="ss-faq-item">
        <summary><h2>{s.title}</h2></summary>
        <p><CopyText text={s.body}/></p>
-       <Points items={s.steps.map(x=>({title:x.title,text:x.body}))}/>
+       <Points items={(s.steps ?? s.items ?? []).map(x=>({title:x.title,text:x.body}))}/>
      </details>
    </Section>
  ) : (
    <Section key={s.id} id={s.id} title={s.title}>
      <p><CopyText text={s.body}/></p>
-     {s.items&&<Points items={s.items.map(x=>({title:x.title,text:x.body}))}/>}
    </Section>
  ))}
  {content.faq?.length?<Section title={t.faq}><Faq items={content.faq}/></Section>:null}
- <Section><a className="quiet return-editor" href="#editor">{t.choose}</a></Section>
  </main><SiteFooter config={config}/></>
 }

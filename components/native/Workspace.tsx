@@ -23,11 +23,13 @@ export default function Workspace({canvas,name,sample,t,reset}:{canvas:HTMLCanva
  function color(id:'fg'|'bg',value:Pixel,set:(p:Pixel)=>void){return <label><span><i style={{background:value.hex}}/>{t[id]}</span><select id={id} value={value.hex} onChange={e=>set(colors.find(c=>c.hex===e.target.value)!)}>{colors.map(c=><option key={c.hex} value={c.hex}>{pos(c)}</option>)}</select></label>}
  function field(k:'heading'|'body'|'action'|'ink'|'fill'){const props={id:k,value:draft[k],maxLength:k==='body'?800:150,onChange:(e:{target:{value:string}})=>update({...draft,[k]:e.target.value})};return <label key={k}>{t[k]}{k==='body'?<textarea {...props}/>:<input {...props}/>}{(k==='ink'||k==='fill')&&!valid(draft[k])&&<small role="alert">{t.hexError}</small>}</label>}
  function select(k:'font'|'spacing'|'layout',list:('sans'|'serif'|'roomy'|'compact'|'stack'|'split')[]){return <label>{t[k]}<select id={k} value={draft[k]} onChange={e=>update({...draft,[k]:e.target.value})}>{list.map(v=><option key={v} value={v}>{t[v]}</option>)}</select></label>}
- const dl=(filename:string,mime:string,text:string,label:string)=><a href={`data:${mime};charset=utf-8,${encodeURIComponent(text)}`} download={filename}>{label}</a>
+ const [exported,setExported]=useState(false)
+ const dl=(filename:string,mime:string,text:string,label:string)=><a href={`data:${mime};charset=utf-8,${encodeURIComponent(text)}`} download={filename} onClick={()=>setExported(true)}>{label}</a>
  return <div className="workspace" data-tool-output="redesign">
  <div className="row head"><strong>{name} ({canvas.width} × {canvas.height})</strong><button className="link" onClick={reset}>{t.restart}</button></div>
  <div className="row tools"><button aria-expanded={mark} onClick={()=>setMark(!mark)}>{mark?t.closeRegion:t.mark}</button><button id="edit" aria-expanded={editing} onClick={()=>edit(!editing)}>{editing?t.done:t.edit}</button>{(['desktop','mobile'] as const).map(k=><button key={k} id={k} aria-pressed={mobile===(k==='mobile')} onClick={()=>narrow(k==='mobile')}>{t[k]}</button>)}<button className="solid" aria-expanded={open} onClick={()=>downloads(!open)}>{t.downloads}</button></div>
  {open&&<div className="row files">{ok?<>{dl('design-tokens.css','text/css',tokens(draft,colors),t.css)}{dl('redesign.html','text/html',html(draft,colors),t.html)}{dl('review-checklist.txt','text/plain',report,t.txt)}</>:<p role="alert">{t.downloadHelp}</p>}</div>}
+ {exported&&<p role="status">Was the export useful? <a href="/contact/">Share feedback</a></p>}
  <div className="bench">
  <div className="original">
  <Region canvas={canvas} box={box} choose={apply} pick={pick} labels={{...t,mark:t.markModes}}/>

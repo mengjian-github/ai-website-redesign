@@ -1,4 +1,5 @@
 'use client'
+import {SiteEvents} from '../SiteEvents'
 import Link from 'next/link'
 import {usePathname} from 'next/navigation'
 import {useEffect,useState} from 'react'
@@ -13,6 +14,7 @@ export function SiteHeader({config,route,routePath,currentPath}:{config:SiteConf
  const t=uiStringsFor(config.language)
  const nav=config.nav.filter(item=>item.href!=='/')
  return <header className="site-header">
+   <SiteEvents />
   <a className="skip-link" href="#main">{t.skip}</a>
   <div className="header-inner">
    <Link className="brand" href="/" aria-label={`${config.brandName} ${t.home}`}><img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width="40" height="40"/><span>{config.brandName}</span></Link>

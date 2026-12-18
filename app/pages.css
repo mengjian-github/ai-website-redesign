@@ -21,3 +21,6 @@
  .comparison-table { min-width: 580px; }
  .comparison-table th, .comparison-table td { padding: 14px 16px; }
 }
+
+.pricing-grid .price-card { padding-inline: clamp(18px, 2vw, 28px); }
+.price-card__offer strong { overflow-wrap: anywhere; text-wrap: balance; }

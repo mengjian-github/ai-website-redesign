@@ -19,7 +19,7 @@
     {
       "id": "prepare",
       "title": "Choose a useful screenshot",
-      "body": "Start with a page you own or have permission to use. The editor accepts PNG, JPEG, and WebP images up to 16 million pixels, with neither side longer than 16,384 pixels.",
+      "body": "Start with a page you own or have permission to use. For a website redesign without uploading a screenshot, you can start from a private preview. On a booking page, a button alone shows its colors. Include the heading and nearby text so you can tell what visitors are booking. Select that area with your screenshot tool, save it locally as a PNG, then use Choose a screenshot in AI Website Redesign to open it. The editor accepts PNG, JPEG, and WebP images up to 16 million pixels, with neither side longer than 16,384 pixels.",
       "items": [
         {
           "title": "Frame the decision",

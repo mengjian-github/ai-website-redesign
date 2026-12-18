@@ -14,9 +14,9 @@ export default function PricingPlans({ items, t }: { items: Plan[]; t: UiStrings
   const card = (item: Plan, index: number) => <article className={`price-card${index === 0 && billing === "monthly" ? " price-card--recommended" : ""}`} key={`${billing}-${item.title}`}>
     <div>
       <h3>{item.title.replace(" (yearly)", "")}</h3>
-      <p><CopyText text={item.body} /></p>
+      <p className="ss-plan-terms"><CopyText text={item.body} /></p>
     </div>
-    <div className="price-card__offer"><strong>{item.price}</strong><span>{item.period}</span></div>
+    <div className="price-card__offer"><strong>{item.price}</strong><span><CopyText text={item.period ?? ""} /></span></div>
     {item.cta && (() => { const product = new URL(item.cta.href, "https://local.invalid").searchParams.get("plan"); return product ? <span className="ss-secondary price-card__action" aria-disabled="true">{t.comingSoon}</span> : <a className="ss-secondary price-card__action" href={item.cta.href}>{item.cta.label}</a>; })()}
   </article>;
   return <div className="pricing-plans" data-billing={billing}>
@@ -26,7 +26,7 @@ export default function PricingPlans({ items, t }: { items: Plan[]; t: UiStrings
     </div>
     <div className="pricing-grid">
       <article className="price-card price-card--free">
-        <div><h3>{free.title}</h3><p><CopyText text={free.body} /></p></div>
+        <div><h3>{free.title}</h3><p className="ss-plan-terms"><CopyText text={free.body} /></p></div>
         <div className="price-card__offer"><strong>{free.price}</strong><span>{free.period}</span></div>
         {free.cta && <a className="ss-primary price-card__action" href={free.cta.href}>{free.cta.label}</a>}
       </article>

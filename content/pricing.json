@@ -2,7 +2,7 @@
   "title": "AI Website Redesign Pricing",
   "description": "Compare free editing, Review Pro and Studio for enhanced redesign reports.",
   "h1": "Pricing",
-  "heroText": "Use the complete local editor free. Upgrade when you need enhanced report exports: Review Pro starts at $10 for the first month, then $20/month.",
+  "heroText": "Use the complete local editor free. Upgrade when you need enhanced report exports.",
   "ctas": [
     {
       "label": "Open the free editor",
@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. Work from the sample or your screenshot without signing in, and take the prioritized checklist into your next review.",
+          "body": "Work from the sample or your screenshot without signing in, and take the prioritized checklist into your next review.",
           "price": "$0",
           "period": "Free local editor",
           "cta": {
@@ -28,9 +28,9 @@
         },
         {
           "title": "Review Pro",
-          "body": "$10 today · ~~$20/month~~. $10 for your first month for new customers, then $20/month. For individual design reviews.",
-          "price": "$10 first month",
-          "period": "Then $20/month",
+          "body": "For individual design reviews.",
+          "price": "$10 first month for new customers",
+          "period": "Regular price: ~~$20/month~~. Then $20/month.",
           "cta": {
             "label": "Start Review Pro",
             "href": "/api/pay/checkout?plan=pro"
@@ -38,7 +38,7 @@
         },
         {
           "title": "Review Pro (yearly)",
-          "body": "$16.67/month equivalent · save 17% against regular monthly pricing · billed $200 yearly.",
+          "body": "Save 17% against regular monthly pricing.",
           "price": "$16.67/month",
           "period": "Billed $200 yearly",
           "cta": {
@@ -48,7 +48,7 @@
         },
         {
           "title": "Studio",
-          "body": "$50 a month. For frequent reviews that compare design alternatives.",
+          "body": "For frequent reviews that compare design alternatives.",
           "price": "$50/month",
           "period": "80 enhanced exports each month",
           "cta": {
@@ -58,7 +58,7 @@
         },
         {
           "title": "Studio (yearly)",
-          "body": "$41.67/month equivalent · save 17% against monthly pricing · billed $500 yearly.",
+          "body": "Save 17% against monthly pricing.",
           "price": "$41.67/month",
           "period": "Billed $500 yearly",
           "cta": {

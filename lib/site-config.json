@@ -1054,5 +1054,14 @@
       "own_domain",
       "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-5R8CBYHM5Z",
+    "clarity": "zuhj6a41ev",
+    "gtm": "GTM-5X95898Q",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aiwebsiteredesign.net"
+    }
   }
 }

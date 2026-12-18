@@ -8,6 +8,35 @@ export default function HomePage({content,config,route}:NativeRouteProps){
  const t=uiStringsFor(config.language)
  return <><SiteHeader config={config} route={route}/><main id="main">
  <HeroTool title={content.h1} intro={content.heroText} id="editor"><Editor t={t}/></HeroTool>
+ <Section title="A redesign you can check">
+   <p>Start an AI website redesign with one question: can a patient tell how to book a visit? In the Harbor Health sample, the button says “Book a visit” but the headline says only “Care close to home.”</p>
+   <p>Use the AI website redesign tool to check the button’s legibility first. Then try a headline that names the task and see how it reads on two screens.</p>
+ </Section>
+ <Section title="Before: What gets in the way?">
+   <div className="ss-grid">
+     <figure><img loading="lazy" src="/images/appointment.png" alt="Harbor Health screenshot with Care close to home above a green Book a visit button"/><figcaption>Original appointment page · 1080 × 700</figcaption></figure>
+     <div className="ss-flow">
+       <p>The white lettering (#FFFFFF) on green (#287262) measures <strong>5.72:1</strong>. That clears the <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG AA minimum of 4.5:1 for normal text</a>.</p>
+       <p>There’s no need to darken this button to meet that threshold. Instead, bring the booking action up into the headline so patients see it before they reach the button.</p>
+     </div>
+   </div>
+ </Section>
+ <Section title="After: Check the change at two widths">
+   <p>In the single-page draft from that screenshot, change “Book your next visit” to “Book a clinic visit.” Read the heading and “Find a time” together in each preview. Does the next step still make sense when the supporting sentence wraps?</p>
+   <div className="ss-grid">
+     <figure><img loading="lazy" src="/images/visit-desktop.png" alt="Desktop draft with Book a clinic visit and Find a time"/><figcaption>Desktop · edited draft</figcaption></figure>
+     <figure><img loading="lazy" src="/images/visit-mobile.png" alt="Mobile draft with the same clinic booking headline and action"/><figcaption>Mobile · same draft</figcaption></figure>
+   </div>
+   <p>Draft contrast reads <strong>13.14:1</strong>. That’s the draft’s text and background, not a second measurement of the green button. The previews help you spot awkward breaks, but you still need to <a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">check reflow</a> on the live page.</p>
+ </Section>
+ <Section title="Repeat the review in the editor">
+   <ol className="ss-flow">
+     <li>Choose <strong>Try a sample</strong>, then <strong>Mark region</strong>. Open the pixel bounds and enter x 52, y 366, width 280 and height 78. Choose <strong>Apply region</strong>.</li>
+     <li>Select #FFFFFF (141, 397) for Foreground pixel and #287262 (52, 366) for Background pixel. Set <strong>Text size</strong> to <strong>Normal</strong> to repeat the 5.72:1 check. Avoid blended shades along the letter edges.</li>
+     <li>Open <strong>Edit draft</strong> and enter “Book a clinic visit” as the heading. Leave the other settings alone. Switch between <strong>Desktop</strong> and <strong>Mobile</strong>.</li>
+   </ol>
+   <p>Treat the first draft from website redesign AI as a starting point. Use the <a href="#editor">AI website redesigner</a> with your screenshot and compare the proposed wording with the action your page actually offers.</p>
+ </Section>
  {content.sections.map(s=>s.steps ? (
    <Section key={s.id} id={s.id}>
      <details className="ss-faq-item">

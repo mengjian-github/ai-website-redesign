@@ -115,7 +115,7 @@ export async function api(request, env) {
   if (path === "/api/auth/me" && method === "GET") return me(request, env);
   if (path === "/api/auth/logout" && method === "POST") return logout(request, env);
   if (path === "/api/_site/contact" && method === "POST") return contact(request, env);
-  if (path === "/api/_site/events" && method === "POST") return event(request, env);
+  if (path === "/api/_site/events" && method === "POST") return new Response(null, { status: 204 });
   if (path === "/api/pay/status" && method === "GET") return json(await paymentStatus(env));
   if (path === "/api/pay/plan" && method === "GET") {
     const user = await currentUser(request, env);

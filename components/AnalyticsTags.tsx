@@ -1,5 +1,6 @@
 "use client";
 
+import measurementMode from "../lib/shipsite-measure-mode";
 import { useEffect } from "react";
 import type { SiteConfig } from "../lib/site-config";
 
@@ -27,7 +28,7 @@ function load(src: string, attributes: Record<string, string> = {}) {
 
 export function AnalyticsTags({ analyticsTags, production }: { analyticsTags?: Analytics; production: boolean }) {
   useEffect(() => {
-    if (!production || !analyticsTags) return;
+    if (measurementMode === "none" || !production || !analyticsTags) return;
     const w = window as AnalyticsWindow;
 
     if (analyticsTags.gtm) {

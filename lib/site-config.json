@@ -42,7 +42,7 @@
       "copyContractRef": "copy:bd655671d84d3707d5657988fd21eca01f56332a64848f291264f5781ad7b783",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-17"
+      "lastModified": "2026-12-18"
     },
     {
       "path": "/privacy/",
@@ -946,7 +946,7 @@
   },
   "publicSalesAllowed": false,
   "runtimePrivacy": {
-    "analytics": "aggregate",
+    "analytics": "none",
     "requiresConsent": true
   },
   "demandSelectionHash": "6482f3f1155c5054f08ae11c46087e81460093821b3c9d28c6295f7f3bfb829e",
@@ -1055,13 +1055,5 @@
       "google_sign_in"
     ]
   },
-  "analyticsTags": {
-    "ga4": "G-5R8CBYHM5Z",
-    "clarity": "zuhj6a41ev",
-    "gtm": "GTM-5X95898Q",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "aiwebsiteredesign.net"
-    }
-  }
+  "analytics": null
 }

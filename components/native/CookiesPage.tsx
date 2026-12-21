@@ -13,6 +13,13 @@ export default function CookiesPage({ content, config }: NativeRouteProps) {
       <header className="inner-hero ss-container"><h1>{content.h1}</h1><p className="page-lede"><CopyText text={content.heroText} /></p></header>
       <section className="cookie-declaration ss-container" id={cookies.id}>
         <div className="cookie-declaration__mark" aria-hidden="true"><span /><span /><span /></div>
+        <svg className="cookie-glyph" viewBox="0 0 32 32" role="img" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="14" />
+          <circle className="cookie-glyph__hole" cx="11" cy="12" r="2.4" />
+          <circle className="cookie-glyph__hole" cx="20" cy="11" r="1.9" />
+          <circle className="cookie-glyph__hole" cx="13" cy="21" r="2.1" />
+          <circle className="cookie-glyph__hole" cx="21" cy="19" r="2.6" />
+        </svg>
         <div><h2>{cookies.title}</h2><p><CopyText text={cookies.body} /></p>{content.ctas.map(cta => <a className="quiet" href={cta.href} key={cta.href}>{cta.label}</a>)}</div>
       </section>
       <section className="cookie-independence ss-container" id={independence.id}>

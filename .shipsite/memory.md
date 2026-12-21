@@ -8,7 +8,8 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-21 · Keep this site's analytics at none (no ownerMeasurement) and generate the repair only from the current production version ver_9b467b1e-826, never adopting or restoring the old preview ver_8e5cfbd5-97a, while preserving t — owner's words: "AI Website Redesign 原项停采纠偏，仅从正式 ver_9b467b1e-826 生成一份新修复，保留现网来源与回滚检查。不要采用、恢复或发布旧预览 ver_8e5cfbd5-97a。" — examples, not rules: ver_9b467b1e-826; ver_8e5cfbd5-97a — why: The original item's correction was halted (停采纠偏) and must be rebuilt from the verified current source with rollback safety intact. (from owner)
+- 2026-12-21 · Verify the tool and export work only in an isolated environment, write nothing to production tests or historical event data, and halt the run if the source provenance cannot be confirmed or the build still shows aggregat — owner's words: "只在隔离环境验证工具和导出正常，模拟旧脚本进入事件接口也不写库。检查构建后实际浏览器脚本与请求，保留自动质检、安全、来源、版本、回滚校验，不手发，不向生产写测试。遇来源不能证实或构建仍为 aggregate 则按原保护停下。" — why: The operator requires no backfill, no writes to production, and a stop-and-protect outcome when verification fails. (from owner)
 
 ## Never do
 _(none yet)_

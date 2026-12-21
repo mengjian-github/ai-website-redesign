@@ -1048,12 +1048,12 @@
   "requiresBilling": true,
   "contactEmail": "hello@aiwebsiteredesign.net",
   "attribution": false,
+  "analytics": null,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
       "google_sign_in"
     ]
-  },
-  "analytics": null
+  }
 }

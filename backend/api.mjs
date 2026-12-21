@@ -75,8 +75,8 @@ async function contact(request, env) {
   const sourceOrigin = request.headers.get("Origin");
   if (sourceOrigin) {
     try {
-      if (new URL(sourceOrigin).origin !== new URL(request.url).origin) return fail("Submit the form from this site.", 403, { error: "cross_origin" });
-    } catch { return fail("Submit the form from this site.", 403, { error: "cross_origin" }); }
+      if (new URL(sourceOrigin).origin !== new URL(request.url).origin) return json({ error: "cross_origin", message: "Submit the form from this site." }, 403);
+    } catch { return json({ error: "cross_origin", message: "Submit the form from this site." }, 403); }
   }
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_json" }, 400);
@@ -115,7 +115,7 @@ export async function api(request, env) {
   if (path === "/api/auth/me" && method === "GET") return me(request, env);
   if (path === "/api/auth/logout" && method === "POST") return logout(request, env);
   if (path === "/api/_site/contact" && method === "POST") return contact(request, env);
-  if (path === "/api/_site/events" && method === "POST") return new Response(null, { status: 204 });
+  if (path === "/api/_site/events" && method === "POST") return event(request, env);
   if (path === "/api/pay/status" && method === "GET") return json(await paymentStatus(env));
   if (path === "/api/pay/plan" && method === "GET") {
     const user = await currentUser(request, env);

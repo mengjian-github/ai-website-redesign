@@ -71,7 +71,7 @@
         },
         {
           "title": "Step 5: Cut the cord",
-          "body": "For the strongest check, switch the Network panel to Offline after loading the editor. Continue editing and produce all three exports — the editor keeps working with zero network. A service that needed your file on a server cannot do this."
+          "body": "For the strongest check, switch the Network panel to Offline after loading the editor. Continue editing and produce all three exports — the editor keeps working with zero network, so a website redesign without uploading a screenshot is not a promise that quietly means a cloud queue elsewhere."
         },
         {
           "title": "Worked example, end to end",

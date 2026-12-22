@@ -20,6 +20,12 @@ export async function activePlan(env, userId) {
   return env.DB.prepare("SELECT * FROM plans WHERE user_id=? AND refunded_at IS NULL AND paid_until>? AND status IN ('active','trialing','past_due')").bind(userId, Date.now()).first();
 }
 export const canonicalTier = tier => String(tier || "").replace(/-year$/, "");
+// One-time packs are sold in payment mode; recurring plans in subscription mode.
+// Shared by checkout, the relay validator and the offline test harness so every
+// path maps a tier to its Stripe mode identically. No one-time pack is on sale
+// in this contract yet, so the set is empty and every tier is recurring.
+const oneTimeTiers = new Set([]);
+export const checkoutModeFor = tier => (oneTimeTiers.has(tier) ? "payment" : "subscription");
 export const allowanceFor = tier => canonicalTier(tier) === "studio" ? 80 : canonicalTier(tier) === "pro" ? 20 : 0;
 export const directionsFor = tier => canonicalTier(tier) === "studio" ? 3 : canonicalTier(tier) === "pro" ? 1 : 0;
 export function paymentKey(env) { return env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY; }

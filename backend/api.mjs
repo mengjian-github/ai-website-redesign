@@ -1,5 +1,6 @@
 import { ensureAllowance } from "./allowance.mjs";
 import { beginCheckout, beginPortal, paymentStatus, paymentWebhook } from "./billing.mjs";
+import { paymentRelay } from "./relay.mjs";
 import { activePlan, allowanceFor, b64, canonicalTier, cookie, cookies, currentUser, directionsFor, hash, hmac, json, page, paymentKey, randomToken, wantsHtml } from "./core.mjs";
 
 const secureCookie = request => new URL(request.url).protocol === "https:";
@@ -164,5 +165,6 @@ export async function api(request, env) {
   }
   if (path === "/api/pay/return" && method === "GET") return page("Checkout return", "A return to this page does not grant a paid plan. Access is enabled only after the payment provider's signed confirmation is processed. Your free editor and saved downloads remain available.");
   if (path === "/api/pay/webhook" && method === "POST") return paymentWebhook(request, env);
+  if (path === "/api/pay/relay" && method === "POST") return paymentRelay(request, env);
   return json({ error: "not_found" }, 404);
 }

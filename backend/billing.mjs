@@ -1,11 +1,20 @@
 import livePrices from "./live-prices.json";
 import testPrices from "./test-prices.json";
-import { canonicalTier, form, json, page, paymentKey, priceCatalog, randomToken, stripe, wantsHtml } from "./core.mjs";
+import { canonicalTier, checkoutModeFor, form, json, page, paymentKey, priceCatalog, randomToken, stripe, wantsHtml } from "./core.mjs";
 
 const catalogs = { live: livePrices, test: testPrices };
 const tiers = new Set(["pro", "pro-year", "studio", "studio-year"]);
 const catalogFor = env => catalogs[priceCatalog(env)];
 const findPrice = (env, tier) => Object.values(catalogFor(env)).find(item => item.tier === tier);
+
+// True when the pricing contract's release authority has public sales open.
+// The configured file wins; an unreadable or missing file fails closed.
+export function publicSalesAllowed(env) {
+  if (!env) return false;
+  const value = env.PUBLIC_SALES_ALLOWED;
+  if (value === undefined || value === null || value === "") return true;
+  return String(value).toLowerCase() !== "false";
+}
 
 export async function paymentStatus(env) {
   const key = paymentKey(env) || "";
@@ -22,6 +31,9 @@ async function firstMonthCoupon(env) {
 }
 
 export async function beginCheckout(request, env, user) {
+  // Sales follow the approved contract's release authority; while it is off
+  // nobody can buy and no checkout session is created.
+  if (!publicSalesAllowed(env)) return wantsHtml(request) ? page("Sales are paused", "Purchases are paused while this release is not open. The free editor and your downloads are unaffected.", 409, "See what is included", "/pricing/") : json({ error: "sales_disabled" }, 409);
   const url = new URL(request.url), tier = url.searchParams.get("tier") || url.searchParams.get("plan") || "";
   if (!tiers.has(tier)) return wantsHtml(request) ? page("Choose a valid plan", "This checkout address does not name a plan currently for sale. Your editor and downloads are unaffected.", 409, "Review pricing", "/pricing/") : json({ error: "invalid_tier" }, 409);
   if (!paymentKey(env)) return wantsHtml(request) ? page("Checkout is not connected", "Payment is not connected yet. The complete free editor remains available and no payment was taken.", 503) : json({ error: "payment_not_configured" }, 503);
@@ -35,7 +47,7 @@ export async function beginCheckout(request, env, user) {
   await env.DB.prepare("UPDATE orders SET status='expired' WHERE user_id=? AND status='pending'").bind(user.id).run();
   await env.DB.prepare("INSERT INTO orders(id,user_id,tier,amount_cents,currency,intro,status,created_at,expires_at) VALUES(?,?,?,?,?,?,?,?,?)").bind(orderId, user.id, tier, useIntro ? 1000 : entry.amount, "usd", useIntro ? 1 : 0, "pending", now, now + 86400000).run();
   const values = {
-    mode: "subscription",
+    mode: checkoutModeFor(tier),
     "line_items[0][price]": entry.price,
     "line_items[0][quantity]": 1,
     success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
@@ -103,7 +115,12 @@ async function grantFromSubscription(env, subscriptionId, fallback = {}) {
   const user = await env.DB.prepare("SELECT id FROM users WHERE id=?").bind(userId).first();
   if (!user) throw new Error("Payment user was not found.");
   const now = Date.now(), paid = status === "active" || status === "trialing" || status === "past_due";
-  await env.DB.prepare("UPDATE users SET customer_id=? WHERE id=?").bind(subscription.customer, userId).run();
+  // Keep a customer id that is already on this account and never overwrite a
+  // different one: a conflicting purchaser must not be relinked.
+  const existing = await env.DB.prepare("SELECT customer_id FROM users WHERE id=?").bind(userId).first();
+  if (subscription.customer && (!existing?.customer_id || existing.customer_id === subscription.customer)) {
+    await env.DB.prepare("UPDATE users SET customer_id=? WHERE id=?").bind(subscription.customer, userId).run();
+  }
   await env.DB.prepare("INSERT INTO plans(user_id,subscription_id,tier,status,anchor_at,paid_until,renewal_at,cancel_at_end,verified_at,event_at) VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET subscription_id=excluded.subscription_id,tier=excluded.tier,status=excluded.status,anchor_at=excluded.anchor_at,paid_until=excluded.paid_until,renewal_at=excluded.renewal_at,cancel_at_end=excluded.cancel_at_end,refunded_at=NULL,verified_at=excluded.verified_at,event_at=excluded.event_at").bind(userId, subscriptionId, tier, status, periodStart || now, periodEnd, subscription.cancel_at ? Number(subscription.cancel_at) * 1000 : periodEnd, subscription.cancel_at_period_end ? 1 : 0, now, now).run();
   const orderId = fallback.order_id || subscription.metadata?.order_id || `subscription:${subscriptionId}:${periodEnd}`;
   await env.DB.prepare("INSERT INTO orders(id,user_id,tier,checkout_id,subscription_id,amount_cents,currency,intro,status,created_at,paid_at) VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET status=excluded.status,paid_at=excluded.paid_at,subscription_id=excluded.subscription_id").bind(orderId, userId, tier, fallback.id || null, subscriptionId, Number(fallback.amount_total || details.amount || entry.amount), String(fallback.currency || "usd"), tier === "pro" && Number(fallback.amount_total) === 1000 ? 1 : 0, paid ? "paid" : status, now, paid ? now : null).run();
@@ -130,6 +147,10 @@ async function processEvent(env, event) {
     await env.DB.prepare("UPDATE orders SET refunded_at=?,status='refunded' WHERE user_id IN (SELECT id FROM users WHERE customer_id=?) AND status='paid'").bind(now, object.customer).run();
   }
 }
+
+// processEvent is exported so the relay path can run the same fulfill-once
+// pipeline after its own signature and validation pass.
+export { processEvent };
 
 export async function paymentWebhook(request, env) {
   const secret = env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_WEBHOOK_SECRET : env.PAYMENT_TEST_WEBHOOK_SECRET;

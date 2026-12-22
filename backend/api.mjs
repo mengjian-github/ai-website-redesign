@@ -94,12 +94,11 @@ async function contact(request, env) {
 
 const eventNames = new Set(["page_view", "task_start", "task_complete"]);
 const pages = new Set(["/", "/pricing", "/contact", "/privacy", "/cookies", "/terms", "/refund"]);
-const origins = new Set(["https://aiwebsiteredesign.net", "https://www.aiwebsiteredesign.net"]);
 const pageFields = new Set(["entrance", "referrer", "utm_source", "utm_medium", "utm_campaign", "utm_content"]);
 async function event(request, env) {
   const skip = () => new Response(null, { status: 204 });
   const url = new URL(request.url), h = request.headers;
-  if (env.SHIPSITE_ENVIRONMENT !== "production" || !origins.has(url.origin) || url.search || h.get("Origin") !== url.origin ||
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || url.search || h.get("Origin") !== url.origin ||
       h.get("DNT") === "1" || h.get("Sec-GPC") === "1" ||
       (h.has("Sec-Fetch-Site") && h.get("Sec-Fetch-Site") !== "same-origin") ||
       /headless|playwright|puppeteer|lighthouse|shipsite|crawler|bot\b/i.test(h.get("user-agent") || "") ||

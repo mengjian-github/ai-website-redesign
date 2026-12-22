@@ -1049,12 +1049,12 @@
   "contactEmail": "hello@aiwebsiteredesign.net",
   "attribution": false,
   "analytics": null,
+  "firstPartyOnly": true,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
       "google_sign_in"
     ]
-  },
-  "firstPartyOnly": true
+  }
 }

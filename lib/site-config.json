@@ -207,6 +207,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/ai-website-redesign-privacy/",
+      "contentKey": "ai-website-redesign-privacy",
+      "role": "guide",
+      "title": "AI Website Redesign Privacy: Does It Upload My Screenshot?",
+      "description": "Does AI website redesign upload your screenshot? Where the file is processed, what data is collected, and how to verify it yourself in DevTools' Network panel.",
+      "index": true,
+      "navLabel": "Screenshot privacy",
+      "lastModified": "2026-12-22",
+      "canonical": "/ai-website-redesign-privacy/"
     }
   ],
   "nav": [
@@ -1040,6 +1051,10 @@
         {
           "label": "Refund Policy",
           "href": "/refund/"
+        },
+        {
+          "label": "Screenshot privacy",
+          "href": "/ai-website-redesign-privacy/"
         }
       ]
     }

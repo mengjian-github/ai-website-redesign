@@ -163,7 +163,7 @@
   "faq": [
     {
       "question": "Does my screenshot leave my device?",
-      "answer": "No. The browser decodes the image and reads its pixels locally. The editor does not upload the screenshot. See the [privacy policy](/privacy/) for the separate handling of a contact message."
+      "answer": "No. The browser decodes the image and reads its pixels locally. The editor does not upload the screenshot. The [screenshot privacy guide](/ai-website-redesign-privacy/) shows how to verify that in DevTools yourself, and the [privacy policy](/privacy/) covers the separate handling of a contact message."
     },
     {
       "question": "Can I recover the original fonts, links, or wording?",

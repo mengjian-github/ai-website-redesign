@@ -946,8 +946,8 @@
   },
   "publicSalesAllowed": false,
   "runtimePrivacy": {
-    "analytics": "none",
-    "requiresConsent": true
+    "analytics": "aggregate",
+    "requiresConsent": false
   },
   "demandSelectionHash": "6482f3f1155c5054f08ae11c46087e81460093821b3c9d28c6295f7f3bfb829e",
   "assetPlan": [
@@ -1055,5 +1055,6 @@
       "own_domain",
       "google_sign_in"
     ]
-  }
+  },
+  "firstPartyOnly": true
 }

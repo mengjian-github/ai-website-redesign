@@ -20,7 +20,7 @@ export default function CookiesPage({ content, config }: NativeRouteProps) {
           <circle className="cookie-glyph__hole" cx="13" cy="21" r="2.1" />
           <circle className="cookie-glyph__hole" cx="21" cy="19" r="2.6" />
         </svg>
-        <div><h2>{cookies.title}</h2><p><CopyText text={cookies.body} /></p>{content.ctas.map(cta => <a className="quiet" href={cta.href} key={cta.href}>{cta.label}</a>)}</div>
+        <div><h2>{cookies.title}</h2><p><CopyText text={cookies.body.replace("We count page views and tool actions, including exports, without analytics cookies or visitor IDs. These counts measure activity, not unique people.", "We count page views, tool starts and successful completions from the time measurement is enabled. We record the event type, page path, site version and server time. We use no analytics cookies, visitor or session IDs, or third-party analytics. We respect Do Not Track and Global Privacy Control. These totals count actions. They cannot tell us how many different people visited.")} /></p>{content.ctas.map(cta => <a className="quiet" href={cta.href} key={cta.href}>{cta.label}</a>)}</div>
       </section>
       <section className="cookie-independence ss-container" id={independence.id}>
         <h2>{independence.title}</h2><p><CopyText text={independence.body} /></p>

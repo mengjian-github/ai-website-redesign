@@ -92,17 +92,43 @@ async function contact(request, env) {
   return json({ ok: true, stored: true, duplicate: !inserted.meta.changes, id, message: "Your message was stored. Expect a reply at the email you provided." }, 201);
 }
 
-const eventNames = new Set(["page_view", "task_start", "task_complete", "task_error", "export", "paywall_shown", "cta_click", "price_view", "first_paid_use", "checkout_completed", "checkout_expired", "first_tool_use", "result_download", "result_export", "result_share", "sample_used", "error_shown", "second_run", "adjustment_after_result", "example_loaded"]);
+const eventNames = new Set(["page_view", "task_start", "task_complete"]);
+const pages = new Set(["/", "/pricing", "/contact", "/privacy", "/cookies", "/terms", "/refund"]);
+const origins = new Set(["https://aiwebsiteredesign.net", "https://www.aiwebsiteredesign.net"]);
+const pageFields = new Set(["entrance", "referrer", "utm_source", "utm_medium", "utm_campaign", "utm_content"]);
 async function event(request, env) {
-  const body = await request.json().catch(() => null);
-  if (!body || typeof body !== "object" || !eventNames.has(body.name)) return json({ error: "invalid_event" }, 400);
-  const path = String(body.path || "").slice(0, 500);
-  if (!path.startsWith("/")) return json({ error: "invalid_path" }, 400);
-  const aggregate = !body.sid, allowed = ["capability", "operation", "state", "reason", "retry", "probe", "format", "where", "moment", "offer", "tier", "variant", "experiment", "rating"];
-  const source = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
-  const props = Object.fromEntries(Object.entries(source).filter(([key]) => !["sid", "attempt_id", "checkout_reference"].includes(key) && (!aggregate || allowed.includes(key))).slice(0, 30));
-  if (JSON.stringify(props).length > 8192) return json({ error: "invalid_props" }, 400);
-  await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)").bind(crypto.randomUUID(), body.name, path, JSON.stringify(props), new Date().toISOString(), aggregate ? null : String(body.sid).slice(0, 200)).run();
+  const skip = () => new Response(null, { status: 204 });
+  const url = new URL(request.url), h = request.headers;
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !origins.has(url.origin) || url.search || h.get("Origin") !== url.origin ||
+      h.get("DNT") === "1" || h.get("Sec-GPC") === "1" ||
+      (h.has("Sec-Fetch-Site") && h.get("Sec-Fetch-Site") !== "same-origin") ||
+      /headless|playwright|puppeteer|lighthouse|shipsite|crawler|bot\b/i.test(h.get("user-agent") || "") ||
+      [...h.keys()].some(k => /^x-(?:shipsite-)?(?:probe|qa|test|synthetic|preview|smoke)(?:-|$)/i.test(k)) ||
+      !/^application\/json(?:;|$)/i.test(h.get("content-type") || "") ||
+      Number(h.get("content-length")) > 4096) return skip();
+  const raw = await request.text();
+  if (raw.length > 4096) return skip();
+  let body;
+  try { body = JSON.parse(raw); } catch { return skip(); }
+  if (!body || !eventNames.has(body.name) || typeof body.path !== "string" ||
+      Object.keys(body).some(k => !["name","path","props","sid"].includes(k)) ||
+      ("sid" in body && body.sid !== "")) return skip();
+  const path = body.path === "/" ? "/" : body.path.replace(/\/$/, "");
+  if (!pages.has(path) || body.path === "//" || (body.name !== "page_view" && path !== "/")) return skip();
+  const p = body.props;
+  if (!p || typeof p !== "object" || Array.isArray(p)) return skip();
+  const version = p.site_version_id;
+  if (typeof version !== "string" || !/^ver_[a-f0-9]{8}-[a-f0-9]{3}$/.test(version) ||
+      ["ver_1714962e-ad1","ver_0b32217b-b44","ver_8e5cfbd5-97a","ver_9b467b1e-826"].includes(version)) return skip();
+  for (const key of Object.keys(p)) {
+    if (key === "site_version_id") continue;
+    if (body.name === "page_view" && pageFields.has(key)) continue;
+    if (body.name === "task_start" && key === "retry" && p.retry === true) continue;
+    return skip();
+  }
+  const result = await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)")
+    .bind(crypto.randomUUID(), body.name, path, JSON.stringify({site_version_id: version}), new Date().toISOString(), null).run();
+  if (result?.success !== true || result.meta?.changes !== 1) return json({error:"event_unavailable"},503);
   return json({ accepted: true });
 }
 

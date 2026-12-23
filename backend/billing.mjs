@@ -17,12 +17,31 @@ export function publicSalesAllowed(env) {
   return String(value).toLowerCase() !== "false";
 }
 
+// A Worker deployed before its PAYMENT_RELAY_VERIFIED binding exists keeps
+// checkout closed until that flag lands; a Worker whose deployed code never
+// asks for it is ready on its live key alone.
+export function relayGateReady(env) {
+  if (!env) return false;
+  if (Object.prototype.hasOwnProperty.call(env, "PAYMENT_RELAY_VERIFIED")) return env.PAYMENT_RELAY_VERIFIED === true;
+  return true;
+}
+
 export async function paymentStatus(env) {
   const key = paymentKey(env) || "";
   const catalog = catalogFor(env);
-  return { ready: Boolean(key) && Object.keys(catalog).length === 4, keysBound: Boolean(key), mode: key.startsWith("sk_live_") || key.startsWith("rk_live_") ? "live" : "test", project: env.SHIPSITE_PROJECT_ID, products: Object.fromEntries(Object.entries(catalog).map(([key, value]) => [key, { product: value.product, price: value.price }])) };
+  return {
+    ready: Boolean(key) && Object.keys(catalog).length === 4 && relayGateReady(env),
+    keysBound: Boolean(key),
+    mode: key.startsWith("sk_live_") || key.startsWith("rk_live_") ? "live" : "test",
+    project: env.SHIPSITE_PROJECT_ID,
+    relayVerified: relayGateReady(env),
+    products: Object.fromEntries(Object.entries(catalog).map(([key, value]) => [key, { product: value.product, price: value.price }]))
+  };
 }
 
+// The intro offer the pricing page states: Review Pro's first month at half
+// price, once, for a first-time customer only. `duration: once` and the
+// first-purchase check in beginCheckout are what make it one-time.
 async function firstMonthCoupon(env) {
   const id = `shipsite_${env.SHIPSITE_PROJECT_ID}_first_month_50`.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 120);
   try { return await stripe(env, `coupons/${encodeURIComponent(id)}`); } catch (error) {
@@ -35,6 +54,7 @@ export async function beginCheckout(request, env, user) {
   // Sales follow the approved contract's release authority; while it is off
   // nobody can buy and no checkout session is created.
   if (!publicSalesAllowed(env)) return wantsHtml(request) ? page("Sales are paused", "Purchases are paused while this release is not open. The free editor and your downloads are unaffected.", 409, "See what is included", "/pricing/") : json({ error: "sales_disabled" }, 409);
+  if (!relayGateReady(env)) return wantsHtml(request) ? page("Checkout is not connected", "Payment is not connected yet. The complete free editor remains available and no payment was taken.", 503) : json({ error: "payment_not_configured" }, 503);
   const url = new URL(request.url);
   const tier = url.searchParams.get("tier") || url.searchParams.get("plan") || "";
   const period = url.searchParams.get("interval") || url.searchParams.get("period") || "";
@@ -151,7 +171,10 @@ async function processEvent(env, event) {
     await env.DB.prepare("UPDATE orders SET invoice_id=? WHERE subscription_id=? AND invoice_id IS NULL").bind(object.id, object.subscription).run();
   } else if (event.type === "charge.refunded") {
     const now = Date.now();
-    await env.DB.prepare("UPDATE plans SET refunded_at=?,status='refunded' WHERE subscription_id IN (SELECT subscription_id FROM orders WHERE checkout_id IN (SELECT id FROM orders WHERE user_id IN (SELECT id FROM users WHERE customer_id=?)))").bind(now, object.customer).run();
+    // Refund ownership follows the charge's customer: only the plan and the
+    // orders of that paying customer are marked refunded, nothing else.
+    if (!object.customer) return;
+    await env.DB.prepare("UPDATE plans SET refunded_at=?,status='refunded' WHERE subscription_id IN (SELECT subscription_id FROM orders WHERE user_id IN (SELECT id FROM users WHERE customer_id=?))").bind(now, object.customer).run();
     await env.DB.prepare("UPDATE orders SET refunded_at=?,status='refunded' WHERE user_id IN (SELECT id FROM users WHERE customer_id=?) AND status='paid'").bind(now, object.customer).run();
   }
 }
@@ -163,17 +186,22 @@ export { processEvent };
 export async function paymentWebhook(request, env) {
   const secret = env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_WEBHOOK_SECRET : env.PAYMENT_TEST_WEBHOOK_SECRET;
   const payload = await request.text();
-  if (!secret || !(await validSignature(payload, request.headers.get("stripe-signature"), secret))) return json({ error: "invalid_signature" }, 400);
+  const signature = request.headers.get("stripe-signature");
+  if (!secret || !signature) return json({ error: "webhook_not_configured" }, 503);
+  if (!await validSignature(payload, signature, secret)) return json({ error: "invalid_signature" }, 400);
   let event;
-  try { event = JSON.parse(payload); } catch { return json({ error: "invalid_json" }, 400); }
-  if (!event.id || !event.type) return json({ error: "invalid_event" }, 400);
-  const duplicate = await env.DB.prepare("SELECT event_id FROM payment_events WHERE event_id=?").bind(event.id).first();
-  if (duplicate) return json({ received: true, duplicate: true });
-  await env.DB.prepare("INSERT INTO payment_events(event_id,event_at,processed_at) VALUES(?,?,?)").bind(event.id, Number(event.created || 0) * 1000, Date.now()).run();
-  try { await processEvent(env, event); } catch (error) {
-    await env.DB.prepare("DELETE FROM payment_events WHERE event_id=?").bind(event.id).run();
-    console.error("webhook_processing_failed", event.type, error.message);
-    return json({ error: "processing_failed" }, 500);
+  try { event = JSON.parse(payload); } catch { return json({ error: "invalid_payload" }, 400); }
+  if (!event?.id || !event?.type || !event?.data?.object) return json({ error: "invalid_payload" }, 400);
+  const id = String(event.id), type = String(event.type);
+  try {
+    const inserted = await env.DB.prepare("INSERT INTO payment_events(provider,stripe,event_id,event_type,payload,created_at,processed_at) VALUES('stripe',?, ?, ?, ?, ?, ?) ON CONFLICT(provider,event_id) DO NOTHING").bind(id, type, payload, Date.now(), Date.now()).run();
+    if (inserted?.meta?.changes === 0) return json({ ok: true, duplicate: true });
+  } catch { return json({ error: "event_unavailable" }, 503); }
+  try {
+    await processEvent(env, event);
+    return json({ ok: true });
+  } catch (error) {
+    await env.DB.prepare("UPDATE payment_events SET error=? WHERE provider='stripe' AND event_id=?").bind(String(error?.message || error).slice(0, 500), id).run();
+    throw error;
   }
-  return json({ received: true });
 }

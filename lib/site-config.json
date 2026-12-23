@@ -953,9 +953,9 @@
       "From a local screenshot or sample, extract a palette, let the user mark regions and pick color pairs to measure contrast, build an editable mockup with mobile/desktop previews, and export CSS tokens, standalone HTML and a ranked checklist."
     ],
     "requiresAuth": false,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1064,12 +1064,5 @@
   "contactEmail": "hello@aiwebsiteredesign.net",
   "attribution": false,
   "analytics": null,
-  "firstPartyOnly": true,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  }
+  "firstPartyOnly": true
 }

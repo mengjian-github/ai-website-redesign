@@ -5,6 +5,7 @@ import {usePathname} from 'next/navigation'
 import {useEffect,useState} from 'react'
 import type {Route,SiteConfig} from '@/lib/site-config'
 import {uiStringsFor} from '@/lib/ui-strings'
+import {AccountArea} from '../AccountArea'
 
 export function SiteHeader({config,route,routePath,currentPath}:{config:SiteConfig;route?:Route;routePath?:string;currentPath?:string}){
  const pathname=usePathname()
@@ -20,9 +21,10 @@ export function SiteHeader({config,route,routePath,currentPath}:{config:SiteConf
    <Link className="brand" href="/" aria-label={`${config.brandName} ${t.home}`}><img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width="40" height="40"/><span>{config.brandName}</span></Link>
    <nav className="desktop-nav" aria-label={t.primaryNav}>{nav.map(item=><Link key={item.href} href={item.href} aria-current={path===item.href?'page':undefined}>{item.label}</Link>)}</nav>
    <a className="header-editor" href="/#editor">{t.choose}</a>
+   <AccountArea className="header-account"/>
    <button className="menu-button" type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open?t.closeMenu:t.openMenu} onClick={()=>setOpen(value=>!value)}><span aria-hidden="true">{open?'×':'☰'}</span><span>{t.menu}</span></button>
   </div>
-  {open?<nav id="mobile-menu" className="mobile-menu" aria-label={t.mobileNav}>{nav.map(item=><Link key={item.href} href={item.href} aria-current={path===item.href?'page':undefined}>{item.label}</Link>)}</nav>:null}
+  {open?<nav id="mobile-menu" className="mobile-menu" aria-label={t.mobileNav}>{nav.map(item=><Link key={item.href} href={item.href} aria-current={path===item.href?'page':undefined}>{item.label}</Link>)}<AccountArea layout="list" className="mobile-account"/></nav>:null}
  </header>
 }
 

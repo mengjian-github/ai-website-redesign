@@ -156,7 +156,9 @@ export async function api(request, env) {
     return json(JSON.parse(key.public_jwk));
   }
   if (path === "/api/pay/checkout" && method === "GET") {
-    return wantsHtml(request) ? page("Subscriptions are not on sale", "New subscriptions are paused for this launch. The standard editor and all three local downloads remain free.", 403, "Open the free editor", "/#editor") : json({ error: "sales_paused" }, 403);
+    const user = await currentUser(request, env);
+    if (!user) return Response.redirect(`${url.origin}/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`, 303);
+    try { return await beginCheckout(request, env, user); } catch (error) { return wantsHtml(request) ? page("Checkout is not available", "Checkout could not be started right now. Your free editor and saved downloads are unaffected.", 503, "Review pricing", "/pricing/") : json({ error: error.code || "checkout_unavailable" }, 503); }
   }
   if (path === "/api/pay/portal" && method === "GET") {
     const user = await currentUser(request, env);

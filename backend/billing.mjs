@@ -1,9 +1,10 @@
 import livePrices from "./live-prices.json";
 import testPrices from "./test-prices.json";
 import { canonicalTier, checkoutModeFor, form, json, page, paymentKey, priceCatalog, randomToken, stripe, wantsHtml } from "./core.mjs";
+import { resolveCheckoutPlan, TIERS } from "./checkout-plan.mjs";
 
 const catalogs = { live: livePrices, test: testPrices };
-const tiers = new Set(["pro", "pro-year", "studio", "studio-year"]);
+const tiers = TIERS;
 const catalogFor = env => catalogs[priceCatalog(env)];
 const findPrice = (env, tier) => Object.values(catalogFor(env)).find(item => item.tier === tier);
 
@@ -34,11 +35,18 @@ export async function beginCheckout(request, env, user) {
   // Sales follow the approved contract's release authority; while it is off
   // nobody can buy and no checkout session is created.
   if (!publicSalesAllowed(env)) return wantsHtml(request) ? page("Sales are paused", "Purchases are paused while this release is not open. The free editor and your downloads are unaffected.", 409, "See what is included", "/pricing/") : json({ error: "sales_disabled" }, 409);
-  const url = new URL(request.url), tier = url.searchParams.get("tier") || url.searchParams.get("plan") || "";
+  const url = new URL(request.url);
+  const tier = url.searchParams.get("tier") || url.searchParams.get("plan") || "";
+  const period = url.searchParams.get("interval") || url.searchParams.get("period") || "";
   if (!tiers.has(tier)) return wantsHtml(request) ? page("Choose a valid plan", "This checkout address does not name a plan currently for sale. Your editor and downloads are unaffected.", 409, "Review pricing", "/pricing/") : json({ error: "invalid_tier" }, 409);
   if (!paymentKey(env)) return wantsHtml(request) ? page("Checkout is not connected", "Payment is not connected yet. The complete free editor remains available and no payment was taken.", 503) : json({ error: "payment_not_configured" }, 503);
-  const entry = findPrice(env, tier);
-  if (!entry) return json({ error: "price_not_configured" }, 503);
+  let entry;
+  try { entry = resolveCheckoutPlan({ tier, period, catalog: catalogFor(env) }); }
+  catch (error) {
+    if (error.code === "missing_price") return json({ error: "price_not_configured" }, 503);
+    if (error.code === "wrong_interval") return wantsHtml(request) ? page("Choose a valid plan", "This checkout address does not name a plan currently for sale. Your editor and downloads are unaffected.", 409, "Review pricing", "/pricing/") : json({ error: "invalid_tier" }, 409);
+    throw error;
+  }
   const previous = await env.DB.prepare("SELECT COUNT(*) AS count FROM orders WHERE user_id=? AND status IN ('paid','complete')").bind(user.id).first();
   const firstPurchase = Number(previous?.count || 0) === 0;
   const useIntro = tier === "pro" && firstPurchase;

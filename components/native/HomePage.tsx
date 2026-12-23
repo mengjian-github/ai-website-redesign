@@ -28,6 +28,15 @@ export default function HomePage({content,config,route}:NativeRouteProps){
      <figure><img loading="lazy" src="/images/visit-mobile.png" alt="Mobile draft with the same clinic booking headline and action"/><figcaption>Mobile · same draft</figcaption></figure>
    </div>
    <p>Draft contrast reads <strong>13.14:1</strong>. That’s the draft’s text and background, not a second measurement of the green button. The previews help you spot awkward breaks, but you still need to <a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">check reflow</a> on the live page.</p>
+   <table className="ss-contrast-table">
+     <caption>The same check, step by step</caption>
+     <thead><tr><th scope="col">Where</th><th scope="col">Colors</th><th scope="col">Ratio</th><th scope="col">Verdict</th></tr></thead>
+     <tbody>
+       <tr><td>Original button lettering</td><td>#FFFFFF on #287262</td><td>5.72:1</td><td>Passes AA (4.5:1)</td></tr>
+       <tr><td>Draft heading</td><td>edited draft</td><td>13.14:1</td><td>Passes AAA (7:1)</td></tr>
+       <tr><td>Live page after redesign</td><td>—</td><td>measure again</td><td>Check reflow too</td></tr>
+     </tbody>
+   </table>
  </Section>
  <Section>
    <details className="ss-faq-item">
@@ -53,6 +62,10 @@ export default function HomePage({content,config,route}:NativeRouteProps){
      <p><CopyText text={s.body}/></p>
    </Section>
  ))}
+ <Section title="Redesign your screenshot" className="ss-closing">
+   <p>Everything above is one loop: give a screenshot, check the wording, download the draft. Bring the page you actually want to change.</p>
+   <a className="ss-primary" href="#editor">Choose a screenshot</a>
+ </Section>
  {content.faq?.length?<Section title={t.faq}><Faq items={content.faq}/></Section>:null}
  </main><SiteFooter config={config}/></>
 }

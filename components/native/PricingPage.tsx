@@ -44,6 +44,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
       <section className="ownership-note ss-container" id={trust.id}>
         <h2>{trust.title}</h2><p><CopyText text={trust.body} /></p>
       </section>
+      <section className="ownership-note ss-container" id="billing-management">
+        <h2>Manage or cancel your subscription</h2>
+        <p>Sign in with the Google account you paid with and open the billing portal to see invoices, change your plan, or cancel. Cancelling stops the next renewal; your paid report allowance stays available until the period you already paid for ends.</p>
+        <a className="ss-secondary" href="/api/pay/portal" data-shipsite-billing-portal="true">Open the billing portal</a>
+      </section>
       {content.faq && <Section id="faq" title={t.faq}><Faq items={content.faq} /></Section>}
     </main>
     <SiteFooter config={config} />

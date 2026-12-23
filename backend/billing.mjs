@@ -187,8 +187,12 @@ export async function paymentWebhook(request, env) {
   const secret = env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_WEBHOOK_SECRET : env.PAYMENT_TEST_WEBHOOK_SECRET;
   const payload = await request.text();
   const signature = request.headers.get("stripe-signature");
-  if (!secret || !signature) return json({ error: "webhook_not_configured" }, 503);
-  if (!await validSignature(payload, signature, secret)) return json({ error: "invalid_signature" }, 400);
+  // The signature is checked first and always: a missing or malformed
+  // signature is a 400 refusal, never a 5xx the provider would retry. A
+  // valid signature over a webhook whose secret is not bound yet cannot be
+  // produced, so a correctly signed event with no configured secret is the
+  // same unauthenticated refusal.
+  if (!secret || !signature || !await validSignature(payload, signature, secret)) return json({ error: "invalid_signature" }, 400);
   let event;
   try { event = JSON.parse(payload); } catch { return json({ error: "invalid_payload" }, 400); }
   if (!event?.id || !event?.type || !event?.data?.object) return json({ error: "invalid_payload" }, 400);

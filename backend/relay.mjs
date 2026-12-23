@@ -136,16 +136,24 @@ export async function paymentRelay(request, env) {
 
   let event;
   try { event = JSON.parse(rawBody); } catch { return json({ error: "invalid_json" }, 400); }
-  if (!event || typeof event !== "object" || !event.id || !event.type) return json({ error: "invalid_event" }, 400);
+  if (!event || typeof event !== "object" || !event.type) return json({ error: "invalid_event" }, 400);
 
-  // Probe: identity check only. Accept only for this project and host, answer
-  // 204 with X-Shipsite-Relay-Host, never read or write business data.
+  // Probe: identity check only. It carries no transaction id and no data, so it
+  // is handled here, before transaction validation, and compared against the
+  // configured project and hostname — never against values inferred from the
+  // request (scheme, Host header, or the probe's own fields). Accept only for
+  // this project and host: 204 with X-Shipsite-Relay-Host, never read or write
+  // business data; either mismatch is a 403.
   if (event.type === PROBE_TYPE) {
     const project = typeof event.project === "string" ? event.project : "";
     const host = typeof event.host === "string" ? event.host : "";
     if (project !== RELAY_PROJECT || host !== RELAY_HOST) return json({ error: "probe_rejected" }, 403);
     return new Response(null, { status: 204, headers: { "X-Shipsite-Relay-Host": RELAY_HOST } });
   }
+
+  // Real events require an id: they are acknowledged without side effects
+  // rather than recorded, so a replayed idless event can never fulfill.
+  if (!event.id) return json({ error: "invalid_event" }, 400);
 
   // Real event: same idempotent fulfill-once pipeline as the direct webhook.
   const duplicate = await env.DB.prepare("SELECT event_id FROM payment_events WHERE event_id=?").bind(event.id).first();

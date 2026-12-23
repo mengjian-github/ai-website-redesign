@@ -28,7 +28,14 @@ const oneTimeTiers = new Set([]);
 export const checkoutModeFor = tier => (oneTimeTiers.has(tier) ? "payment" : "subscription");
 export const allowanceFor = tier => canonicalTier(tier) === "studio" ? 80 : canonicalTier(tier) === "pro" ? 20 : 0;
 export const directionsFor = tier => canonicalTier(tier) === "studio" ? 3 : canonicalTier(tier) === "pro" ? 1 : 0;
-export function paymentKey(env) { return env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY; }
+// Production always charges with the live key. Everywhere else the test key
+// wins; a non-production environment may only fall back to the other variable
+// when it clearly holds a Stripe test key (sk_test_/rk_test_), never a live one.
+const isTestKey = key => typeof key === "string" && (key.startsWith("sk_test_") || key.startsWith("rk_test_"));
+export function paymentKey(env) {
+  if (env.SHIPSITE_ENVIRONMENT === "production") return env.PAYMENT_SECRET_KEY;
+  return env.PAYMENT_TEST_SECRET_KEY || (isTestKey(env.PAYMENT_SECRET_KEY) ? env.PAYMENT_SECRET_KEY : "");
+}
 export function priceCatalog(env) { return env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test"; }
 export async function stripe(env, path, options = {}) {
   const key = paymentKey(env);

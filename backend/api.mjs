@@ -49,9 +49,33 @@ async function googleCallback(request, env) {
   } catch { return json({ error: "oauth_failed" }, 409); }
 }
 
+// SHA-256 hex of the shipsite_session cookie token — the shipsite_sessions
+// table the platform auth module writes (id, token_hash, user_sub, user_email,
+// expires_at ISO) keys its rows by exactly this digest.
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+// The platform sign-in session, if any is unexpired. Reads only
+// shipsite_sessions, never the site's own `sessions` table.
+async function shipsiteSession(request, env) {
+  const token = cookies(request).shipsite_session;
+  if (!token) return null;
+  const row = await env.DB.prepare("SELECT * FROM shipsite_sessions WHERE token_hash=? AND expires_at>?")
+    .bind(await sha256Hex(token), new Date().toISOString()).first();
+  if (!row) return null;
+  // The profile's name and picture live in the site's users row (keyed by the
+  // google sub or the google:<sub> id the site's own callback used to write).
+  const profile = await env.DB.prepare("SELECT id,email,name,picture FROM users WHERE google_sub=? OR id=?")
+    .bind(row.user_sub, `google:${row.user_sub}`).first();
+  const userId = profile?.id || `google:${row.user_sub}`;
+  return { id: userId, email: row.user_email || profile?.email || null, name: profile?.name || null, picture: profile?.picture || null };
+}
+
 async function me(request, env) {
-  const user = await currentUser(request, env);
-  if (!user) return json({ signedIn: false, user: null, plan: "free", subscription: false });
+  const user = (await shipsiteSession(request, env)) || await currentUser(request, env);
+  if (!user) return json({ signedIn: false, user: null }, 401);
   const plan = await activePlan(env, user.id), tier = canonicalTier(plan?.tier || "free");
   return json({ signedIn: true, user: { email: user.email, name: user.name || null, picture: user.picture || null }, plan: tier, subscription: Boolean(plan), tier: plan?.tier || "free", entitlement: { enhancedExportsPerMonth: allowanceFor(tier), directionsPerReport: directionsFor(tier), paidUntil: plan?.paid_until || null } });
 }
@@ -59,7 +83,11 @@ async function me(request, env) {
 async function logout(request, env) {
   const token = cookies(request).__session;
   if (token) await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(await hash(token)).run();
-  const secure = secureCookie(request), headers = { "set-cookie": [cookie("__session", "", 0, secure), sessionHint("", 0, secure)] };
+  // The platform sign-in session is revoked the same way: its row is deleted
+  // from shipsite_sessions by the SHA-256 hex of the shipsite_session token.
+  const shipsiteToken = cookies(request).shipsite_session;
+  if (shipsiteToken) await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash=?").bind(await sha256Hex(shipsiteToken)).run();
+  const secure = secureCookie(request), headers = { "set-cookie": [cookie("__session", "", 0, secure), cookie("shipsite_session", "", 0, secure), cookie("shipsite_session_hint", "", 0, secure), sessionHint("", 0, secure)] };
   if (request.headers.get("x-requested-with") === "fetch" || !wantsHtml(request)) return json({ ok: true }, 200, headers);
   return new Response(null, { status: 303, headers: { ...headers, location: "/" } });
 }

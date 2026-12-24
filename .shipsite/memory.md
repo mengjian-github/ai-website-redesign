@@ -16,11 +16,14 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
+- 2026-12-24 · 首页首屏全页只保留一枚实心主按钮——工作台里的「Choose a screenshot」；页眉「Start a draft」入口做成胭脂描边按钮，结果态以实算的对比度大读数（如 10.13:1）为主角。 — why: 站长原则要求单一实心主操作与工具优先；此前草稿页眉与工作台各有一枚实心按钮，已改为描边入口。 (from run_7acef195-c5d-design)
 - 2026-12-21 · Maker chose build: The sandbox build check runs to the end and reports its result inside the pre-deploy gate window, so this version can be deployed. Concretely: (1) reproduce the — why: The only finding is in the build pipeline, not in the product: the pre-deploy gate recorded that the sandbox build check reported no result inside its window, so nothing was deployed. There is no tester report, no real-path run and no previ (from run_ab3924be-783)
 - 2026-12-17 · 标准编辑与三种本地文件不设登录门槛，订阅只用于增强评审报告。 — why: 站主要求保留收费，最新定价文案明确了报告次数和方向数，不能把原有免费下载改成收费。 (from run_d20d54ab-f64-design)
 
 ## Open issues
+- 2026-12-24 · QA keeps finding: site-outcome:checkout-manage-missing: the site sells a subscription and its pricing page offers no way to manage or cancel it, on the page or in its menus (a control marked data-shipsite-billing-portal  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_f6b6d7ac-568-infra-qa)
+- 2026-12-24 · 本站云浏览器被站长关闭，render_draft 出不了图；设计阶段用 self_check_draft 与 check_design 闭环交付，不要等截图。 — why: 本轮 render_draft 两次返回 owner_browser_unavailable:cloud_browser_held，首屏只能靠源码自检与契约校验证明。 (from run_7acef195-c5d-design)
 - 2026-12-21 · Run run_ab3924be-783 was never deployed: the sandbox build check reported no result inside the pre-deploy gate window; the next build must reproduce the check, find the step that never finishes or never reports, and make — why: build_check excerpt: generated_build_failed:pre_deploy_gate:build_check_callback_missing. No tester report and no real-path run exist for that version, so nothing about the pages was measured. (from run_ab3924be-783)
 
 ## Lessons
-_(none yet)_
+- 2026-12-24 · 对比度读数必须按 WCAG 相对亮度公式实算，且草稿、契约、文案三处一致：#114A3E 压 #FFFFFF 为 10.13:1、#287262 为 5.72:1、#1F2937 为 14.68:1、#767676 为 4.54:1、#8A8A8A 为 3.45:1；此前草稿里的 9.84 与 5.80 是手算错误。 — why: 验收用例与首页草稿曾因手算错误写成 9.84:1 / 5.80:1，与 tool_specs 实算的 10.13:1 / 5.72:1 不一致；构建与质检会按契约数字逐项核对。 (from run_7acef195-c5d-design)

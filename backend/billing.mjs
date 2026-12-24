@@ -1,5 +1,5 @@
-import livePrices from "./live-prices.json";
-import testPrices from "./test-prices.json";
+import livePrices from "./live-prices.json" with { type: "json" };
+import testPrices from "./test-prices.json" with { type: "json" };
 import { canonicalTier, checkoutModeFor, form, json, page, paymentKey, priceCatalog, randomToken, stripe, wantsHtml } from "./core.mjs";
 import { resolveCheckoutPlan, TIERS } from "./checkout-plan.mjs";
 
@@ -114,6 +114,31 @@ export async function beginPortal(request, env, user) {
   return new Response(null, { status: 303, headers: { location: session.url } });
 }
 
+// Fulfillment for an ALREADY VERIFIED Stripe event (the webhook has checked
+// STRIPE_WEBHOOK_SECRET, the relay mount OWNER_RELAY_SECRET — nothing here
+// touches signatures or secrets). The shared pipeline is processEvent: order,
+// buyer, plan, price, currency, amount, livemode, refund and subscription
+// rules all live there, and every write is idempotent. Dedupe is by Stripe
+// event id in payment_events (shared by the webhook and the relay, so a
+// retry through either path commits once), and by order/business effect on
+// the unique orders and plans rows. Returns {received:true} only after the
+// writes commit; a failure throws so the caller never acknowledges an
+// unfulfilled event, and the receipt row is removed before the throw so a
+// retry of the same event can commit its writes.
+export async function fulfillStripeEvent(event, env) {
+  if (!event?.id || !event?.type || !event?.data?.object) throw Object.assign(new Error('invalid_payload'), { status: 400 });
+  const inserted = await env.DB.prepare('INSERT OR IGNORE INTO payment_events(event_id,event_at,processed_at) VALUES(?,?,?)')
+    .bind(String(event.id), Date.now(), Date.now()).run();
+  if (inserted?.meta?.changes === 0) return { received: true, duplicate: true };
+  try {
+    await processEvent(env, event);
+  } catch (error) {
+    await env.DB.prepare('DELETE FROM payment_events WHERE event_id=?').bind(String(event.id)).run();
+    throw error;
+  }
+  return { received: true };
+}
+
 function signatureParts(header) {
   const parts = String(header || "").split(",").map(item => item.split("="));
   return { timestamp: parts.find(([key]) => key === "t")?.[1], signatures: parts.filter(([key]) => key === "v1").map(([, value]) => value) };
@@ -196,16 +221,13 @@ export async function paymentWebhook(request, env) {
   let event;
   try { event = JSON.parse(payload); } catch { return json({ error: "invalid_payload" }, 400); }
   if (!event?.id || !event?.type || !event?.data?.object) return json({ error: "invalid_payload" }, 400);
-  const id = String(event.id), type = String(event.type);
+  // Signature verified: hand the event to the shared fulfillment pipeline
+  // (the same code the /api/pay/relay mount runs), which dedupes and commits.
   try {
-    const inserted = await env.DB.prepare("INSERT INTO payment_events(provider,stripe,event_id,event_type,payload,created_at,processed_at) VALUES('stripe',?, ?, ?, ?, ?, ?) ON CONFLICT(provider,event_id) DO NOTHING").bind(id, type, payload, Date.now(), Date.now()).run();
-    if (inserted?.meta?.changes === 0) return json({ ok: true, duplicate: true });
-  } catch { return json({ error: "event_unavailable" }, 503); }
-  try {
-    await processEvent(env, event);
-    return json({ ok: true });
+    const outcome = await fulfillStripeEvent(event, env);
+    return json(outcome);
   } catch (error) {
-    await env.DB.prepare("UPDATE payment_events SET error=? WHERE provider='stripe' AND event_id=?").bind(String(error?.message || error).slice(0, 500), id).run();
+    if (error?.status === 409 || error?.status === 400) return json({ error: String(error?.message || 'rejected') }, error.status);
     throw error;
   }
 }

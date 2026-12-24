@@ -99,6 +99,94 @@
       ]
     },
     {
+      "id": "worked-example",
+      "title": "A worked example: verifying before your client's unreleased design",
+      "body": "Here is the check a real workflow runs, end to end, with the evidence a careful reviewer keeps. The scenario: your agency has a client whose product page redesign is not public yet, and the client asked for contrast fixes before launch. You cannot risk that file leaving the building, so before touching it you prove the path it will take.",
+      "steps": [
+        {
+          "title": "1. Open the editor on a throwaway copy",
+          "body": "Duplicate the screenshot, rename the copy probe.png and drop that in first, never the client file. The Network tab shows what this one file does, and if anything unexpected appeared you have exposed a disposable image rather than confidential work."
+        },
+        {
+          "title": "2. Record with DevTools open",
+          "body": "Open DevTools, choose the Network tab, tick the Preserve log box and clear the list. Preserve log matters: a page navigation clears the panel by default, so a request fired at load time can vanish before you look. With the log pinned, nothing from this session escapes your view."
+        },
+        {
+          "title": "3. Make one edit and export",
+          "body": "Select a heading region, read the contrast measurement, apply the fix and export. Watch the panel the whole time. What you should see: requests only to the site's own static asset hosts, all of type script, stylesheet or font, fetched once at page load. No request appears during selection, measurement or export."
+        },
+        {
+          "title": "4. Read the evidence and keep it",
+          "body": "Filter the panel by type fetch or xhr — the request types an upload would use. The list should be empty for the whole session. Take a screenshot of the empty filtered panel with the timestamp visible; that image is the record you can show a client alongside the privacy notice."
+        }
+      ]
+    },
+    {
+      "id": "decision-criteria",
+      "title": "Deciding whether this editor is safe for your file",
+      "body": "Not every screenshot needs a verification round. Use these criteria to decide quickly, in increasing order of care:",
+      "items": [
+        {
+          "title": "Routine public pages",
+          "body": "A screenshot of your own published marketing site or a public competitor page carries nothing confidential. Any editor is fine; use whichever gives the best measurements. The local guarantee is a bonus here, not the deciding factor."
+        },
+        {
+          "title": "Internal or pre-launch work",
+          "body": "Wireframes, unreleased redesigns, dashboards with real numbers: the file must not reach a server. This editor qualifies by construction, and one DevTools pass as in the worked example turns that claim into evidence you can file."
+        },
+        {
+          "title": "Client-confidential or regulated material",
+          "body": "Screenshots of medical, financial or legal interfaces. Local processing is necessary but not sufficient — also work on a machine and network your compliance rules approve of, because no web page can protect the environment it runs in. Pair the editor with the client's own confidentiality terms."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting the verification",
+      "body": "If your DevTools pass shows something unexpected, work through these in order before concluding anything about the editor:",
+      "steps": [
+        {
+          "title": "Requests appear before you interact",
+          "body": "Requests fired at page load — scripts, fonts, analytics beacons from the site itself — are the site's delivery, not your file travelling. Judge only requests that appear between dropping the file and finishing the export. The browser's Initiator column names what started each one."
+        },
+        {
+          "title": "An extension is making requests",
+          "body": "Browser extensions run in the same tab and can send their own traffic. If the panel shows requests you cannot attribute, reopen the page in your browser's guest profile or a clean window with extensions disabled, and repeat the check. The editor's behavior is the same either way."
+        },
+        {
+          "title": "The export seems to pause on the network",
+          "body": "Blob downloads are built entirely in the tab and handed to the browser's download manager; the Network panel shows nothing for them because no request exists. If the file appears in your downloads folder, it arrived by your disk, not by a wire."
+        },
+        {
+          "title": "You want a second opinion",
+          "body": "Repeat the check with a different capture method: many systems can trace a process's sockets, and a hardware-level packet capture sees every connection the machine makes. Both should agree with the DevTools result for the editor session."
+        }
+      ]
+    },
+    {
+      "id": "verification-checklist",
+      "title": "The one-minute verification checklist",
+      "body": "Print this once and keep it beside your keyboard. Each line is something you can see directly in the browser, so the whole pass takes under a minute after the first rehearsal:",
+      "items": [
+        {
+          "title": "Drop a probe file first",
+          "body": "Open DevTools → Network, tick Preserve log, clear the panel, then drop a disposable copy of a screenshot. Nothing new should appear in the panel between the drop and the editor's preview."
+        },
+        {
+          "title": "Edit and export once",
+          "body": "Take a measurement, apply an edit, export. The panel still shows no request of type fetch or xhr during this window; a Blob download never appears there at all."
+        },
+        {
+          "title": "Save the evidence",
+          "body": "Screenshot the empty filtered panel with the clock visible. That single image, kept with the project folder, is the record a client or an auditor can check without trusting anyone's word."
+        },
+        {
+          "title": "Repeat after updates",
+          "body": "Re-run the pass whenever the browser or the site ships a new version — the guarantee is about behavior, and behavior is worth re-measuring rather than assuming. The pass costs a minute; the answer is current."
+        }
+      ]
+    },
+    {
       "id": "limits",
       "title": "What this privacy guarantee does not cover",
       "body": "Honest scope matters as much as the guarantee. Local processing covers the editor's input and output; it does not make this site a VPN or anonymizer, and it does not apply to other websites you visit. If your screenshot is sensitive enough that even loading this page in a monitored network matters, that is a network question outside any web tool's control. The site's own static delivery, hosting and any site-level analytics are described on the [privacy notice](/privacy/) — the editor's zero-upload behavior is a separate, verifiable fact, and the DevTools walkthrough above is how you confirm it."

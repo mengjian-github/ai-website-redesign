@@ -160,6 +160,14 @@ async function event(request, env) {
   return json({ accepted: true });
 }
 
+// One resolution for every signed-in route: the platform session cookie the
+// sign-in kit writes (`shipsite_session`, read by shipsiteSession against
+// shipsite_sessions) first, then the legacy `__session` cookie that
+// currentUser reads. A route that called only currentUser left the checkout
+// with no user even though /api/auth/me said signed in, so a paying buyer was
+// sent back to Google's sign-in (QA: site-outcome:checkout-signed-in).
+export const signedInUser = (request, env) => (shipsiteSession(request, env) || currentUser(request, env));
+
 export async function api(request, env) {
   const url = new URL(request.url), path = url.pathname, method = request.method;
   if (path === "/api/health" && method === "GET") return json({ ok: true });
@@ -172,7 +180,7 @@ export async function api(request, env) {
   if (path === "/api/_site/events" && method === "POST") return event(request, env);
   if (path === "/api/pay/status" && method === "GET") return json(await paymentStatus(env));
   if (path === "/api/pay/plan" && method === "GET") {
-    const user = await currentUser(request, env);
+    const user = await signedInUser(request, env);
     if (!user) return json({ signedIn: false, plan: "free", entitlement: { kind: "local_standard", enhancedExportsPerMonth: 0, directionsPerReport: 0 } });
     const plan = await activePlan(env, user.id), tier = canonicalTier(plan?.tier || "free");
     return json({ signedIn: true, plan: tier, tier: plan?.tier || "free", subscription: Boolean(plan), entitlement: { enhancedExportsPerMonth: allowanceFor(tier), directionsPerReport: directionsFor(tier), paidUntil: plan?.paid_until || null } });
@@ -184,12 +192,12 @@ export async function api(request, env) {
     return json(JSON.parse(key.public_jwk));
   }
   if (path === "/api/pay/checkout" && method === "GET") {
-    const user = await currentUser(request, env);
+    const user = await signedInUser(request, env);
     if (!user) return Response.redirect(`${url.origin}/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`, 303);
     try { return await beginCheckout(request, env, user); } catch (error) { return wantsHtml(request) ? page("Checkout is not available", "Checkout could not be started right now. Your free editor and saved downloads are unaffected.", 503, "Review pricing", "/pricing/") : json({ error: error.code || "checkout_unavailable" }, 503); }
   }
   if (path === "/api/pay/portal" && method === "GET") {
-    const user = await currentUser(request, env);
+    const user = await signedInUser(request, env);
     if (!user) return Response.redirect(`${url.origin}/api/auth/google/start?next=/api/pay/portal`, 303);
     try { return await beginPortal(request, env, user); } catch (error) { return wantsHtml(request) ? page("Billing portal is not available", "Billing management is unavailable for this account. Contact the site with your purchase reference.", 503) : json({ error: error.code || "portal_unavailable" }, 503); }
   }

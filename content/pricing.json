@@ -28,7 +28,7 @@
         },
         {
           "title": "Review Pro",
-          "body": "For individual design reviews.",
+          "body": "For individual design reviews. 20 enhanced exports per month, with 1 direction per enhanced report.",
           "price": "$10 first month for new customers",
           "period": "Regular price: ~~$20/month~~. Then $20/month.",
           "cta": {
@@ -38,7 +38,7 @@
         },
         {
           "title": "Review Pro (yearly)",
-          "body": "Save 17% against regular monthly pricing.",
+          "body": "Save 17% against regular monthly pricing. 20 enhanced exports per month, with 1 direction per enhanced report.",
           "price": "$16.67/month",
           "period": "Billed $200 yearly",
           "cta": {
@@ -48,7 +48,7 @@
         },
         {
           "title": "Studio",
-          "body": "For frequent reviews that compare design alternatives.",
+          "body": "For frequent reviews that compare design alternatives. 80 enhanced exports per month, with 3 directions per enhanced report.",
           "price": "$50/month",
           "period": "80 enhanced exports each month",
           "cta": {
@@ -58,7 +58,7 @@
         },
         {
           "title": "Studio (yearly)",
-          "body": "Save 17% against monthly pricing.",
+          "body": "Save 17% against monthly pricing. 80 enhanced exports per month, with 3 directions per enhanced report.",
           "price": "$41.67/month",
           "period": "Billed $500 yearly",
           "cta": {

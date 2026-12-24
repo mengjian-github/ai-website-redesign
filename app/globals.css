@@ -3,6 +3,16 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
+/* app/not-found.tsx is the platform's pinned shell: it renders <html>/<head> itself
+   and links app/frame.css + app/globals.css only, so everything below must paint the
+   404 too (it measures text-invisible otherwise). These few rules restate the kit's
+   chrome for that document; every other page already carries them. */
+.ss-header { background: var(--background); }
+.ss-header [data-chrome-menu], .ss-header nav { color: var(--text); }
+.ss-header nav a { color: var(--text); }
+.ss-footer { background: var(--ink); }
+.ss-footer h2, .ss-footer li, .ss-footer a, .ss-footer p { color: #F3F0F2; }
+
 /* This site's stylesheet. It is the site's own file: its engineer writes the
    look here (the :root colour, font, radius and motion values, the base
    styles, anything else). The geometry is the platform's: app/frame.css
@@ -13,6 +23,13 @@
    radius utilities after the site's CSS variables (bg-accent → var(--accent),
    rounded-control → var(--radius-control), …); a variable the site does not
    define paints nothing. Rename, extend or delete it as the design needs. */
+:root {
+  /* The kit's ink is the page's own ground on inner pages (--surface) with a darker
+     step for the header. Text on that ground needs one ink: --text (WCAG-measured
+     in the build's contrast pass), not the editor's separate --ink token. */
+  --ink: var(--text);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);

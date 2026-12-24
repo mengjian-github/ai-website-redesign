@@ -16,7 +16,7 @@ export default function AiWebsiteRedesignPrivacyPage({ content, config }: Native
         <p className="page-lede"><CopyText text={content.heroText} /></p>
         {content.ctas.map(cta => <a className="quiet" href={cta.href} key={cta.href}>{cta.label}</a>)}
       </header>
-      <div className="policy-reader ss-container">
+      <article className="policy-reader ss-container">
         <nav className="policy-index" aria-label="On this page">
           <strong>On this page</strong>
           {content.sections.map((section, index) => <a href={`#${section.id}`} key={section.id}><span>{index + 1}</span>{section.title}</a>)}
@@ -43,7 +43,7 @@ export default function AiWebsiteRedesignPrivacyPage({ content, config }: Native
             </section>;
           })}
         </div>
-      </div>
+      </article>
       {content.faq && <Section id="faq" title="Frequently asked questions"><Faq items={content.faq} /></Section>}
     </main>
     <SiteFooter config={config} />

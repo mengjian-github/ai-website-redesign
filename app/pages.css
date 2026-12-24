@@ -43,6 +43,7 @@
 
 /* A10/A16/A18/A19: balance hero leads so no short last line. */
 .inner-hero .page-lede { text-wrap: balance; }
+.contact-page .inner-hero h1 { max-width: 26ch; }
 
 /* A6: the home contrast check table. */
 .ss-contrast-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 14px; overflow: hidden; margin: var(--space-3) 0; }
@@ -51,3 +52,16 @@
 .ss-contrast-table thead th { color: var(--ink-soft); font-size: 0.875rem; }
 .ss-contrast-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
 @media (max-width: 560px) { .ss-contrast-table { display: block; overflow-x: auto; } }
+
+/* FAQ: separate answers with a tone step, not hairline rules. */
+.ss-faq {
+  border-block-start: 0;
+  gap: var(--space-s);
+}
+.ss-faq-item,
+main details:not([class], .ss-tool details) {
+  border-block-end: 0;
+  background: color-mix(in srgb, var(--ink) 4%, var(--background));
+  border-radius: 10px;
+  padding-inline: var(--space-m);
+}

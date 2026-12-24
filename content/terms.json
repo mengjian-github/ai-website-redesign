@@ -1,60 +1,75 @@
 {
-  "title": "Terms of Service — AI Website Redesign",
-  "description": "Terms of Service for AI Website Redesign: data practices, commitments, and how to reach the operator.",
-  "h1": "Terms of Service",
-  "heroText": "This page states the terms of service for AI Website Redesign. Practices change only after this page is updated.",
+  "title": "Terms of Use — AI Website Redesign",
+  "description": "Terms of use for AI Website Redesign: what the tool does with your screenshot, what you own in the export, how paid plans bill, and what is not promised.",
+  "h1": "Terms of use for AI Website Redesign",
+  "heroText": "Using AI Website Redesign means accepting these terms. They cover what the tool does with the screenshot you give it, what you keep in the export, how the paid plans bill, and what the site does not promise.",
   "ctas": [],
   "sections": [
     {
-      "id": "acceptable-use",
-      "title": "Acceptable Use",
-      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
+      "id": "the-tool-and-your-export",
+      "title": "The tool and your export",
+      "body": "You supply the input, the tool measures it, and the files you download are yours.",
+      "items": [
+        {
+          "title": "What you provide",
+          "body": "A screenshot of a page you own or have the right to work on, or the sample built into the page."
+        },
+        {
+          "title": "What the tool reads",
+          "body": "Pixels in that image. It does not fetch the page, read its code or rebuild a page from a URL."
+        },
+        {
+          "title": "What you keep",
+          "body": "The CSS design tokens, the standalone HTML mockup and the prioritized checklist you export are yours to use, including in client work."
+        }
+      ]
     },
     {
-      "id": "warranty-boundary",
-      "title": "Warranty Boundary",
-      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "The paid plans are subscriptions or a single pack, sold on [the pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "Billing",
+          "body": "A monthly plan renews each month until you cancel. A yearly plan is charged once for the year."
+        },
+        {
+          "title": "Cancelling",
+          "body": "You can cancel at any time, and the plan stays usable until the end of the period already paid for."
+        },
+        {
+          "title": "Refunds",
+          "body": "A charge for drafts that were not delivered is refunded in full. [The refunds page](/refund/) says how to ask."
+        }
+      ]
     },
     {
-      "id": "liability",
-      "title": "Liability",
-      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
-    },
-    {
-      "id": "termination",
-      "title": "Termination",
-      "body": "You can stop using the site at any time. You can manage or cancel a paid plan in the billing portal linked on the pricing page; cancelling stops the next renewal and access continues through the period already paid for. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
-    },
-    {
-      "id": "terms",
-      "title": "Terms",
-      "body": "By using AI Website Redesign you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the pricing page and in the refund policy."
-    },
-    {
-      "id": "your-content",
-      "title": "Your Content",
-      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
-    },
-    {
-      "id": "intellectual-property",
-      "title": "Intellectual Property",
-      "body": "The site's text, design, code and images belong to the operator of AI Website Redesign or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
-    },
-    {
-      "id": "changes-to-these-terms",
-      "title": "Changes To These Terms",
-      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
+      "id": "what-is-not-promised",
+      "title": "What is not promised",
+      "body": "The draft is a new layout built from measured colors, fonts and spacing. It is not a reproduction of the original page.",
+      "items": [
+        {
+          "title": "Not an accessibility audit",
+          "body": "Contrast numbers come from the image you supply. They are measurements, not a certification of any page."
+        },
+        {
+          "title": "Not affiliated",
+          "body": "AI Website Redesign is an independent site. It is not affiliated with, sponsored by or endorsed by any brand or product it names."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service",
-    "dateModified": "2026-12-17"
+    "@type": "Article",
+    "headline": "Terms of use for AI Website Redesign",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Website Redesign"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Website Redesign"
+    }
   }
 }

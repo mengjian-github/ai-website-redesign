@@ -1,125 +1,79 @@
 {
-  "title": "AI Website Redesign Privacy: Does It Upload My Screenshot?",
-  "description": "Does AI website redesign upload your screenshot? Where the file is processed, what data is collected, and how to verify it yourself in DevTools' Network panel.",
-  "h1": "Does AI Website Redesign Upload Your Screenshot?",
-  "heroText": "No. You drop a file from your device and it is decoded, measured and edited inside this browser tab — no upload step, no account, no server job.",
-  "ctas": [
-    {
-      "label": "Open the free editor",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "AI Website Redesign Privacy — Files Stay in Your Browser",
+  "description": "The screenshot, palette, contrast pairs and mockup you build in AI Website Redesign stay in your browser tab. See what stays local and what leaves your device.",
+  "h1": "Redesign privacy: your files stay in your browser",
+  "heroText": "The screenshot you drop in, the color palette read from it and the responsive mockup you build are handled inside your browser tab. AI Website Redesign has no upload step and no server copy of them. This page lists what stays local and what, if anything, leaves your device.",
+  "ctas": [],
   "sections": [
     {
-      "id": "answer",
-      "title": "The short answer",
-      "body": "When you drop a screenshot into the editor, the file stays on your machine. It is read from disk by your browser, displayed and measured in this tab, and every edit you make lives in memory on your device. Nothing is transmitted, nothing waits in a queue, and there is no account to create first. If you want to see it working before touching your own file, the editor on the home page carries an original working sample that runs through the same local path."
-    },
-    {
-      "id": "how-it-works",
-      "title": "How the file is handled technically",
-      "body": "The pipeline is ordinary browser plumbing, and each step is one you can reason about and audit.",
+      "id": "what-stays-local",
+      "title": "What stays local",
+      "body": "Everything the tool produces is computed in the tab and written to your own machine.",
       "items": [
         {
-          "title": "Reading from disk",
-          "body": "The File API reads your PNG, JPEG or WebP directly from your drive. The file's bytes enter the browser tab's memory — they are not sent anywhere first."
+          "title": "Your screenshot",
+          "body": "The image is decoded in the tab and held in the tab's memory for as long as the page stays open."
         },
         {
-          "title": "Displaying it",
-          "body": "An object URL shows the image in the editor's canvas and comparison panes. The object URL points back into your own tab's memory, not a server."
+          "title": "Palette and contrast pairs",
+          "body": "The foreground color and background color of each pair you mark are measured in the tab, and the numbers are shown there."
         },
         {
-          "title": "Measuring colors",
-          "body": "A canvas element reads the sRGB pixels you select to produce the foreground and background candidates and their contrast readings. The measurements are deterministic calculations on your pixels, done locally."
+          "title": "Regions and mockup",
+          "body": "Marked regions, layout presets and the desktop preview are assembled from the component library that ships with the page."
         },
         {
-          "title": "Holding your edits",
-          "body": "Your color, typography, spacing and layout choices live in an in-memory model in the tab. Nothing is persisted server-side and there is no project history."
-        },
-        {
-          "title": "Building the exports",
-          "body": "The three downloads — CSS design variables, a standalone HTML one-page mock, and a prioritized checklist — are assembled in the tab and handed to you with Blob downloads. The standalone HTML opens offline."
+          "title": "Exports",
+          "body": "The CSS design tokens, the standalone HTML mockup and the prioritized checklist are written to your own downloads folder."
         }
       ]
     },
     {
-      "id": "collected",
-      "title": "What is collected: nothing",
-      "body": "Nothing about your screenshot or your edits is collected — no analytics on them, no telemetry, no saved project history, no consent banner needed because there is nothing to consent to. Clearing the image, replacing it or simply closing the tab discards the in-memory state; the next session starts blank. The runtime privacy setting is analytics:none, which is why you will never see a cookie popup from this site. For the legal details that do apply to any website visit, see the [privacy notice](/privacy/) and the [cookies page](/cookies/); those pages cover the static delivery of the site itself, not anything the editor sends — because the editor sends nothing."
-    },
-    {
-      "id": "verify",
-      "title": "Verify it yourself in DevTools",
-      "body": "You do not have to take this page's word for it. Every modern browser can show you exactly what a web page sends over the network, and the check takes about a minute. This is the part no upload-based tool invites you to do.",
+      "id": "what-leaves-your-browser",
+      "title": "What leaves your browser",
+      "body": "Two things leave your device, and both are things you send on purpose.",
       "items": [
         {
-          "title": "Step 1: Open DevTools",
-          "body": "Press F12, or Cmd-Opt-I on a Mac, and switch to the Network tab."
+          "title": "A message you write",
+          "body": "The contact form posts your text to this site's backend so the owner can read it. Write through [the contact form](/contact/)."
         },
         {
-          "title": "Step 2: Enable Preserve log",
-          "body": "Tick \"Preserve log\" so the record survives page activity. Filter the request list to Img and Fetch/XHR — those are the categories an image upload would appear in."
-        },
-        {
-          "title": "Step 3: Work normally",
-          "body": "Drag in your own screenshot, select a foreground and background color, and make one edit — change a color, swap a preset. Watch the Network panel as you do."
-        },
-        {
-          "title": "Step 4: Read the result",
-          "body": "No image request is sent. Your file appears in the editor without ever appearing as a network entry, because it was read from disk and decoded in the tab."
-        },
-        {
-          "title": "Step 5: Cut the cord",
-          "body": "For the strongest check, switch the Network panel to Offline after loading the editor. Continue editing and produce all three exports — the editor keeps working with zero network, so a website redesign without uploading a screenshot is not a promise that quietly means a cloud queue elsewhere."
-        },
-        {
-          "title": "Worked example, end to end",
-          "body": "Drop a 1440px homepage screenshot in, select the headline text as foreground and the page background behind it: the reading appears with the sampled color values and the calculation, locally. Flip the background to a darker candidate, adjust the spacing preset, then download the CSS variables, the standalone HTML and the checklist — all while Offline is on. The original file is untouched on your drive, and nothing left the tab at any point."
+          "title": "A paid checkout",
+          "body": "Buying a plan sends your email address and order to the payment provider. See [plans and prices](/pricing/) and [refunds](/refund/)."
         }
       ]
     },
     {
-      "id": "difference",
-      "title": "How this differs from upload-based tools",
-      "body": "A service that accepts a screenshot or a URL receives that input on its servers by definition — the file has to travel to their infrastructure before any processing can happen. That is not a criticism of every such service, but it is a structural fact worth weighing when your screenshot contains a client's unreleased design or anything else you would rather not transmit.",
-      "items": [
+      "id": "check-it-offline",
+      "title": "Check it yourself, offline",
+      "body": "The whole job can be finished with the network disconnected, which is the simplest way to see that nothing is being sent.",
+      "steps": [
         {
-          "title": "Redesignr",
-          "body": "Accepts URL or screenshot input and charges for generation credits and web hosting, so the redesign work happens on the vendor's side (checked 2026-05-19, redesignr.ai)."
+          "title": "Load the page, then disconnect",
+          "body": "Open the tool, wait for it to finish loading, and turn off your network."
         },
         {
-          "title": "Shuffle",
-          "body": "Positions itself as a generation-based builder, with the same structural implication: inputs and output assembly live remotely (checked 2026-05-19, shuffle.dev)."
+          "title": "Run the job",
+          "body": "Extract the palette, mark regions, change colors and fonts, and compare the mobile and desktop previews."
         },
         {
-          "title": "This editor",
-          "body": "No generation, no inference, no upload step — the trade-off is that you mark regions and make the edits yourself, which is exactly why the file can stay on your device."
+          "title": "Download the results",
+          "body": "Export the tokens, the HTML mockup and the checklist; each file opens from your own disk."
         }
       ]
-    },
-    {
-      "id": "limits",
-      "title": "What this privacy guarantee does not cover",
-      "body": "Honest scope matters as much as the guarantee. Local processing covers the editor's input and output; it does not make this site a VPN or anonymizer, and it does not apply to other websites you visit. If your screenshot is sensitive enough that even loading this page in a monitored network matters, that is a network question outside any web tool's control. The site's own static delivery, hosting and any site-level analytics are described on the [privacy notice](/privacy/) — the editor's zero-upload behavior is a separate, verifiable fact, and the DevTools walkthrough above is how you confirm it."
     }
   ],
-  "faq": [
-    {
-      "question": "Is my screenshot uploaded?",
-      "answer": "No. It is read from disk, decoded and edited entirely inside the browser tab."
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Redesign privacy: your files stay in your browser",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Website Redesign"
     },
-    {
-      "question": "Does any AI model see my screenshot?",
-      "answer": "No model inference runs, remote or local. The measurements are deterministic calculations on the pixels you select, and the edits are yours."
-    },
-    {
-      "question": "What if my file is corrupt or the wrong format?",
-      "answer": "A specific error appears in the editor, and you can drop in a valid file without losing anything — there was nothing stored to lose."
-    },
-    {
-      "question": "Where do my exports go?",
-      "answer": "They are built in the tab and saved by your browser with Blob downloads — straight to your device, no server round-trip."
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Website Redesign"
     }
-  ]
+  }
 }

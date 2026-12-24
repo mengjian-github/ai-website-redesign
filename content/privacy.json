@@ -1,45 +1,71 @@
 {
-  "title": "Privacy Policy — AI Website Redesign",
-  "description": "Privacy Policy for AI Website Redesign: data practices, commitments, and how to reach the operator.",
-  "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for AI Website Redesign. Practices change only after this page is updated.",
+  "title": "AI Website Redesign Privacy — How Your Files Are Handled",
+  "description": "AI Website Redesign privacy: your screenshot, palette and draft stay in your browser. Read what the site collects and how to have it deleted.",
+  "h1": "Privacy: how AI Website Redesign handles your files",
+  "heroText": "AI Website Redesign reads your screenshot inside your browser. The image, the color palette read from it and the draft you build are never uploaded, so there is no copy of your page on a server. This page says what the site does collect; the file-level detail is on [redesign privacy for your screenshot](/ai-website-redesign-privacy/).",
   "ctas": [],
   "sections": [
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract); Account email (source: the visitor, at sign-in; purpose: sign-in, purchases and the receipts and notices that go with them; retention: while the account is open, then deleted on request; processor: the site's sign-in provider; legal basis: contract); Payment details (source: the visitor, at checkout; purpose: to take payment; retention: held by the payment provider, never by this site; processor: the hosted payment provider; legal basis: contract). No personal data beyond what is listed here is collected. We count page views and tool actions, including exports, without analytics cookies or visitor IDs. These counts measure activity, not unique people."
+      "id": "what-the-site-collects",
+      "title": "What the site collects",
+      "body": "The site keeps only what you send it yourself or what a paid plan needs to work.",
+      "items": [
+        {
+          "title": "Messages you send",
+          "body": "Text you type into the contact form is stored by this site's own backend so the owner can read it and answer. Write through [the contact form](/contact/)."
+        },
+        {
+          "title": "Paid plan records",
+          "body": "A paid plan needs an email address to sign in and an order record for each charge. The [plans and their prices](/pricing/) are listed on the pricing page."
+        },
+        {
+          "title": "Nothing from the tool",
+          "body": "The tool sends no screenshot, no measurement and no draft anywhere. [Cookies](/cookies/) are described on their own page."
+        }
+      ]
     },
     {
-      "id": "processors",
-      "title": "Processors",
-      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings); the site's sign-in provider handles Account email; the hosted payment provider handles Payment details. No other party receives it."
+      "id": "where-the-work-happens",
+      "title": "Where the work happens",
+      "body": "Every measurement runs on your own device, in the browser tab where you opened the page.",
+      "items": [
+        {
+          "title": "No upload step",
+          "body": "There is no upload in the tool and no server copy of your screenshot, so there is nothing on a server to leak or to hand over."
+        },
+        {
+          "title": "Free use needs no account",
+          "body": "The free tool asks for no email address and no payment. A [paid plan](/pricing/) is the only thing that needs an account."
+        }
+      ]
     },
     {
-      "id": "retention",
-      "title": "Retention",
-      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it; Account email: while the account is open, then deleted on request; Payment details: held by the payment provider, never by this site. When that period ends, the data is deleted."
-    },
-    {
-      "id": "rights-contact",
-      "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name. The [screenshot privacy guide](/ai-website-redesign-privacy/) walks through how the editor keeps it that way, with a DevTools check you can run yourself."
+      "id": "deleting-what-you-sent",
+      "title": "Deleting what you sent",
+      "body": "Ask through the contact form and the owner removes what the site holds for you.",
+      "items": [
+        {
+          "title": "What can be removed",
+          "body": "The messages you sent and the email address on your paid account can be deleted on request."
+        },
+        {
+          "title": "What there is nothing to remove",
+          "body": "Screenshots, drafts and exported files were never stored by the site, so there is no record of them to delete."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-17"
+    "@type": "Article",
+    "headline": "Privacy: how AI Website Redesign handles your files",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Website Redesign"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Website Redesign"
+    }
   }
 }

@@ -1,241 +1,471 @@
 {
-  "title": "AI Website Redesign | Free Screenshot Editor",
-  "description": "Redesign a website from a screenshot without uploading it. Your image stays in this browser tab. Check contrast and download a responsive draft for free.",
-  "h1": "AI Website Redesign Editor",
-  "heroText": "Use AI Website Redesign to turn a webpage screenshot into an editable one-page draft for review before you change the live site. Start free without signing in.",
+  "title": "AI Website Redesign — Free Screenshot to Editable Draft",
+  "description": "Turn a webpage screenshot into an editable redesign draft, free with no sign-up. Measure contrast, compare before and after, export CSS tokens and HTML.",
+  "h1": "AI website redesign from a screenshot",
+  "heroText": "AI Website Redesign turns a webpage screenshot into an editable redesign draft you can measure, change and take away. Read the colors in the image, mark the regions that matter, check the contrast ratio of any pair you pick, then edit a responsive mockup and compare it with the original. It is free to use with no sign-up, and one draft from the first marked region to the download fits inside the free allowance.",
   "ctas": [
     {
-      "label": "Choose a screenshot",
-      "href": "/#editor",
+      "label": "Try the sample page",
+      "href": "/",
       "primary": true
-    },
-    {
-      "label": "Try a sample",
-      "href": "/#sample",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "prepare",
-      "title": "Choose a useful screenshot",
-      "body": "Start with a page you own or have permission to use. A website redesign without uploading a screenshot runs entirely on your device, so nothing leaves it. On a booking page, a button alone shows its colors. Include the heading and nearby text so you can tell what visitors are booking. Select that area with your screenshot tool, save it locally as a PNG, then use Choose a screenshot in AI Website Redesign to open it. The editor accepts PNG, JPEG, and WebP images up to 16 million pixels, with neither side longer than 16,384 pixels.",
-      "items": [
+      "id": "how-it-works",
+      "title": "From screenshot to draft in four steps",
+      "body": "Every step keeps the original image next to your work, so each change can be traced back to something you measured.",
+      "steps": [
         {
-          "title": "Frame the decision",
-          "body": "Capture the heading, the action, and the content competing for attention. If the brief is to make booking easier, a footer-only image will not show where visitors first encounter the booking choice."
+          "title": "Open the sample or your own screenshot",
+          "body": "The editor starts empty. Choose the built-in sample page to see a finished draft, or open a screenshot of a page you own or have permission to redesign. Nothing is prefilled in the place where your own image goes."
         },
         {
-          "title": "Keep a clean reference",
-          "body": "Dismiss temporary notices when they are not part of the review. If a dialog or cookie notice is the problem, leave it visible and make that the subject instead of drafting the page hidden beneath it."
+          "title": "Mark the regions that matter",
+          "body": "Drag a frame over a heading, a card, a form or a button. A marked region becomes a place where you can read its colors and later swap the block, the type or the spacing."
         },
         {
-          "title": "Exclude private details",
-          "body": "Crop out account information, customer records, and unrelated browser tabs before choosing the file. Use representative fictional wording in the draft when real names or addresses are not needed."
+          "title": "Measure before you change",
+          "body": "Pick a foreground color and a background color from the candidates the image offers, and read the contrast ratio computed from those two values. Fix what fails before you polish what looks nice."
         },
         {
-          "title": "Recover from a bad file",
-          "body": "If decoding fails, make a fresh capture rather than renaming the extension. For an oversized image, crop or resize it within the stated pixel limits. The file input accepts another image without leaving the editor."
+          "title": "Export the draft",
+          "body": "Download the design tokens, the standalone HTML mockup and the prioritized checklist. All three are written in this tab and saved by your browser, so a draft can go straight into a review."
         }
       ]
     },
     {
       "id": "measure",
-      "title": "Measure a color pair",
-      "body": "The selected region supplies real color candidates. Mark an area yourself, choose foreground and background pixels, confirm the text-size category, and save the pair to the checklist.",
-      "steps": [
+      "title": "Measure the colors, not the vibe",
+      "body": "The color palette candidates come from the pixels of your screenshot, and the contrast figure comes from arithmetic on the two colors you pick. The same arithmetic runs every time, so you can check any figure somewhere else.",
+      "items": [
         {
-          "title": "Identify the surface",
-          "body": "Drag across the screenshot, tap two corners, or open Pixel bounds to enter X, Y, width, and height. Reset region selects the whole image. Coordinates are clamped to the canvas during pointer marking; typed bounds are checked before they apply."
+          "title": "Palette candidates from pixels",
+          "body": "Colors are read from the image itself and offered as candidates. Fully transparent pixels are skipped, because they have no color to read."
         },
         {
-          "title": "Read the ratio",
-          "body": "Choose the two actual sampled values and their text size. The editor calculates relative-luminance contrast: identical colors give 1:1, while black and white give 21:1. Normal text uses 4.5:1 as the AA threshold and large text uses 3:1."
+          "title": "Your regions, your pairs",
+          "body": "A pair is measured only once you choose a foreground color and a background color inside a region you marked. The tool does not decide which text sits on which surface."
         },
         {
-          "title": "Keep the evidence attached",
-          "body": "A saved pair includes its two hex values, coordinates, text-size category, ratio, and result. For text over a photograph or gradient, one pair describes one place; inspect other parts of the same line separately."
+          "title": "How the ratio is computed",
+          "body": "Each color is converted to a relative luminance, and the ratio is the lighter luminance plus 0.05 divided by the darker luminance plus 0.05. Results run from 1:1 to 21:1."
         },
         {
-          "title": "Label the proposed change",
-          "body": "A replacement color is a suggestion, not something inferred from the original. Use a pixel for the draft when you want to test it, then recheck the rendered heading and button. Keyboard use and visible focus still require testing on the real page."
+          "title": "Pass and fail use the full value",
+          "body": "The screen shows two decimals, but a pass or fail is decided on the unrounded number. A pair that displays 4.50 can still fail when the real figure is 4.498."
+        },
+        {
+          "title": "Where the thresholds come from",
+          "body": "The minimums in the table are the ones [WebAIM's contrast checker](https://webaim.org/resources/contrastchecker/) states for WCAG 2.0 and 2.1, so a figure here means the same thing there."
+        }
+      ],
+      "table": {
+        "caption": "Minimum contrast ratios used for pass and fail",
+        "columns": [
+          "What is being read",
+          "Minimum ratio",
+          "Level"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Normal text",
+              "4.5:1",
+              "WCAG AA"
+            ],
+            "status": "working",
+            "recordKey": "contrast-aa-normal",
+            "evidenceRefs": [
+              "ev_548"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://webaim.org/resources/contrastchecker/"
+          },
+          {
+            "cells": [
+              "Large text (14pt bold, or 18pt and larger)",
+              "3:1",
+              "WCAG AA"
+            ],
+            "status": "working",
+            "recordKey": "contrast-aa-large",
+            "evidenceRefs": [
+              "ev_548"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://webaim.org/resources/contrastchecker/"
+          },
+          {
+            "cells": [
+              "Normal text",
+              "7:1",
+              "WCAG AAA"
+            ],
+            "status": "working",
+            "recordKey": "contrast-aaa-normal",
+            "evidenceRefs": [
+              "ev_548"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://webaim.org/resources/contrastchecker/"
+          },
+          {
+            "cells": [
+              "Large text (14pt bold, or 18pt and larger)",
+              "4.5:1",
+              "WCAG AAA"
+            ],
+            "status": "working",
+            "recordKey": "contrast-aaa-large",
+            "evidenceRefs": [
+              "ev_548"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://webaim.org/resources/contrastchecker/"
+          },
+          {
+            "cells": [
+              "Graphics and interface components",
+              "3:1",
+              "WCAG 2.1 AA"
+            ],
+            "status": "working",
+            "recordKey": "contrast-aa-nontext",
+            "evidenceRefs": [
+              "ev_548"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://webaim.org/resources/contrastchecker/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "edit-and-compare",
+      "title": "Edit the draft and compare it",
+      "body": "The mockup is assembled from a small component library that lives in the page, so a block you place is a real block and not a picture of one.",
+      "items": [
+        {
+          "title": "Type and spacing",
+          "body": "Choose a font pairing and a spacing scale and the blocks follow. Only fonts already on your device are used, which keeps the draft working with the network off."
+        },
+        {
+          "title": "Layout presets",
+          "body": "A preset rearranges the blocks you marked into a common page shape: a hero with a call to action, a row of cards, a two-column split. You can change it afterwards."
+        },
+        {
+          "title": "Two preview widths",
+          "body": "The draft is shown in a desktop preview at 1280 CSS pixels and in a mobile preview at 390 CSS pixels, so a change can be judged at both sizes before anyone opens a phone."
+        },
+        {
+          "title": "Before and after",
+          "body": "The original screenshot stays beside the mockup while you work. Reading the two side by side is the point: you can see what changed and say why."
         }
       ]
     },
     {
-      "id": "edit-and-compare",
-      "title": "Edit for two widths",
-      "body": "The screenshot stays a fixed reference. Edit draft opens the working controls for the new one-page mockup, and the preview updates as you type or change a setting.",
+      "id": "worked-example",
+      "title": "A worked example with real numbers",
+      "body": "Three pairs on a white background show how much a small change moves the figure. Type any of them into another checker and you will get the same numbers.",
+      "items": [
+        {
+          "title": "#1F2937 on #FFFFFF — 14.68:1",
+          "body": "A near-black heading on white clears every minimum in the table above with room to spare, so there is nothing to fix."
+        },
+        {
+          "title": "#767676 on #FFFFFF — 4.54:1",
+          "body": "A mid gray passes for normal text, but only just. A slightly lighter gray would drop it under the line."
+        },
+        {
+          "title": "#8A8A8A on #FFFFFF — 3.45:1",
+          "body": "This one fails for body text and passes only for large text. Darkening it to #767676 moves it from failing to passing without touching the layout."
+        }
+      ]
+    },
+    {
+      "id": "who-this-is-for",
+      "title": "Who this draft is for",
+      "body": "The tool fits one moment: you have to show a direction before anything on the live site changes.",
+      "items": [
+        {
+          "title": "A review meeting is coming",
+          "body": "You need a page you can put on a screen and defend, with a reason for every change, before anyone touches the live site."
+        },
+        {
+          "title": "A client asked for options",
+          "body": "Two or three drafts from the same screenshot are cheaper to make than a written proposal, and each one carries its own measurements."
+        },
+        {
+          "title": "You own a small site",
+          "body": "A solo owner can try a new type scale and color set without a developer, a staging server or a rebuild of the live pages."
+        },
+        {
+          "title": "You are checking a page already shipped",
+          "body": "Marking the existing regions and measuring their pairs shows where the current page is weak, before you decide what to change."
+        }
+      ]
+    },
+    {
+      "id": "what-a-screenshot-cannot-tell-you",
+      "title": "What a screenshot cannot tell you",
+      "body": "An image holds colors and shapes. It does not hold the page's code, so some things have to come from you.",
+      "items": [
+        {
+          "title": "No type sizes",
+          "body": "A screenshot carries no font size, so whether a line counts as large text is judged from the region you mark, not from a style sheet."
+        },
+        {
+          "title": "No states",
+          "body": "Hover, focus and error states are not in a still image. A page that has them needs a separate look once the draft exists."
+        },
+        {
+          "title": "No breakpoints",
+          "body": "A single capture shows one width. The two preview widths in the editor are your new layout at those sizes, not the original page reflowed."
+        },
+        {
+          "title": "No structure",
+          "body": "Heading levels, landmarks and link text live in the markup, not in the pixels, so a draft cannot say whether a page's outline is sound."
+        },
+        {
+          "title": "No motion",
+          "body": "Transitions, sticky headers and scroll effects are invisible in a still image, so nothing here tells you whether a page feels fast."
+        }
+      ]
+    },
+    {
+      "id": "preparing-a-screenshot",
+      "title": "Preparing a screenshot that measures well",
+      "body": "A few minutes spent on the capture saves a lot of guessing later.",
       "steps": [
         {
-          "title": "Set the reading order",
-          "body": "Write the heading, body, and button text yourself; the editor does not OCR the image. Choose Stacked for one reading column or Split to place the heading beside the supporting copy at wider widths."
+          "title": "Capture at the size you design at",
+          "body": "Take the screenshot at 100% browser zoom and at the width you care about. A scaled capture keeps the colors but changes the size of every region."
         },
         {
-          "title": "Match type to purpose",
-          "body": "Switch between the generic sans-serif and serif stacks. Test the actual wording you plan to use: a heading that fits in two words can need a different layout when the real offer takes two lines."
+          "title": "Leave the browser chrome out",
+          "body": "Crop the tab bar, the address bar and any extension popup. They add colors that no page element uses."
         },
         {
-          "title": "Use spacing to group",
-          "body": "Choose Compact or Roomy to change the draft's spacing token and preview padding. The standalone file carries that choice into its main layout gap and outer padding."
+          "title": "Keep the text and its surface together",
+          "body": "A pair is measurable only when the text and the background behind it are in the same capture, so avoid crops that cut through a card."
         },
         {
-          "title": "Inspect the narrow draft",
-          "body": "Press Mobile to constrain the preview to a phone-sized column. Split content stacks at this width. Check heading wraps, paragraph length, and whether the action remains easy to find."
+          "title": "Clear the overlays first",
+          "body": "Cookie banners, chat bubbles and sticky headers sit on top of the page and are read as part of it. Dismiss them before you capture."
         },
         {
-          "title": "Check the wide draft",
-          "body": "Press Desktop to restore the wider preview. The split preset uses two columns only at the wider viewport; the same HTML file includes that responsive rule when you download it."
+          "title": "Expect near-identical shades",
+          "body": "Gradients and compressed images contain many shades that look alike. Choose the candidate that sits directly behind the text you are measuring."
+        },
+        {
+          "title": "Use an image, not a photo of a screen",
+          "body": "A camera photo adds glare and a color shift, so every ratio measured from it will be wrong."
         }
       ]
     },
     {
       "id": "downloads-and-limits",
-      "title": "Take the review files",
-      "body": "Open Downloads after a screenshot or sample is loaded. The editor creates three ordinary local files from the current draft and checklist; no account or payment is required.",
+      "title": "What you take away, and what the free allowance covers",
+      "body": "Three files, written in the tab and saved by your browser, carry the whole draft out of the editor.",
       "items": [
         {
-          "title": "CSS design tokens",
-          "body": "design-tokens.css contains custom properties for text color, background, font stack, spacing, and up to six ranked sample colors. It is a handoff reference, not a replacement stylesheet for the source site."
+          "title": "Design tokens (design-tokens.css)",
+          "body": "Colors, fonts and spacing are written as CSS custom properties, the `--name: value` form documented in [MDN's custom properties reference](https://developer.mozilla.org/en-US/docs/Web/CSS/--*) and defined in the [CSS custom properties specification](https://drafts.csswg.org/css-variables/#defining-variables). Change a value once and every use follows."
         },
         {
-          "title": "Standalone HTML",
-          "body": "redesign.html contains the edited heading, body, action text, inline responsive CSS, and the selected tokens. It does not embed the uploaded screenshot or recreate bookings, navigation, forms, or content management."
+          "title": "Standalone HTML (redesign.html)",
+          "body": "One file with its styles inline and no external resources, so it opens from your disk in any browser. The mockup you edited is the page you get."
         },
         {
-          "title": "Ranked checklist",
-          "body": "review-checklist.txt lists failing saved pairs first, followed by passing pairs and follow-up reminders. Without saved pairs it records that no screenshot pairs were verified. It is a review aid, not an audit certification."
+          "title": "Prioritized checklist (review-checklist.txt)",
+          "body": "Findings are ordered by priority. A measured observation carries the actual color pair and its ratio; a suggestion carries its reason and is labelled as a suggestion."
         },
         {
-          "title": "Keep the source open",
-          "body": "Generated downloads survive after you close the tab, but the live canvas, current edits, and checklist do not. Save all files you need before Start over or a reload. Planned enhanced report tiers are shown as coming soon on the pricing page."
+          "title": "The free allowance",
+          "body": "Two redesign drafts a month, four marked regions per draft, three layout presets, three font pairings, and a discreet footer credit on exported files. Larger allowances and exports without the credit are on the [plans page](/pricing/)."
         }
       ]
     },
     {
-      "id": "review",
-      "title": "Run a focused review",
-      "body": "Use the mockup to make one decision at a time. A page can look more polished while still leaving the reader unsure what to do next.",
-      "steps": [
-        {
-          "title": "Name the person and task",
-          "body": "Try a prompt such as: ‘You are a new patient checking whether this clinic takes appointments on Saturdays. Where would you start?’ A concrete task produces more useful feedback than asking which version people prefer."
-        },
-        {
-          "title": "Separate disagreement types",
-          "body": "If reviewers miss the same action, ask what they expected it to do. A vague label calls for different wording; a clear label that nobody notices calls for a change in prominence or placement."
-        },
-        {
-          "title": "Decide what should stay",
-          "body": "Record one familiar cue worth preserving, such as a service name returning customers recognize. A redesign can rearrange content without also renaming it and changing the terms people use to find it."
-        },
-        {
-          "title": "Assign the follow-up",
-          "body": "Give each accepted change an owner and a place to verify it. Agreement on the local mockup is not approval to publish; check the real appointment flow, content, and accessibility states in staging."
-        }
-      ]
-    },
-    {
-      "id": "fit",
-      "title": "Choose your starting point",
-      "body": "Use this editor when you have an existing screenshot and want to direct the changes yourself. It combines deterministic pixel measurements with manual drafting rather than generating several inferred design directions.",
+      "id": "taking-the-draft-into-a-review",
+      "title": "Taking the draft into a review",
+      "body": "The files are meant to be used together rather than filed away.",
       "items": [
         {
-          "title": "A fixed visual reference",
-          "body": "The original remains available while you select a region and compare the proposed draft. That suits a review where the team needs to discuss specific observed colors and deliberate layout changes."
+          "title": "Open the page on a second screen",
+          "body": "redesign.html needs no server and no internet connection, so it opens from a laptop or a USB stick in a meeting room."
         },
         {
-          "title": "A transparent handoff",
-          "body": "The HTML and CSS show exactly what the tool produced. There is no hidden model output or claim that original source code was recovered. Developers can adopt individual values without adopting the whole mockup."
+          "title": "Use the checklist as the agenda",
+          "body": "Walk the items in order. Each one says what was measured and what was suggested, so the discussion starts from a number instead of a taste."
         },
         {
-          "title": "An independent scope",
-          "body": "AI Website Redesign is an independent site and is not affiliated with products or trademarks it describes. It does not generate branding, publish a site, or verify permissions for the screenshot you choose."
+          "title": "Hand the tokens to whoever builds it",
+          "body": "The tokens file names every color, font and spacing value the draft uses, which is the shortest path from a mockup to a real stylesheet."
+        },
+        {
+          "title": "Keep the screenshot with the draft",
+          "body": "The original image is the reference the changes are argued against, so send it in the same folder as the page."
         }
       ]
     },
     {
-      "id": "return-to-editor",
-      "title": "Choose a screenshot",
-      "body": "[Choose a screenshot to start your draft](/#editor)."
+      "id": "what-it-does-not-do",
+      "title": "What this tool does not do",
+      "body": "Naming the limits up front saves a wasted afternoon.",
+      "items": [
+        {
+          "title": "It does not rebuild a whole site",
+          "body": "One screenshot becomes one page draft. There is no crawling, no multi-page project and no import of a live site's code."
+        },
+        {
+          "title": "It is not a pixel-perfect copy",
+          "body": "The mockup is a new arrangement of blocks built from what you marked, not a traced reproduction of the screenshot."
+        },
+        {
+          "title": "Nothing is inferred by a model",
+          "body": "Palette candidates and contrast figures come from pixel reads and arithmetic. The tool does not guess what a region means and does not rewrite your copy."
+        },
+        {
+          "title": "It is not an accessibility audit",
+          "body": "It measures the pairs you choose. A pass on this page is not a statement about a whole site or about a legal standard."
+        }
+      ]
+    },
+    {
+      "id": "offline-and-privacy",
+      "title": "Your screenshot stays on your machine",
+      "body": "Reading pixels, measuring, editing and writing files all happen in this browser tab. Once the page has loaded, you can turn the network off and finish a draft.",
+      "items": [
+        {
+          "title": "No upload, no server job",
+          "body": "The image is read from your disk by the page. It is not sent anywhere, and no remote model or rendering service is involved."
+        },
+        {
+          "title": "No tracking",
+          "body": "The site sets no advertising or analytics cookies and runs no visitor counter. What the site keeps for sign-in and payment records is set out on the [privacy page](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "when-a-number-surprises-you",
+      "title": "When a number surprises you",
+      "body": "Most surprises come from the image rather than from the arithmetic.",
+      "items": [
+        {
+          "title": "A color you cannot find",
+          "body": "A fully transparent area, or one only a few pixels wide, offers no candidate. Mark a wider region and read it again."
+        },
+        {
+          "title": "The mockup and the screenshot disagree",
+          "body": "That difference is expected, because the mockup is built from the blocks you placed. Use the side-by-side view to decide whether the difference is the improvement you wanted."
+        },
+        {
+          "title": "A file that will not open",
+          "body": "A file the browser cannot decode shows an error and leaves your current draft untouched. If a result still looks wrong, [write to us](/contact/) with the two colors and the ratio you expected."
+        }
+      ]
+    },
+    {
+      "id": "start-a-draft",
+      "title": "Start a draft from your own screenshot",
+      "body": "The editor above is empty and ready: open the sample page, or drop in a screenshot of a page you own."
     }
   ],
   "faq": [
     {
-      "question": "Does my screenshot leave my device?",
-      "answer": "No. The browser decodes the image and reads its pixels locally. The editor does not upload the screenshot. The [screenshot privacy guide](/ai-website-redesign-privacy/) shows how to verify that in DevTools yourself, and the [privacy policy](/privacy/) covers the separate handling of a contact message."
+      "question": "Which image files can I open?",
+      "answer": "PNG, JPEG and WebP files from your own computer. The browser decodes the file locally, so a large screenshot may take a moment to appear, but nothing is held back by an upload."
     },
     {
-      "question": "Can I recover the original fonts, links, or wording?",
-      "answer": "No. A screenshot contains pixels, not font files, link destinations, or selectable source text. The draft uses editable starter copy and a generic sans or serif font. Confirm brand typography and real destinations against the site you are reviewing."
+      "question": "Can I edit the exported HTML after downloading?",
+      "answer": "Yes. redesign.html is a single file with its styles inline, so you can open it in a code editor, change the markup or the styles, and open it again from your disk. The tokens file is separate, so editing it does not change the page you already saved."
     },
     {
-      "question": "Can I keep working if the connection drops?",
-      "answer": "Yes. After the editor has loaded, image decoding, color measurement, draft editing, preview changes, and file generation run in the tab. Keep the page open; a reload needs the site again and clears the current workspace."
+      "question": "What happens when I reach the free allowance?",
+      "answer": "The draft you are working on stays open and no edit is lost. You can wait for the next month's allowance, or look at the [plans](/pricing/) if you need more drafts sooner."
     },
     {
-      "question": "What if I only have a desktop capture?",
-      "answer": "You can still use it as a fixed reference and make a stacked or split draft. The mobile preview shows how that new draft reflows; it does not reveal how the original site behaves on a phone. Capture the original separately for that comparison."
+      "question": "Does the tool read the text inside my screenshot?",
+      "answer": "No. It reads colors, not letters. The text in the mockup is the text you type or keep in the blocks you place, so a heading you mark is not transcribed for you."
+    },
+    {
+      "question": "Can I use the editor on a phone?",
+      "answer": "Yes. The same steps are laid out for a narrow screen, and the mobile preview width is still available, so you can check a draft on the device you are holding."
+    },
+    {
+      "question": "Can I redesign a page by pasting its address?",
+      "answer": "No. The tool works on an image, not on a web address, so the page has to be on your screen or your disk first. Use a screenshot you have the right to work with."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "AI Website Redesign",
-    "url": "https://aiwebsiteredesign.net/",
-    "applicationCategory": "DesignApplication",
-    "operatingSystem": "Any with a web browser",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
     "@graph": [
       {
         "@type": "SoftwareApplication",
         "name": "AI Website Redesign",
         "url": "https://aiwebsiteredesign.net/",
         "applicationCategory": "DesignApplication",
-        "operatingSystem": "Any with a web browser",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "operatingSystem": "Any modern web browser",
+        "description": "Browser tool that turns a webpage screenshot into an editable redesign draft with measured contrast, before and after comparison, and CSS token, standalone HTML and checklist exports.",
+        "featureList": [
+          "Palette candidates read from screenshot pixels",
+          "Contrast ratio measurement for chosen color pairs",
+          "Editable responsive mockup with desktop and mobile previews",
+          "Export of CSS design tokens, standalone HTML and a prioritized checklist"
+        ]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does my screenshot leave my device?",
+            "name": "Which image files can I open?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The browser reads your image on your device without uploading it. See how your files are handled for the difference between editor data and visiting the site."
+              "text": "PNG, JPEG and WebP files from your own computer. The browser decodes the file locally, so a large screenshot may take a moment to appear, but nothing is held back by an upload."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I recover my original fonts or links?",
+            "name": "Can I edit the exported HTML after downloading?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The image contains pixels, not font files or link destinations. If exact brand typography or navigation matters to the review, confirm it against your own style guide or the live page."
+              "text": "Yes. redesign.html is a single file with its styles inline, so you can open it in a code editor, change the markup or the styles, and open it again from your disk."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I keep working if the connection drops?",
+            "name": "What happens when I reach the free allowance?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Once the editor has loaded, you can finish the standard workflow without a connection. Keep the loaded page open if you're about to go offline rather than relying on being able to reload the site."
+              "text": "The draft you are working on stays open and no edit is lost. You can wait for the next month's allowance, or look at the plans page if you need more drafts sooner."
             }
           },
           {
             "@type": "Question",
-            "name": "What if I only have a desktop capture?",
+            "name": "Does the tool read the text inside my screenshot?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can use it as your reference. For a review of the original site's behavior at small widths, capture that view separately or open the original on a phone; a desktop image cannot show where the original page would wrap."
+              "text": "No. It reads colors, not letters. The text in the mockup is the text you type or keep in the blocks you place."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the editor on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The same steps are laid out for a narrow screen, and the mobile preview width is still available."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I redesign a page by pasting its address?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool works on an image, not on a web address, so the page has to be on your screen or your disk first."
             }
           }
         ]

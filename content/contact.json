@@ -1,34 +1,75 @@
 {
-  "title": "AI Website Redesign Contact",
-  "description": "Write to the site owner about editor results, feature requests, billing or privacy.",
-  "h1": "Contact",
-  "heroText": "Use the form to write to the owner. Include an address for a reply; response times vary.",
+  "title": "Contact AI Website Redesign — Write to the Owner",
+  "description": "Write to AI Website Redesign through the form on this page. See what to include for a wrong result, a missing feature, a billing question or a deletion request.",
+  "h1": "Contact AI Website Redesign",
+  "heroText": "Write through the form on this page. The message is kept by this site's own backend so the owner can read it and reply. Say which of the subjects below your message is about, so it can be acted on without a second exchange.",
   "ctas": [],
   "sections": [
     {
-      "id": "editor",
-      "title": "Editor feedback",
-      "body": "For a wrong result, describe the input, what you expected and what happened. For example, include the foreground color in an unexpected contrast reading, or the layout presets involved in a desktop preview issue.",
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Each kind of message needs a different detail. Include the ones listed for yours.",
       "items": [
         {
-          "title": "Feature requests",
-          "body": "Describe what you were trying to finish and what you needed from the editor to do it."
+          "title": "A result that looks wrong",
+          "body": "Send the screenshot you used, the measurement or draft you got, and the result you expected instead."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe the job you were trying to finish and the point where the tool stopped you."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Name the plan, the date and the amount charged, and the email address the order was placed with."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say which record to remove: a message you sent or the email address on your paid account. [Privacy details](/privacy/) are on their own page."
         }
       ]
     },
     {
-      "id": "account",
-      "title": "Billing and privacy",
-      "body": "For billing, include the plan and purchase reference, never card details. For a privacy or deletion request, identify what you previously shared; see the [privacy notice](/privacy/) for context."
+      "id": "what-this-site-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Some requests are outside what the tool and the owner can do.",
+      "items": [
+        {
+          "title": "Design work for you",
+          "body": "The tool builds a draft from your screenshot. The site does not take on redesign projects or edit your live site."
+        },
+        {
+          "title": "An accessibility audit",
+          "body": "It measures contrast pairs from an image. It does not certify a page or a site as accessible."
+        },
+        {
+          "title": "Recovering a website",
+          "body": "It cannot fetch a page from a URL or rebuild a page it was never given."
+        }
+      ]
     },
     {
-      "id": "scope",
-      "title": "What support covers",
-      "body": "Support is for this editor and its plans. The owner cannot edit or publish changes to your live site for you."
+      "id": "how-messages-are-handled",
+      "title": "How messages are handled",
+      "body": "The owner reads the messages that arrive and answers to the address you give.",
+      "items": [
+        {
+          "title": "No guaranteed reply time",
+          "body": "Replies come from the owner rather than an automated system, and there is no promised response window."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "Article",
+    "headline": "Contact AI Website Redesign",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Website Redesign"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Website Redesign"
+    }
   }
 }

@@ -1,7 +1,14 @@
 {
   "available": [
-    "/images/entities/enhanced-exports-per-month.svg",
-    "/images/entities/directions-per-enhanced-report.svg"
+    "/images/entities/contrast-aa-normal.svg",
+    "/images/entities/contrast-aa-large.svg",
+    "/images/entities/contrast-aaa-normal.svg",
+    "/images/entities/contrast-aaa-large.svg",
+    "/images/entities/contrast-aa-nontext.svg",
+    "/images/entities/redesign-drafts.svg",
+    "/images/entities/marked-regions-per-draft.svg",
+    "/images/entities/layout-presets.svg",
+    "/images/entities/font-pairings.svg"
   ],
   "missing": []
 }

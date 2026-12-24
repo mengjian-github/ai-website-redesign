@@ -1,25 +1,63 @@
 {
-  "title": "Cookie Policy — AI Website Redesign",
-  "description": "Cookie Policy for AI Website Redesign: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for AI Website Redesign. Practices change only after this page is updated.",
+  "title": "Cookies — AI Website Redesign",
+  "description": "The free AI Website Redesign tool sets no cookies. Read what a paid plan sets for sign-in and checkout, and how to remove it in your browser.",
+  "h1": "Cookies on AI Website Redesign",
+  "heroText": "The free tool sets no cookies. It stores nothing about you, so there is nothing to accept before you start a draft.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. We count page views and tool actions, including exports, without analytics cookies or visitor IDs. These counts measure activity, not unique people."
+      "id": "what-the-free-tool-sets",
+      "title": "What the free tool sets",
+      "body": "Nothing. A draft, its measurements and its exports live in the browser tab and nowhere else.",
+      "items": [
+        {
+          "title": "No analytics or advertising",
+          "body": "The tool loads no tracking or advertising script, so no identifier is written to your browser."
+        },
+        {
+          "title": "No consent banner",
+          "body": "Because nothing is stored about you, the tool asks for no consent before use."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "what-a-paid-plan-sets",
+      "title": "What a paid plan sets",
+      "body": "A paid plan needs a small amount of browser storage to keep you signed in and to take payment.",
+      "items": [
+        {
+          "title": "Sign-in session",
+          "body": "A session cookie keeps you signed in between visits, so you do not have to sign in on every page."
+        },
+        {
+          "title": "Checkout",
+          "body": "The payment provider sets what it needs to take the payment and confirm the order."
+        }
+      ]
+    },
+    {
+      "id": "removing-them",
+      "title": "Removing them",
+      "body": "Clearing this site's data in your browser removes both, and you can sign in again afterwards.",
+      "items": [
+        {
+          "title": "If something here does not match what you see",
+          "body": "Ask through [the contact form](/contact/) and say which browser you used."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-17"
+    "@type": "Article",
+    "headline": "Cookies on AI Website Redesign",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Website Redesign"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Website Redesign"
+    }
   }
 }

@@ -1,25 +1,64 @@
 {
-  "title": "Refund Policy — AI Website Redesign",
-  "description": "Refund Policy for AI Website Redesign: data practices, commitments, and how to reach the operator.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for AI Website Redesign. Practices change only after this page is updated.",
+  "title": "Refunds — AI Website Redesign Plans",
+  "description": "How refunds work at AI Website Redesign: the free tool charges nothing, and a charge for undelivered drafts is refunded in full. See what to include.",
+  "h1": "Refunds for AI Website Redesign plans",
+  "heroText": "The free tool charges nothing, so there is nothing to refund on it. For a paid plan, a charge taken for drafts that were not delivered is refunded in full. Write through [the contact form](/contact/) with the details below so the order can be found.",
   "ctas": [],
   "sections": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "Four details are enough to find the order and act on it.",
+      "items": [
+        {
+          "title": "The plan",
+          "body": "Pro, Pro (yearly), Studio, Studio (yearly) or the 5-Draft Pack."
+        },
+        {
+          "title": "The charge",
+          "body": "The date and the amount as they appear on your statement."
+        },
+        {
+          "title": "The order email",
+          "body": "The address the plan was bought with."
+        },
+        {
+          "title": "What went wrong",
+          "body": "What you tried to do and what happened instead."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "how-it-is-handled",
+      "title": "How it is handled",
+      "body": "The owner checks the order and answers to the address you gave.",
+      "items": [
+        {
+          "title": "Undelivered drafts",
+          "body": "If a charge was taken and the drafts it paid for never arrived, the charge is refunded in full."
+        },
+        {
+          "title": "After cancelling",
+          "body": "Cancelling stops the next renewal and the plan stays usable to the end of the period already paid for."
+        },
+        {
+          "title": "Free use",
+          "body": "The free tool takes no payment, so nothing on it is ever charged or refunded. [The terms of use](/terms/) cover the rest."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-17"
+    "@type": "Article",
+    "headline": "Refunds for AI Website Redesign plans",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Website Redesign"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Website Redesign"
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { activePlan, allowanceFor, b64, canonicalTier, currentUser, directionsFor, json, randomToken } from "./core.mjs";
+import { activePlan, allowanceFor, b64, canonicalTier, currentUser, directionsFor, json, randomToken, shipsiteSession } from "./core.mjs";
 
 export async function makeToken(env, userId, browser, periodStart, expiresAt, amount, kid, privateJwk) {
   const key = await crypto.subtle.importKey("jwk", JSON.parse(privateJwk), { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
@@ -21,7 +21,7 @@ async function signingKey(env) {
 }
 
 export async function ensureAllowance(request, env) {
-  const user = await currentUser(request, env);
+  const user = (await shipsiteSession(request, env)) || await currentUser(request, env);
   if (!user) return json({ error: "authentication_required" }, 401);
   const plan = await activePlan(env, user.id);
   const tier = canonicalTier(plan?.tier || "free");

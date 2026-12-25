@@ -1,7 +1,7 @@
 import { ensureAllowance } from "./allowance.mjs";
 import { beginCheckout, beginPortal, paymentStatus, paymentWebhook } from "./billing.mjs";
 import { paymentRelay } from "./relay.mjs";
-import { activePlan, allowanceFor, b64, canonicalTier, cookie, cookies, currentUser, directionsFor, hash, hmac, json, page, paymentKey, randomToken, wantsHtml } from "./core.mjs";
+import { activePlan, allowanceFor, b64, canonicalTier, cookie, cookies, currentUser, directionsFor, hash, hmac, json, page, paymentKey, randomToken, sha256Hex, shipsiteSession, wantsHtml } from "./core.mjs";
 
 const secureCookie = request => new URL(request.url).protocol === "https:";
 const safeNext = value => typeof value === "string" && value.startsWith("/") && !value.startsWith("//") ? value : "/";
@@ -47,30 +47,6 @@ async function googleCallback(request, env) {
     const secure = secureCookie(request);
     return new Response(null, { status: 303, headers: { location: safeNext(row.next_path), "set-cookie": [cookie("__session", token, 2592000, secure), sessionHint("1", 2592000, secure), cookie("__oauth", "", 0, secure)] } });
   } catch { return json({ error: "oauth_failed" }, 409); }
-}
-
-// SHA-256 hex of the shipsite_session cookie token — the shipsite_sessions
-// table the platform auth module writes (id, token_hash, user_sub, user_email,
-// expires_at ISO) keys its rows by exactly this digest.
-async function sha256Hex(value) {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
-  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-}
-
-// The platform sign-in session, if any is unexpired. Reads only
-// shipsite_sessions, never the site's own `sessions` table.
-async function shipsiteSession(request, env) {
-  const token = cookies(request).shipsite_session;
-  if (!token) return null;
-  const row = await env.DB.prepare("SELECT * FROM shipsite_sessions WHERE token_hash=? AND expires_at>?")
-    .bind(await sha256Hex(token), new Date().toISOString()).first();
-  if (!row) return null;
-  // The profile's name and picture live in the site's users row (keyed by the
-  // google sub or the google:<sub> id the site's own callback used to write).
-  const profile = await env.DB.prepare("SELECT id,email,name,picture FROM users WHERE google_sub=? OR id=?")
-    .bind(row.user_sub, `google:${row.user_sub}`).first();
-  const userId = profile?.id || `google:${row.user_sub}`;
-  return { id: userId, email: row.user_email || profile?.email || null, name: profile?.name || null, picture: profile?.picture || null };
 }
 
 async function me(request, env) {
@@ -172,7 +148,7 @@ export async function api(request, env) {
   if (path === "/api/_site/events" && method === "POST") return event(request, env);
   if (path === "/api/pay/status" && method === "GET") return json(await paymentStatus(env));
   if (path === "/api/pay/plan" && method === "GET") {
-    const user = await currentUser(request, env);
+    const user = (await shipsiteSession(request, env)) || await currentUser(request, env);
     if (!user) return json({ signedIn: false, plan: "free", entitlement: { kind: "local_standard", enhancedExportsPerMonth: 0, directionsPerReport: 0 } });
     const plan = await activePlan(env, user.id), tier = canonicalTier(plan?.tier || "free");
     return json({ signedIn: true, plan: tier, tier: plan?.tier || "free", subscription: Boolean(plan), entitlement: { enhancedExportsPerMonth: allowanceFor(tier), directionsPerReport: directionsFor(tier), paidUntil: plan?.paid_until || null } });
@@ -184,12 +160,12 @@ export async function api(request, env) {
     return json(JSON.parse(key.public_jwk));
   }
   if (path === "/api/pay/checkout" && method === "GET") {
-    const user = await currentUser(request, env);
+    const user = (await shipsiteSession(request, env)) || await currentUser(request, env);
     if (!user) return Response.redirect(`${url.origin}/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`, 303);
     try { return await beginCheckout(request, env, user); } catch (error) { return wantsHtml(request) ? page("Checkout is not available", "Checkout could not be started right now. Your free editor and saved downloads are unaffected.", 503, "Review pricing", "/pricing/") : json({ error: error.code || "checkout_unavailable" }, 503); }
   }
   if (path === "/api/pay/portal" && method === "GET") {
-    const user = await currentUser(request, env);
+    const user = (await shipsiteSession(request, env)) || await currentUser(request, env);
     if (!user) return Response.redirect(`${url.origin}/api/auth/google/start?next=/api/pay/portal`, 303);
     try { return await beginPortal(request, env, user); } catch (error) { return wantsHtml(request) ? page("Billing portal is not available", "Billing management is unavailable for this account. Contact the site with your purchase reference.", 503) : json({ error: error.code || "portal_unavailable" }, 503); }
   }

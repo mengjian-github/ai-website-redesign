@@ -48,3 +48,29 @@ export async function stripe(env, path, options = {}) {
   return data;
 }
 export const form = values => { const body = new URLSearchParams(); for (const [key, value] of Object.entries(values)) if (value !== undefined && value !== null && value !== "") body.set(key, String(value)); return body; };
+
+// SHA-256 hex of the shipsite_session cookie token — the shipsite_sessions
+// table the platform auth module writes (id, token_hash, user_sub, user_email,
+// expires_at ISO) keys its rows by exactly this digest.
+export async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+// The platform sign-in session, if any is unexpired. Reads only
+// shipsite_sessions, never the site's own `sessions` table. Lives here so both
+// api.mjs (pay routes, me, logout) and allowance.mjs can read it without a
+// circular import between them.
+export async function shipsiteSession(request, env) {
+  const token = cookies(request).shipsite_session;
+  if (!token) return null;
+  const row = await env.DB.prepare("SELECT * FROM shipsite_sessions WHERE token_hash=? AND expires_at>?")
+    .bind(await sha256Hex(token), new Date().toISOString()).first();
+  if (!row) return null;
+  // The profile's name and picture live in the site's users row (keyed by the
+  // google sub or the google:<sub> id the site's own callback used to write).
+  const profile = await env.DB.prepare("SELECT id,email,name,picture FROM users WHERE google_sub=? OR id=?")
+    .bind(row.user_sub, `google:${row.user_sub}`).first();
+  const userId = profile?.id || `google:${row.user_sub}`;
+  return { id: userId, email: row.user_email || profile?.email || null, name: profile?.name || null, picture: profile?.picture || null };
+}

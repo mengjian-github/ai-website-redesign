@@ -28,9 +28,10 @@ export default function AiWebsiteRedesignPrivacyPage({ content, config }: Native
             return <section id={section.id} key={section.id}>
               <h2>{section.title}</h2>
               {section.body ? <p><CopyText text={section.body} /></p> : null}
-              {/* One .ss-point per li: the list's marker column stays on the
-                  heading line and the body sits in the text column beneath it,
-                  left-aligned with its own heading. */}
+              {/* One .ss-point per li, whether the section numbers its steps
+                  or bullets them: the marker stays in the list's own narrow
+                  column and the heading plus its body travel together in the
+                  text column, left-aligned with each other. */}
               {steps.length > 0 && <ol className="ss-points">
                 {steps.map(step => <li key={step.title}>
                   <div className="ss-point">
@@ -39,6 +40,14 @@ export default function AiWebsiteRedesignPrivacyPage({ content, config }: Native
                   </div>
                 </li>)}
               </ol>}
+              {items.length > 0 && <ul className="ss-points">
+                {items.map(item => <li key={item.title}>
+                  <div className="ss-point">
+                    <h3><CopyText text={item.title} /></h3>
+                    <p><CopyText text={item.body} /></p>
+                  </div>
+                </li>)}
+              </ul>}
               {items.length > 0 && <Cards>
                 {items.map(item => <div key={item.title}>
                   <h3><CopyText text={item.title} /></h3>

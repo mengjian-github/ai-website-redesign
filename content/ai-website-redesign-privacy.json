@@ -104,19 +104,19 @@
       "body": "Here is the check a real workflow runs, end to end, with the evidence a careful reviewer keeps. The scenario: your agency has a client whose product page redesign is not public yet, and the client asked for contrast fixes before launch. You cannot risk that file leaving the building, so before touching it you prove the path it will take.",
       "steps": [
         {
-          "title": "1. Open the editor on a throwaway copy",
+          "title": "Open the editor on a throwaway copy",
           "body": "Duplicate the screenshot, rename the copy probe.png and drop that in first, never the client file. The Network tab shows what this one file does, and if anything unexpected appeared you have exposed a disposable image rather than confidential work."
         },
         {
-          "title": "2. Record with DevTools open",
+          "title": "Record with DevTools open",
           "body": "Open DevTools, choose the Network tab, tick the Preserve log box and clear the list. Preserve log matters: a page navigation clears the panel by default, so a request fired at load time can vanish before you look. With the log pinned, nothing from this session escapes your view."
         },
         {
-          "title": "3. Make one edit and export",
+          "title": "Make one edit and export",
           "body": "Select a heading region, read the contrast measurement, apply the fix and export. Watch the panel the whole time. What you should see: requests only to the site's own static asset hosts, all of type script, stylesheet or font, fetched once at page load. No request appears during selection, measurement or export."
         },
         {
-          "title": "4. Read the evidence and keep it",
+          "title": "Read the evidence and keep it",
           "body": "Filter the panel by type fetch or xhr — the request types an upload would use. The list should be empty for the whole session. Take a screenshot of the empty filtered panel with the timestamp visible; that image is the record you can show a client alongside the privacy notice."
         }
       ]

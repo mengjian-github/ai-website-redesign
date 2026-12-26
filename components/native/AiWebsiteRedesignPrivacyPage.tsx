@@ -28,10 +28,15 @@ export default function AiWebsiteRedesignPrivacyPage({ content, config }: Native
             return <section id={section.id} key={section.id}>
               <h2>{section.title}</h2>
               {section.body ? <p><CopyText text={section.body} /></p> : null}
+              {/* One .ss-point per li: the list's marker column stays on the
+                  heading line and the body sits in the text column beneath it,
+                  left-aligned with its own heading. */}
               {steps.length > 0 && <ol className="ss-points">
                 {steps.map(step => <li key={step.title}>
-                  <h3><CopyText text={step.title} /></h3>
-                  <p><CopyText text={step.body} /></p>
+                  <div className="ss-point">
+                    <h3><CopyText text={step.title} /></h3>
+                    <p><CopyText text={step.body} /></p>
+                  </div>
                 </li>)}
               </ol>}
               {items.length > 0 && <Cards>

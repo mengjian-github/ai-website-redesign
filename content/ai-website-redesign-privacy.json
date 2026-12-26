@@ -189,7 +189,7 @@
     {
       "id": "limits",
       "title": "What this privacy guarantee does not cover",
-      "body": "Honest scope matters as much as the guarantee. Local processing covers the editor's input and output; it does not make this site a VPN or anonymizer, and it does not apply to other websites you visit. If your screenshot is sensitive enough that even loading this page in a monitored network matters, that is a network question outside any web tool's control. The site's own static delivery, hosting and any site-level analytics are described on the [privacy notice](/privacy/) — the editor's zero-upload behavior is a separate, verifiable fact, and the DevTools walkthrough above is how you confirm it."
+      "body": "Honest scope matters as much as the guarantee. Local processing covers the editor's input and output; it does not make this site a VPN or anonymizer, and it does not apply to other websites you visit. If your screenshot is sensitive enough that even loading this page in a monitored network matters, that is a network question outside any web tool's control. The site's own static delivery, hosting and any site-level analytics are described on the [privacy notice](/privacy/) — the editor's zero-upload behavior is a separate, verifiable fact, and the DevTools walkthrough above is how you confirm it. When the privacy question is settled, the next step is the deliverable itself: [Website redesign from a screenshot](/website-redesign-from-a-screenshot/) shows what the editable draft includes and where it stops."
     }
   ],
   "faq": [

@@ -1,0 +1,149 @@
+{
+  "title": "Website Redesign From a Screenshot: Editable Draft",
+  "description": "Turn a webpage screenshot into an editable responsive redesign draft: color tokens, font and spacing presets, mobile and desktop preview, and nothing uploaded.",
+  "h1": "Website redesign from a screenshot: an editable draft a designer can refine",
+  "heroText": "Use a webpage screenshot you have permission to use to make an editable one-page redesign draft in the editor below. Try a sample loads the built-in original sample. Your own PNG, JPEG or WebP is decoded in this tab and never transmitted. You leave with local style tokens, a standalone HTML mockup and a prioritized checklist — not a rebuilt website.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "working-tool",
+      "title": "Work with the screenshot here, before writing your review",
+      "body": "The working tool for this page is the editor itself. Import a screenshot you are permitted to use, or choose Try a sample to load the site's original sample image. Both inputs follow the same local path: you mark a region, choose a color pair, edit the one-page draft and export from the browser tab. There is no account step, upload queue or server-side redesign job. The sample is a real input to that workflow rather than a pre-rendered picture of a result, so changing a preset changes the draft and leaves the reference screenshot unchanged."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example you can edit and check",
+      "body": "Start with Try a sample, or use this sequence with your own screenshot. The point is to produce evidence you can defend in review, not to imitate the sample's choices blindly. Keep the original visible as a fixed reference and treat the editable draft beside it as a proposal.",
+      "items": [
+        {
+          "title": "Input: a small region with a clear job",
+          "body": "Import the image and mark the region containing a prominent headline and its surrounding background. Drag around it, tap its two opposite corners, or enter exact Pixel bounds when precision matters. The region is your measurement scope; it is not an automatic claim that the editor has recognized a heading component. If the box covers decorative artwork or a border, adjust it before trusting the color candidates."
+        },
+        {
+          "title": "Measurement: choose and recompute one pair",
+          "body": "Pick the headline color as the foreground and the background behind it as the background. Read the sampled values and the recomputable contrast ratio. For orientation, black on white is 21:1 and identical colors are 1:1. Those reference values demonstrate the scale; your actual result is the pair you selected in your own region. Change the background candidate and watch the ratio change with it."
+        },
+        {
+          "title": "Edit: make one visible proposal",
+          "body": "Apply a darker or lighter background candidate only after inspecting it, then choose a typography or spacing preset that gives the heading more separation from the surrounding content. A compact sample draft might move from dense text and a weakly separated background toward a roomier spacing preset and a higher-contrast pair. The screenshot does not change to match. That difference is the before-and-after comparison you bring to review."
+        },
+        {
+          "title": "Checked output: inspect all three files",
+          "body": "Download the design tokens and check that the file contains CSS custom properties you can edit directly. Open the standalone HTML mockup and change a value again in the editor before exporting a second version, so you can verify that your choice, not a canned layout, reached the file. Read the checklist against your selected region: its measured observations should name the actual color pairs and ratios, while its proposed changes appear as suggestions with a priority order."
+        },
+        {
+          "title": "Verification difference: what success looks like",
+          "body": "A checked result is not 'looks similar.' It is that the same edited mockup is available at both preview widths, the original remains fixed, the exported variables reflect your preset choices, and the checklist distinguishes what was measured from what is recommended. A mismatch between your selected colors and the checklist is a signal to redo the selection, not a reason to edit the observation into what you wanted."
+        }
+      ]
+    },
+    {
+      "id": "real-flow",
+      "title": "The flow in the order the editor runs it",
+      "body": "Each step narrows the draft or records a choice. Skipping straight to a preset leaves out the evidence that makes the result useful in a review.",
+      "items": [
+        {
+          "title": "1. Import the screenshot",
+          "body": "Choose a PNG, JPEG or WebP from your device, or use Try a sample. The browser decodes your file inside the tab and shows it as a fixed reference. It is not converted into source code, scraped from a live URL or rebuilt from hidden page structure."
+        },
+        {
+          "title": "2. Mark the region",
+          "body": "Drag around an area, tap two corners, or type Pixel bounds. Pixel bounds are useful when you can compare the coordinates with the image dimensions or need to repeat the same box after resetting it. Reset region returns the selection to the whole image; it does not undo your typography or layout edits."
+        },
+        {
+          "title": "3. Pick foreground and background colors",
+          "body": "Choose the text-side color as foreground and the surface behind it as background. Order matters: swapping them is a different test. Candidate colors come from the image, but you decide which pair represents the relationship you are examining."
+        },
+        {
+          "title": "4. Read the contrast ratio and recompute it",
+          "body": "The ratio is calculated from the selected color values, so changing either color gives a result you can recompute rather than an opaque score. Treat an unfamiliar or unclear background as a reason to inspect the region again. A measurement of one selected pair is not an accessibility verdict for the whole page."
+        },
+        {
+          "title": "5. Edit the draft, then export",
+          "body": "Adjust the color, font, spacing and layout presets on local components. Use the preview controls to check the composition, then produce the three downloads from your current state. Your region and selected colors supply measured observations; the preset edits supply the proposal."
+        }
+      ]
+    },
+    {
+      "id": "exports",
+      "title": "Exactly what the export gives you",
+      "body": "The three deliverables are assembled locally and intended to work together in a review. None of them is a production-ready copy of the original page.",
+      "items": [
+        {
+          "title": "Design tokens as CSS custom properties",
+          "body": "The token download expresses your chosen design values as CSS custom properties. This gives a designer a compact handoff for color and other preset-driven values instead of asking someone to read hexadecimal values out of a screenshot. It is a starting set of variables, not the stylesheet of the original site."
+        },
+        {
+          "title": "A standalone single-file HTML mockup",
+          "body": "The HTML download is a one-page mockup with inline styles. It reopens offline and calls no third-party resources, so a reviewer can open the exported file without loading the tool. Because it is self-contained, you can send the file itself into a review instead of sending a link that depends on a project staying online."
+        },
+        {
+          "title": "A prioritized checklist",
+          "body": "The checklist separates observations from recommendations. Its observations carry the color pairs and ratios you actually measured. Suggestions cover replacement colors, fonts, spacing and layout, and carry a priority order to support discussion about what to address first. The order is a review proposal, not a compliance score."
+        }
+      ]
+    },
+    {
+      "id": "responsive-draft",
+      "title": "One editable mockup across mobile and desktop previews",
+      "body": "The responsive result is an editable mockup built on local components and system fonts, using your color, font, spacing and layout presets. It reflows between the mobile preview and the desktop preview rather than displaying two unrelated images. The layout is verified at 390 CSS pixels and 1280 CSS pixels. Switching width is a way to inspect the same decisions in two contexts: a narrow composition can reveal crowding or an awkward wrapping choice that is invisible on a wide canvas. Your edits persist as you move between widths. The screenshot stays a fixed reference while the draft responds to your presets, which makes comparison explicit: one pane records what existed, and the other holds what you are proposing."
+    },
+    {
+      "id": "limits",
+      "title": "Limits to put in the room before the review starts",
+      "body": "This editor does not perform a pixel-perfect conversion of a screenshot, and it does not rebuild the original page. It does not extract the source website, identify every component automatically, read the screenshot's text for you or recreate the original site's markup. You are not receiving a deployable production site or an entire multi-page redesign. The draft is deliberately narrower: one page, local components, explicit presets and exports you can continue editing.",
+      "items": [
+        {
+          "title": "Measured is not suggested",
+          "body": "Measured observations are your selected color pairs and their contrast ratios. Suggestions are replacement colors, fonts, spacing, layout choices and their priority order. Keeping them separate prevents a designer's preference from being presented as a measurement. It also prevents a single measured pair from being inflated into a conclusion about an entire page."
+        },
+        {
+          "title": "Visual similarity is not structural accuracy",
+          "body": "A component can communicate a different hierarchy or a different content structure without reproducing the original pixels. That is expected in a redesign proposal. Judge whether the draft supports the conversation you want to have, and refine its content and composition rather than expecting automatic fidelity."
+        },
+        {
+          "title": "Local state is not a hosted project",
+          "body": "Your working edits live in the tab. There is no cloud project history to retrieve later. Download the files you want to keep, and use the exported assets to continue the work outside the session."
+        }
+      ]
+    },
+    {
+      "id": "offline-check",
+      "title": "Run the no-upload check without risking a client file",
+      "body": "You can test the path using only the built-in sample, so the check itself requires no screenshot from your device. Do it after the page has fully loaded, with your browser's developer tools available.",
+      "items": [
+        {
+          "title": "Load, then go offline",
+          "body": "Open the Network panel, enable request preservation if you want the log to survive navigation, and switch the browser to Offline. Starting offline after page load is important: it tests subsequent work rather than the static delivery that loaded the editor."
+        },
+        {
+          "title": "Complete the normal task",
+          "body": "Load the sample, mark a region and select foreground and background colors. Make at least one preset change that you can see in the mockup, then produce all three downloads. A friendly offline tool should complete editing and file creation, not merely continue displaying a previously loaded canvas."
+        },
+        {
+          "title": "Inspect the network evidence",
+          "body": "Confirm that the Network panel logs no outbound requests from that work. The downloads should be created locally and offered as files. Keep a record of the filtered panel if you need to explain the workflow to a client or colleague."
+        },
+        {
+          "title": "Open the file away from the page",
+          "body": "Open the exported HTML from a file address, not by viewing it inside this editor. Check it at both narrow and desktop widths — use 390 and 1280 CSS pixels in responsive inspection for a repeatable comparison. Confirm that it renders without network access, that its inline styling is present, and that its appearance reflects the mockup you exported."
+        },
+        {
+          "title": "Troubleshoot a surprising result",
+          "body": "If a component looks wrong only at one width, return to the editor and inspect the preset or layout choice before exporting again. If the checklist pair is not the pair you intended, reset or redraw the region and reselect foreground and background in order. If an external request appears while Offline is enabled, stop and inspect its type and destination instead of assuming it contains your image; then repeat with a fresh session. If the exported page requests anything from a remote host, that is evidence to investigate, not a cosmetic detail."
+        }
+      ]
+    },
+    {
+      "id": "review-handoff",
+      "title": "Use the draft as the start of the review, not its final answer",
+      "body": "The handoff works best when a designer or client can question three things separately: what the selected colors measured, what you chose to change, and how that proposal behaves at both widths. Open the standalone HTML for discussion, keep the variables for refinement and use the checklist to agree an order of work. A reviewer can disagree with a suggested font or priority without disputing the color measurement underneath it. To start from a fresh editor session, return to the [home editor](/). For the technical handling of files and the reasoning behind local decoding, read the [privacy guide](/ai-website-redesign-privacy/).",
+      "items": [
+        {
+          "title": "Ready to make your draft?",
+          "body": "Redesign a sample or your own permitted screenshot here, then take the three editable deliverables into the review."
+        }
+      ]
+    }
+  ]
+}

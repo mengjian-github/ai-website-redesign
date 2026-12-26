@@ -218,12 +218,27 @@
       "navLabel": "Screenshot privacy",
       "lastModified": "2026-12-22",
       "canonical": "/ai-website-redesign-privacy/"
+    },
+    {
+      "path": "/website-redesign-from-a-screenshot/",
+      "contentKey": "website-redesign-from-a-screenshot",
+      "role": "tool_variant",
+      "title": "Website Redesign From a Screenshot: Editable Draft",
+      "description": "Turn a webpage screenshot into an editable responsive redesign draft: color tokens, font and spacing presets, mobile and desktop preview, and nothing uploaded.",
+      "index": true,
+      "navLabel": "Editable draft",
+      "lastModified": "2026-12-26",
+      "canonical": "/website-redesign-from-a-screenshot/"
     }
   ],
   "nav": [
     {
       "label": "Editor",
       "href": "/"
+    },
+    {
+      "label": "Editable draft",
+      "href": "/website-redesign-from-a-screenshot/"
     },
     {
       "label": "Pricing",
@@ -1055,6 +1070,10 @@
         {
           "label": "Screenshot privacy",
           "href": "/ai-website-redesign-privacy/"
+        },
+        {
+          "label": "Editable draft",
+          "href": "/website-redesign-from-a-screenshot/"
         }
       ]
     }

@@ -59,6 +59,9 @@ export default function AiWebsiteRedesignPrivacyPage({ content, config }: Native
         </div>
       </div>
       {content.faq && <Section id="faq" title="Frequently asked questions"><Faq items={content.faq} /></Section>}
+      <Section id="related-pages" title="Related page">
+        <p>Want the deliverable itself? Read <a href="/website-redesign-from-a-screenshot/">Website redesign from a screenshot: an editable draft a designer can refine</a> — what you get, and what you do not.</p>
+      </Section>
     </main>
     <SiteFooter config={config} />
   </>;

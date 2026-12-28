@@ -42,6 +42,9 @@
 @media (max-width: 560px) {
  .comparison-table { min-width: 580px; }
  .comparison-table th, .comparison-table td { padding: 14px 16px; }
+ /* Phone: the label column keeps its words on one line ("Review Pro"), the
+    scroll box carries the width instead of squeezing each word onto its own line. */
+ .comparison-table thead th:first-child, .comparison-table tbody th { min-width: 8.5em; }
 }
 
 .pricing-grid .price-card { padding-inline: clamp(18px, 2vw, 28px); }

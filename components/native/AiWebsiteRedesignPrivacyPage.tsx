@@ -48,12 +48,6 @@ export default function AiWebsiteRedesignPrivacyPage({ content, config }: Native
                   </div>
                 </li>)}
               </ul>}
-              {items.length > 0 && <Cards>
-                {items.map(item => <div key={item.title}>
-                  <h3><CopyText text={item.title} /></h3>
-                  <p><CopyText text={item.body} /></p>
-                </div>)}
-              </Cards>}
             </section>;
           })}
         </div>

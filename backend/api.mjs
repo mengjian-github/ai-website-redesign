@@ -97,7 +97,11 @@ async function contact(request, env) {
   return json({ ok: true, stored: true, duplicate: !inserted.meta.changes, id, message: "Your message was stored. Expect a reply at the email you provided." }, 201);
 }
 
-const eventNames = new Set(["page_view", "task_start", "task_complete"]);
+const eventNames = new Set(["page_view", "task_start", "task_complete", "price_view", "cta_click", "paywall_shown"]);
+// Conversion-funnel events (experiment exp-plan-value-cards-20261223): the
+// props the kit sends with them, minus the per-press identifier.
+const FUNNEL = new Set(["price_view", "cta_click", "paywall_shown"]);
+const funnelFields = new Set(["where", "moment", "offer_id", "variant", "probe", "retry"]);
 const pages = new Set(["/", "/pricing", "/contact", "/privacy", "/cookies", "/terms", "/refund"]);
 const pageFields = new Set(["entrance", "referrer", "utm_source", "utm_medium", "utm_campaign", "utm_content"]);
 async function event(request, env) {
@@ -118,7 +122,10 @@ async function event(request, env) {
       Object.keys(body).some(k => !["name","path","props","sid"].includes(k)) ||
       ("sid" in body && body.sid !== "")) return skip();
   const path = body.path === "/" ? "/" : body.path.replace(/\/$/, "");
-  if (!pages.has(path) || body.path === "//" || (body.name !== "page_view" && path !== "/")) return skip();
+  // Funnel events are recorded from any first-party page (the pricing page,
+  // the tool, the paywall), not only the home page; a page view stays tied
+  // to the pages the site serves.
+  if (!pages.has(path) || body.path === "//" || (body.name === "page_view" && path !== "/")) return skip();
   const p = body.props;
   if (!p || typeof p !== "object" || Array.isArray(p)) return skip();
   const version = p.site_version_id;
@@ -128,10 +135,23 @@ async function event(request, env) {
     if (key === "site_version_id") continue;
     if (body.name === "page_view" && pageFields.has(key)) continue;
     if (body.name === "task_start" && key === "retry" && p.retry === true) continue;
+    if (FUNNEL.has(body.name) && funnelFields.has(key)) continue;
     return skip();
   }
+  // Keep the anonymous funnel props the conversion agent reads (experiment
+  // exp-plan-value-cards-20261223). The kit's per-press ids are identifiers
+  // and are not stored.
+  const funnelProps = { site_version_id: version };
+  if (FUNNEL.has(body.name)) {
+    for (const key of Object.keys(p)) {
+      if (!funnelFields.has(key)) continue;
+      const value = p[key];
+      if (typeof value === "string" && value.length <= 120) funnelProps[key] = value;
+      else if (typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value))) funnelProps[key] = value;
+    }
+  }
   const result = await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)")
-    .bind(crypto.randomUUID(), body.name, path, JSON.stringify({site_version_id: version}), new Date().toISOString(), null).run();
+    .bind(crypto.randomUUID(), body.name, path, JSON.stringify(funnelProps), new Date().toISOString(), null).run();
   if (result?.success !== true || result.meta?.changes !== 1) return json({error:"event_unavailable"},503);
   return json({ accepted: true });
 }

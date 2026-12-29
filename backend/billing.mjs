@@ -110,6 +110,15 @@ export async function beginCheckout(request, env, user) {
     const session = await stripe(env, "checkout/sessions", { method: "POST", body: form(values) });
     await env.DB.prepare("UPDATE orders SET checkout_id=?,amount_cents=? WHERE id=?").bind(session.id, Number(session.amount_total || values.amount || (useIntro ? 1000 : entry.amount)), orderId).run();
     if (!session.url) throw new Error("Stripe returned no checkout URL.");
+    // Conversion funnel (exp-plan-value-cards-20261223): an anonymous
+    // checkout_started marker bound to the saved order, offer and provider.
+    // A failed marker write never blocks the sale.
+    try {
+      await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,NULL)")
+        .bind(crypto.randomUUID(), "checkout_started", "/pricing",
+          JSON.stringify({ plan_id: tier, offer_id: entry.price, order_id: orderId, provider: "stripe" }),
+          new Date().toISOString()).run();
+    } catch {}
     return new Response(null, { status: 303, headers: { location: session.url } });
   } catch (error) {
     await env.DB.prepare("UPDATE orders SET status='expired' WHERE id=? AND status='pending'").bind(orderId).run();
@@ -139,6 +148,16 @@ export async function fulfillStripeEvent(event, env) {
   } catch (error) {
     if (await seen()) return { received: true, duplicate: true };
     throw error;
+  }
+  // Conversion funnel (exp-plan-value-cards-20261223): the paid lane first
+  // ran. Anonymous, written after the grant so it can never affect it.
+  if (!renewal) {
+    try {
+      await db.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,NULL)")
+        .bind(crypto.randomUUID(), "first_paid_use", "/pricing",
+          JSON.stringify({ plan: order.tier, order_id: order.id, provider: "stripe" }),
+          new Date().toISOString()).run();
+    } catch {}
   }
   return { received: true };
 }

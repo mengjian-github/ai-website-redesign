@@ -4,7 +4,9 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { api } from "../backend/api.mjs";
+import worker from "../worker.mjs";
+
+const call = (request, env) => worker.fetch(request, env, {});
 import { sha256Hex } from "../backend/core.mjs";
 
 const catalog = JSON.parse(readFileSync(new URL("../backend/test-prices.json", import.meta.url), "utf8"));
@@ -72,7 +74,7 @@ async function run() {
     {
       const { sqlite, env: localEnv } = database();
       const before = requests.length;
-      const response = await api(await sessionRequest(localEnv.DB, {
+      const response = await call(await sessionRequest(localEnv.DB, {
         sub: "first-verified-subject", email: "buyer@example.test", plan: "pro", period: "month",
       }), localEnv);
       assert.equal(response.status, 303);
@@ -104,7 +106,7 @@ async function run() {
       sqlite.prepare("INSERT INTO users(id,google_sub,email,customer_id,created_at) VALUES(?,?,?,?,?)")
         .run("local-existing", "existing-subject", "existing@example.test", "cus_offline_existing", Date.now());
       const before = requests.length;
-      const response = await api(await sessionRequest(localEnv.DB, {
+      const response = await call(await sessionRequest(localEnv.DB, {
         sub: "existing-subject", email: "existing@example.test", plan: "pro-year", period: "year",
       }), localEnv);
       assert.equal(response.status, 303);
@@ -128,7 +130,7 @@ async function run() {
       sqlite.prepare("INSERT INTO users(id,google_sub,email,created_at) VALUES(?,?,?,?)")
         .run("someone-else", "other-subject", "shared@example.test", Date.now());
       const before = requests.length;
-      const response = await api(await sessionRequest(localEnv.DB, {
+      const response = await call(await sessionRequest(localEnv.DB, {
         sub: "new-subject", email: "shared@example.test", plan: "studio", period: "month",
       }), localEnv);
       assert.equal(response.status, 303);
@@ -149,7 +151,7 @@ async function run() {
     {
       const { sqlite, env: localEnv } = database();
       const before = requests.length;
-      const response = await api(await sessionRequest(localEnv.DB, {
+      const response = await call(await sessionRequest(localEnv.DB, {
         sub: "studio-annual-subject", email: "annual@example.test", plan: "studio-year", period: "year",
       }), localEnv);
       assert.equal(response.status, 303);
@@ -166,7 +168,7 @@ async function run() {
     {
       const { sqlite, env: localEnv } = database();
       const before = requests.length;
-      const response = await api(await sessionRequest(localEnv.DB, {
+      const response = await call(await sessionRequest(localEnv.DB, {
         sub: "wrong-period", email: "period@example.test", plan: "pro", period: "year",
       }), localEnv);
       assert.equal(response.status, 409);

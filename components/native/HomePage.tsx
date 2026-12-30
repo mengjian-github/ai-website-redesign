@@ -62,10 +62,10 @@ export default function HomePage({content,config,route}:NativeRouteProps){
      <p><CopyText text={s.body}/></p>
    </Section>
  ))}
+ {content.faq?.length?<Section title={t.faq}><Faq items={content.faq}/></Section>:null}
  <Section title="Redesign your screenshot" className="ss-closing">
    <p>Everything above is one loop: give a screenshot, check the wording, download the draft. Bring the page you actually want to change.</p>
    <a className="ss-primary" href="#editor">Choose a screenshot</a>
  </Section>
- {content.faq?.length?<Section title={t.faq}><Faq items={content.faq}/></Section>:null}
  </main><SiteFooter config={config}/></>
 }

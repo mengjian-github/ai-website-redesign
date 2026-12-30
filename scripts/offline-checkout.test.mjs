@@ -64,4 +64,5 @@ if (Array.isArray(spec.plans) && spec.plans.length > 0) {
 if (providerRequests.length !== 0) fail("provider", `mock provider was called ${providerRequests.length} time(s)`);
 
 if (failures > 0) { console.error(`offline checkout harness FAILED (${failures})`); process.exit(1); }
+await import("./checkout-session.offline.test.mjs");
 console.log("offline checkout harness PASSED");

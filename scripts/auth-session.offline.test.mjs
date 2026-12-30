@@ -11,7 +11,7 @@ const LATER = new Date(Date.now() + 86400000).toISOString();
 
 const rows = {
   shipsite_sessions: [{ id: "sess_1", token_hash: hex, user_sub: "sub_abc", user_email: "owner@example.com", expires_at: LATER }],
-  users: [{ id: "google:sub_abc", email: "owner@example.com", name: "Site Owner", picture: null }],
+  users: [{ id: "google:sub_abc", google_sub: "sub_abc", email: "owner@example.com", name: "Site Owner", picture: null }],
 };
 
 function makeDb() {

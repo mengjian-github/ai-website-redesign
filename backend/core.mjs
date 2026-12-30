@@ -67,10 +67,12 @@ export async function shipsiteSession(request, env) {
   const row = await env.DB.prepare("SELECT * FROM shipsite_sessions WHERE token_hash=? AND expires_at>?")
     .bind(await sha256Hex(token), new Date().toISOString()).first();
   if (!row) return null;
-  // The profile's name and picture live in the site's users row (keyed by the
-  // google sub or the google:<sub> id the site's own callback used to write).
-  const profile = await env.DB.prepare("SELECT id,email,name,picture FROM users WHERE google_sub=? OR id=?")
-    .bind(row.user_sub, `google:${row.user_sub}`).first();
-  const userId = profile?.id || `google:${row.user_sub}`;
-  return { id: userId, email: row.user_email || profile?.email || null, name: profile?.name || null, picture: profile?.picture || null };
+  const sub = row.user_sub;
+  if (typeof sub !== "string" || !sub.trim()) return null;
+  // Only the signed-in subject can recover the matching local profile.
+  const profile = await env.DB.prepare("SELECT id,email,name,picture,customer_id FROM users WHERE google_sub=?")
+    .bind(sub).first();
+  if (!profile && await env.DB.prepare("SELECT 1 AS found FROM users WHERE id=?").bind('google:' + sub).first()) return null;
+  return { id: profile?.id || 'google:' + sub, subject: sub, email: row.user_email || profile?.email || null,
+    customer_id: profile?.customer_id || null, name: profile?.name || null, picture: profile?.picture || null };
 }

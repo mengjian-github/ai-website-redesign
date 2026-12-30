@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "AI Website Redesign | Free Screenshot Editor",
-      "description": "Redesign a website from a screenshot without uploading it. Your image stays in this browser tab. Check contrast and download a responsive draft for free.",
+      "title": "AI Website Redesign From a Screenshot — Free Editable Draft",
+      "description": "Turn an outdated website screenshot into a modern responsive redesign draft. Free in-browser editor, no upload.",
       "index": true,
       "canonical": "/",
       "navLabel": "Editor",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:bd655671d84d3707d5657988fd21eca01f56332a64848f291264f5781ad7b783",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-18"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/privacy/",
@@ -216,7 +216,7 @@
       "description": "Does AI website redesign upload your screenshot? Where the file is processed, what data is collected, and how to verify it yourself in DevTools' Network panel.",
       "index": true,
       "navLabel": "Screenshot privacy",
-      "lastModified": "2026-12-22",
+      "lastModified": "2026-12-30",
       "canonical": "/ai-website-redesign-privacy/"
     }
   ],

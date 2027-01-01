@@ -97,42 +97,109 @@ async function contact(request, env) {
   return json({ ok: true, stored: true, duplicate: !inserted.meta.changes, id, message: "Your message was stored. Expect a reply at the email you provided." }, 201);
 }
 
-const eventNames = new Set(["page_view", "task_start", "task_complete"]);
-const pages = new Set(["/", "/pricing", "/contact", "/privacy", "/cookies", "/terms", "/refund"]);
-const pageFields = new Set(["entrance", "referrer", "utm_source", "utm_medium", "utm_campaign", "utm_content"]);
+// First-party browser events from the read-only kit (lib/shipsite-events.ts).
+// The kit POSTs { name, path, props, sid }; sid is empty in aggregate mode.
+// Server-only commerce names are written by the Worker itself (evs_ ids) and
+// must be rejected here with 400 so a page can never forge a purchase.
+const serverOnlyEvents = new Set(["purchase", "refund", "paid_task", "checkout_started", "checkout_completed", "checkout_expired", "payment_failed", "checkout_error"]);
+const pages = new Set(["/", "/pricing", "/contact", "/privacy", "/cookies", "/terms", "/refund", "/ai-website-redesign-privacy"]);
+const TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
+const UTM = /^[a-z0-9][a-z0-9._-]{0,79}$/;
+const HOST = /^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/i;
+const MOMENTS = new Set(["page", "results", "limit", "nav", "footer", "tool", "gate", "pricing"]);
+const funnelFields = {
+  moment: v => typeof v === "string" && MOMENTS.has(v),
+  variant: v => typeof v === "string" && /^[a-z0-9][a-z0-9_-]{0,23}$/.test(v),
+  offer_id: v => typeof v === "string" && TAG.test(v),
+  plan_id: v => typeof v === "string" && TAG.test(v),
+  source: v => typeof v === "string" && TAG.test(v),
+  where: v => typeof v === "string" && TAG.test(v),
+  sample: v => v === true,
+  demo: v => v === true
+};
+const browserEvents = {
+  page_view: {
+    entrance: v => v === true,
+    referrer: v => typeof v === "string" && v.length <= 253 && HOST.test(v),
+    utm_source: v => typeof v === "string" && UTM.test(v),
+    utm_medium: v => typeof v === "string" && UTM.test(v),
+    utm_campaign: v => typeof v === "string" && UTM.test(v),
+    utm_content: v => typeof v === "string" && /^bl_[0-9a-f]{8}-[0-9a-f]{3}$/.test(v)
+  },
+  task_start: { retry: v => v === true },
+  task_complete: {},
+  task_error: { reason: v => typeof v === "string" && /^[a-z0-9_]{1,40}$/.test(v) },
+  export: { format: v => typeof v === "string" && /^[a-z0-9][a-z0-9_.-]{0,19}$/i.test(v), track: v => v === "vocals" || v === "backing" },
+  cta_click: funnelFields,
+  paywall_shown: funnelFields,
+  price_view: funnelFields,
+  offer_feedback: {},
+  file_selected: {},
+  file_ready: {},
+  stylesheet_error: {},
+  stylesheet_recovered: {},
+  login_start: {},
+  checkout_cancel_return: {},
+  checkout_failure_return: {},
+  tool_job: {}
+};
+// Versions that must never write: retired probe builds and the abandoned
+// preview ver_8e5cfbd5-97a (owner decision). The live production version is
+// NOT blocked — blocking it was the cause of the missing visit counts.
+const blockedVersions = new Set(["ver_1714962e-ad1", "ver_0b32217b-b44", "ver_8e5cfbd5-97a"]);
 async function event(request, env) {
   const skip = () => new Response(null, { status: 204 });
   const url = new URL(request.url), h = request.headers;
-  if (env.SHIPSITE_ENVIRONMENT !== "production" || url.search || h.get("Origin") !== url.origin ||
+  const environment = env.SHIPSITE_ENVIRONMENT;
+  if ((environment !== "production" && environment !== "preview") || url.search ||
+      h.get("Origin") !== url.origin ||
       h.get("DNT") === "1" || h.get("Sec-GPC") === "1" ||
       (h.has("Sec-Fetch-Site") && h.get("Sec-Fetch-Site") !== "same-origin") ||
-      /headless|playwright|puppeteer|lighthouse|shipsite|crawler|bot\b/i.test(h.get("user-agent") || "") ||
-      [...h.keys()].some(k => /^x-(?:shipsite-)?(?:probe|qa|test|synthetic|preview|smoke)(?:-|$)/i.test(k)) ||
+      [...h.keys()].some(k => /^x-(?:shipsite-)?(?:test|synthetic|preview|smoke)(?:-|$)/i.test(k)) ||
       !/^application\/json(?:;|$)/i.test(h.get("content-type") || "") ||
       Number(h.get("content-length")) > 4096) return skip();
   const raw = await request.text();
   if (raw.length > 4096) return skip();
   let body;
   try { body = JSON.parse(raw); } catch { return skip(); }
-  if (!body || !eventNames.has(body.name) || typeof body.path !== "string" ||
-      Object.keys(body).some(k => !["name","path","props","sid"].includes(k)) ||
+  if (!body || typeof body.name !== "string" || typeof body.path !== "string") return skip();
+  if (serverOnlyEvents.has(body.name)) return json({ error: "server_only_event" }, 400);
+  const fields = browserEvents[body.name] || (/^reason_[a-z0-9_]{1,40}$/.test(body.name) ? {} : null);
+  if (!fields || Object.keys(body).some(k => !["name", "path", "props", "sid"].includes(k)) ||
       ("sid" in body && body.sid !== "")) return skip();
   const path = body.path === "/" ? "/" : body.path.replace(/\/$/, "");
-  if (!pages.has(path) || body.path === "//" || (body.name !== "page_view" && path !== "/")) return skip();
+  if (!pages.has(path) || body.path === "//") return skip();
+  if ((body.name.startsWith("task_") || body.name === "export") && path !== "/") return skip();
   const p = body.props;
   if (!p || typeof p !== "object" || Array.isArray(p)) return skip();
   const version = p.site_version_id;
   if (typeof version !== "string" || !/^ver_[a-f0-9]{8}-[a-f0-9]{3}$/.test(version) ||
-      ["ver_1714962e-ad1","ver_0b32217b-b44","ver_8e5cfbd5-97a","ver_9b467b1e-826"].includes(version)) return skip();
-  for (const key of Object.keys(p)) {
+      blockedVersions.has(version)) return skip();
+  // Validate every prop; keep attribution (entrance, referrer, utm) and the
+  // validated build version in the stored props so visits stay countable.
+  const stored = { site_version_id: version };
+  for (const [key, value] of Object.entries(p)) {
     if (key === "site_version_id") continue;
-    if (body.name === "page_view" && pageFields.has(key)) continue;
-    if (body.name === "task_start" && key === "retry" && p.retry === true) continue;
-    return skip();
+    if (key === "probe") { if (value === 1 || value === true) stored.probe = 1; continue; }
+    const check = fields[key];
+    if (!check || !check(value)) return skip();
+    stored[key] = value;
   }
+  // Automated browsers (QA, headless runs) are stored but never counted.
+  if (/headless|playwright|puppeteer|lighthouse|shipsite|crawler|bot\b/i.test(h.get("user-agent") || "")) stored.probe = 1;
+  // Probe/QA callers are stored but never counted as real visits.
+  if ([...h.keys()].some(k => /^x-(?:shipsite-)?probe(?:-|$)/i.test(k)) || h.has("x-shipsite-qa-visit")) stored.probe = 1;
+  // Rate limit per visitor; QA's visit header buckets its own run.
+  const visitor = h.get("x-shipsite-qa-visit") || h.get("cf-connecting-ip") || "unknown";
+  const bucket = await hash(`events|${visitor}`), now = Date.now(), windowStart = Math.floor(now / 60000) * 60000;
+  await env.DB.prepare("INSERT INTO rate_limits(bucket_hash,window_start,hits,expires_at) VALUES(?,?,1,?) ON CONFLICT(bucket_hash,window_start) DO UPDATE SET hits=hits+1")
+    .bind(bucket, windowStart, windowStart + 120000).run();
+  const hits = await env.DB.prepare("SELECT hits FROM rate_limits WHERE bucket_hash=? AND window_start=?").bind(bucket, windowStart).first();
+  if (Number(hits?.hits || 0) > 300) return json({ error: "rate_limited" }, 429);
+  const id = `evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
   const result = await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)")
-    .bind(crypto.randomUUID(), body.name, path, JSON.stringify({site_version_id: version}), new Date().toISOString(), null).run();
-  if (result?.success !== true || result.meta?.changes !== 1) return json({error:"event_unavailable"},503);
+    .bind(id, body.name, path, JSON.stringify(stored), new Date().toISOString(), null).run();
+  if (result?.success !== true || result.meta?.changes !== 1) return json({ error: "event_unavailable" }, 503);
   return json({ accepted: true });
 }
 

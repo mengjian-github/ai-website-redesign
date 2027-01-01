@@ -50,6 +50,21 @@ async function firstMonthCoupon(env) {
   }
 }
 
+// Server-side commerce events (owner-accounts.md "Events"): one helper, one
+// row at the moment each event happens. evs_ + 16 lower-hex ids, no browser
+// session (aggregate mode carries no sid). site_version_id comes only from the
+// build's SHIPSITE_EVENT_VERSION; test mode is flagged and probes are marked.
+function evsId() { return `evs_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`; }
+function serverEventStmt(env, name, props, opts = {}) {
+  const stored = { ...props };
+  if (typeof env.SHIPSITE_EVENT_VERSION === "string" && /^ver_[a-f0-9]{8}-[a-f0-9]{3}$/.test(env.SHIPSITE_EVENT_VERSION)) stored.site_version_id = env.SHIPSITE_EVENT_VERSION;
+  if (env.SHIPSITE_ENVIRONMENT !== "production") stored.test = true;
+  if (opts.probe) stored.probe = 1;
+  const at = Number.isFinite(opts.at) ? opts.at : Date.now();
+  return env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)")
+    .bind(evsId(), name, "/pricing", JSON.stringify(stored), new Date(at).toISOString(), "");
+}
+
 export async function beginCheckout(request, env, user) {
   // Sales follow the approved contract's release authority; while it is off
   // nobody can buy and no checkout session is created.
@@ -110,9 +125,23 @@ export async function beginCheckout(request, env, user) {
     const session = await stripe(env, "checkout/sessions", { method: "POST", body: form(values) });
     await env.DB.prepare("UPDATE orders SET checkout_id=?,amount_cents=? WHERE id=?").bind(session.id, Number(session.amount_total || values.amount || (useIntro ? 1000 : entry.amount)), orderId).run();
     if (!session.url) throw new Error("Stripe returned no checkout URL.");
+    // Record the entrance to checkout the moment the provider session exists.
+    // Best-effort: measurement must never block a real purchase.
+    try {
+      await serverEventStmt(env, "checkout_started", {
+        plan_id: tier, offer_id: useIntro ? "pro-intro" : tier,
+        order_id: await hash(session.id), provider: "stripe",
+        moment: url.searchParams.get("moment") || "", variant: url.searchParams.get("variant") || "",
+        ref: url.searchParams.get("sfr") || ""
+      }, { probe: request.headers.get("x-shipsite-probe") === "1" }).run();
+    } catch {}
     return new Response(null, { status: 303, headers: { location: session.url } });
   } catch (error) {
     await env.DB.prepare("UPDATE orders SET status='expired' WHERE id=? AND status='pending'").bind(orderId).run();
+    try {
+      const reason = /fetch|network|timeout|abort|no checkout url/i.test(String(error?.message || error)) ? "timeout_or_network" : "other";
+      await serverEventStmt(env, "checkout_error", { plan_id: tier, reason, provider: "stripe" }, { probe: request.headers.get("x-shipsite-probe") === "1" }).run();
+    } catch {}
     throw error;
   }
 }
@@ -195,6 +224,7 @@ async function verifiedWrites(env,event) {
     return [
       db.prepare("UPDATE orders SET refunded_at=?,status='refunded' WHERE id=? AND status='paid' AND invoice_id=?").bind(when,order.id,object.invoice),
       db.prepare("UPDATE plans SET refunded_at=?,status='refunded',event_at=? WHERE user_id=? AND subscription_id=? AND event_at<=?").bind(when,when,order.user_id,order.subscription_id,when),
+      serverEventStmt(env, "refund", { plan: order.tier, amount_usd: object.amount_refunded / 100, provider: "stripe", order_id: await hash(order.checkout_id || order.id) }, { at: when }),
       receiptCheck(db,event,"SELECT 1 FROM orders o JOIN plans p ON p.user_id=o.user_id AND o.subscription_id=p.subscription_id WHERE o.id=? AND o.status='refunded' AND p.status='refunded'",[order.id])
     ];
   }
@@ -261,6 +291,13 @@ async function verifiedWrites(env,event) {
     .bind("renew:"+inv.id,buyer.id,order.tier,inv.id,sub.id,inv.amount_paid,inv.currency,when,periodEnd,when));
   ops.push(db.prepare("INSERT INTO plans(user_id,subscription_id,tier,status,anchor_at,paid_until,renewal_at,cancel_at_end,verified_at,event_at) VALUES(?,?,?,'active',?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET subscription_id=excluded.subscription_id,tier=excluded.tier,status=excluded.status,anchor_at=excluded.anchor_at,paid_until=excluded.paid_until,renewal_at=excluded.renewal_at,cancel_at_end=excluded.cancel_at_end,refunded_at=NULL,verified_at=excluded.verified_at,event_at=excluded.event_at WHERE plans.event_at <= excluded.event_at AND ((plans.subscription_id=excluded.subscription_id AND plans.paid_until<=excluded.paid_until AND plans.refunded_at IS NULL) OR (plans.subscription_id<>excluded.subscription_id AND plans.paid_until<=?))")
     .bind(buyer.id,sub.id,order.tier,periodStart,periodEnd,periodEnd,sub.cancel_at_period_end?1:0,now,when,now));
+  const paidCents = renewal ? inv.amount_paid : object.amount_total;
+  const orderDigest = await hash(order.checkout_id || order.id);
+  ops.push(serverEventStmt(env, "purchase", {
+    plan: order.tier, amount_usd: paidCents / 100, provider: "stripe", order_id: orderDigest,
+    ...(order.intro && order.tier === "pro" ? { offer: "pro-intro" } : {})
+  }, { at: when }));
+  if (!renewal && kind === "checkout.session.completed") ops.push(serverEventStmt(env, "checkout_completed", { plan: order.tier, amount_usd: paidCents / 100, provider: "stripe", order_id: orderDigest }, { at: when }));
   ops.push(receiptCheck(db,event,"SELECT 1 FROM orders o JOIN users u ON u.id=o.user_id JOIN plans p ON p.user_id=u.id AND p.subscription_id=o.subscription_id WHERE o.id=? AND o.status='paid' AND o.invoice_id=? AND o.subscription_id=? AND p.status='active' AND u.customer_id=? AND p.tier=o.tier AND p.paid_until=? AND p.refunded_at IS NULL",
     [renewal?"renew:"+inv.id:order.id,inv.id,sub.id,sub.customer,periodEnd]));
   return ops;

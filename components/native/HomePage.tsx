@@ -43,7 +43,7 @@ export default function HomePage({content,config,route}:NativeRouteProps){
    <summary><h2>Repeat the review in the editor</h2></summary>
    <ol className="ss-flow">
      <li>Choose <strong>Try a sample</strong>, then <strong>Mark region</strong>. Open the pixel bounds and enter x 52, y 366, width 280 and height 78. Choose <strong>Apply region</strong>.</li>
-     <li>Select #FFFFFF (141, 397) for Foreground pixel and #287262 (52, 366) for Background pixel. Set <strong>Text size</strong> to <strong>Normal</strong> to repeat the 5.72:1 check. Avoid blended shades along the letter edges.</li>
+     <li>For Foreground pixel, choose #FFFFFF inside the lettering. Our sample showed (87, 397). Your browser may list a different white pixel. For Background pixel, choose #287262 (52, 366). Set <strong>Text size</strong> to <strong>Normal</strong> to repeat the 5.72:1 check. Avoid blended shades along the letter edges.</li>
      <li>Open <strong>Edit draft</strong> and enter “Book a clinic visit” as the heading. Leave the other settings alone. Switch between <strong>Desktop</strong> and <strong>Mobile</strong>.</li>
    </ol>
    <p>Treat the first draft from website redesign AI as a starting point. Use the <a href="#editor">AI website redesigner</a> with your screenshot and compare the proposed wording with the action your page actually offers.</p>
@@ -62,10 +62,10 @@ export default function HomePage({content,config,route}:NativeRouteProps){
      <p><CopyText text={s.body}/></p>
    </Section>
  ))}
+ {content.faq?.length?<Section title={t.faq}><Faq items={content.faq}/></Section>:null}
  <Section title="Redesign your screenshot" className="ss-closing">
    <p>Everything above is one loop: give a screenshot, check the wording, download the draft. Bring the page you actually want to change.</p>
    <a className="ss-primary" href="#editor">Choose a screenshot</a>
  </Section>
- {content.faq?.length?<Section title={t.faq}><Faq items={content.faq}/></Section>:null}
  </main><SiteFooter config={config}/></>
 }

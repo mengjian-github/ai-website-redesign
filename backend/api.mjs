@@ -98,7 +98,7 @@ async function contact(request, env) {
 }
 
 const eventNames = new Set(["page_view", "task_start", "task_complete"]);
-const pages = new Set(["/", "/pricing", "/contact", "/privacy", "/cookies", "/terms", "/refund"]);
+const pages = new Set(["/", "/pricing", "/contact", "/privacy", "/cookies", "/terms", "/refund", "/ai-website-redesign-privacy"]);
 const pageFields = new Set(["entrance", "referrer", "utm_source", "utm_medium", "utm_campaign", "utm_content"]);
 async function event(request, env) {
   const skip = () => new Response(null, { status: 204 });
@@ -114,6 +114,11 @@ async function event(request, env) {
   if (raw.length > 4096) return skip();
   let body;
   try { body = JSON.parse(raw); } catch { return skip(); }
+  // Server-only money events never come from a page (owner-accounts.md, Events):
+  // reject them with 400 and store nothing. The Worker writes them itself.
+  if (body && typeof body === "object" &&
+      ["purchase","refund","paid_task","checkout_started","checkout_completed","checkout_expired","payment_failed"].includes(body.name))
+    return json({ error: "server_only_event" }, 400);
   if (!body || !eventNames.has(body.name) || typeof body.path !== "string" ||
       Object.keys(body).some(k => !["name","path","props","sid"].includes(k)) ||
       ("sid" in body && body.sid !== "")) return skip();
@@ -130,8 +135,21 @@ async function event(request, env) {
     if (body.name === "task_start" && key === "retry" && p.retry === true) continue;
     return skip();
   }
+  // Keep the validated visit dimensions beside the version: the reader counts a
+  // visit from page_view props.entrance (owner-accounts.md, Events) and reads the
+  // source and campaign from props.referrer / props.utm_*. Storing only the version
+  // dropped entrance from every production page_view, so days of real landings
+  // yielded no countable visits. Task rows keep their shape; history is never retagged.
+  const props = { site_version_id: version };
+  if (body.name === "page_view") {
+    if (p.entrance === true) props.entrance = true;
+    for (const key of ["referrer", "utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
+      const value = p[key];
+      if (typeof value === "string" && value.length > 0 && value.length <= 200) props[key] = value;
+    }
+  }
   const result = await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)")
-    .bind(crypto.randomUUID(), body.name, path, JSON.stringify({site_version_id: version}), new Date().toISOString(), null).run();
+    .bind(crypto.randomUUID(), body.name, path, JSON.stringify(props), new Date().toISOString(), null).run();
   if (result?.success !== true || result.meta?.changes !== 1) return json({error:"event_unavailable"},503);
   return json({ accepted: true });
 }

@@ -1,6 +1,6 @@
 import livePrices from "./live-prices.json" with { type: "json" };
 import testPrices from "./test-prices.json" with { type: "json" };
-import { canonicalTier, checkoutModeFor, form, json, page, paymentKey, priceCatalog, randomToken, stripe, wantsHtml } from "./core.mjs";
+import { canonicalTier, checkoutModeFor, form, json, page, paymentKey, priceCatalog, randomToken, sha256Hex, stripe, wantsHtml } from "./core.mjs";
 import { resolveCheckoutPlan, TIERS } from "./checkout-plan.mjs";
 
 const catalogs = { live: livePrices, test: testPrices };
@@ -49,6 +49,14 @@ async function firstMonthCoupon(env) {
     return stripe(env, "coupons", { method: "POST", body: form({ id, percent_off: 50, duration: "once", name: "First month — 50% off Pro", "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID }) });
   }
 }
+
+// Server-only measurement rows carry an evs_ id (16 lower hex), never a
+// browser evt_ id. They are written at the moment the verified fact happens
+// and commit in the same batch as the business effect, so a retry of the
+// same provider event cannot write a second row.
+const measurementId = () => "evs_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), byte => byte.toString(16).padStart(2, "0")).join("");
+const serverEvent = (db, name, props, when) => db.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)")
+  .bind(measurementId(), name, "/pricing", JSON.stringify(props), new Date(when).toISOString(), "");
 
 export async function beginCheckout(request, env, user) {
   // Sales follow the approved contract's release authority; while it is off
@@ -110,6 +118,22 @@ export async function beginCheckout(request, env, user) {
     const session = await stripe(env, "checkout/sessions", { method: "POST", body: form(values) });
     await env.DB.prepare("UPDATE orders SET checkout_id=?,amount_cents=? WHERE id=?").bind(session.id, Number(session.amount_total || values.amount || (useIntro ? 1000 : entry.amount)), orderId).run();
     if (!session.url) throw new Error("Stripe returned no checkout URL.");
+    // checkout_started only after the provider created the session. Recording
+    // it is measurement, never a condition of the payment: a failure here
+    // must not expire a live checkout or block the redirect.
+    try {
+      const props = {
+        provider: "stripe",
+        order_id: await sha256Hex(orderId),
+        project_id: env.SHIPSITE_PROJECT_ID,
+        tier,
+        period: entry.interval,
+        value: Number(session.amount_total || (useIntro ? 1000 : entry.amount)) / 100,
+        currency: "usd"
+      };
+      if (env.SHIPSITE_EVENT_VERSION) props.site_version_id = env.SHIPSITE_EVENT_VERSION;
+      await serverEvent(env.DB, "checkout_started", props, Date.now()).run();
+    } catch {}
     return new Response(null, { status: 303, headers: { location: session.url } });
   } catch (error) {
     await env.DB.prepare("UPDATE orders SET status='expired' WHERE id=? AND status='pending'").bind(orderId).run();
@@ -195,6 +219,7 @@ async function verifiedWrites(env,event) {
     return [
       db.prepare("UPDATE orders SET refunded_at=?,status='refunded' WHERE id=? AND status='paid' AND invoice_id=?").bind(when,order.id,object.invoice),
       db.prepare("UPDATE plans SET refunded_at=?,status='refunded',event_at=? WHERE user_id=? AND subscription_id=? AND event_at<=?").bind(when,when,order.user_id,order.subscription_id,when),
+      serverEvent(db,"refund",{provider:"stripe",order_id:await sha256Hex(order.id),project_id:env.SHIPSITE_PROJECT_ID,tier:order.tier,amount_usd:object.amount_refunded/100,currency:"usd"},when),
       receiptCheck(db,event,"SELECT 1 FROM orders o JOIN plans p ON p.user_id=o.user_id AND o.subscription_id=p.subscription_id WHERE o.id=? AND o.status='refunded' AND p.status='refunded'",[order.id])
     ];
   }
@@ -255,8 +280,13 @@ async function verifiedWrites(env,event) {
   const ops = [
     db.prepare("UPDATE users SET customer_id=? WHERE id=? AND (customer_id IS NULL OR customer_id=?)").bind(sub.customer,buyer.id,sub.customer)
   ];
-  if (!renewal) ops.push(db.prepare("UPDATE orders SET status='paid',paid_at=?,subscription_id=?,invoice_id=? WHERE id=? AND checkout_id=? AND status='pending' AND refunded_at IS NULL AND amount_cents=? AND user_id=? AND tier=?")
-    .bind(when,sub.id,inv.id,order.id,order.checkout_id,order.amount_cents,buyer.id,order.tier));
+  if (!renewal) {
+    ops.push(db.prepare("UPDATE orders SET status='paid',paid_at=?,subscription_id=?,invoice_id=? WHERE id=? AND checkout_id=? AND status='pending' AND refunded_at IS NULL AND amount_cents=? AND user_id=? AND tier=?")
+      .bind(when,sub.id,inv.id,order.id,order.checkout_id,order.amount_cents,buyer.id,order.tier));
+    // A verified first purchase, in the same atomic batch as the grant; the
+    // order_id digest matches the checkout_started row for this order.
+    ops.push(serverEvent(db,"purchase",{provider:"stripe",order_id:await sha256Hex(order.id),project_id:env.SHIPSITE_PROJECT_ID,tier:order.tier,amount_usd:object.amount_total/100,currency:"usd"},when));
+  }
   else ops.push(db.prepare("INSERT INTO orders(id,user_id,tier,invoice_id,subscription_id,amount_cents,currency,intro,status,created_at,expires_at,paid_at) VALUES(?,?,?,?,?,?,?,0,'paid',?,?,?)")
     .bind("renew:"+inv.id,buyer.id,order.tier,inv.id,sub.id,inv.amount_paid,inv.currency,when,periodEnd,when));
   ops.push(db.prepare("INSERT INTO plans(user_id,subscription_id,tier,status,anchor_at,paid_until,renewal_at,cancel_at_end,verified_at,event_at) VALUES(?,?,?,'active',?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET subscription_id=excluded.subscription_id,tier=excluded.tier,status=excluded.status,anchor_at=excluded.anchor_at,paid_until=excluded.paid_until,renewal_at=excluded.renewal_at,cancel_at_end=excluded.cancel_at_end,refunded_at=NULL,verified_at=excluded.verified_at,event_at=excluded.event_at WHERE plans.event_at <= excluded.event_at AND ((plans.subscription_id=excluded.subscription_id AND plans.paid_until<=excluded.paid_until AND plans.refunded_at IS NULL) OR (plans.subscription_id<>excluded.subscription_id AND plans.paid_until<=?))")

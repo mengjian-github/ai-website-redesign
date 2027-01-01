@@ -71,4 +71,8 @@
 .ss-contrast-table th, .ss-contrast-table td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .ss-contrast-table thead th { color: var(--ink-soft); font-size: 0.875rem; }
 .ss-contrast-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
-@media (max-width: 560px) { .ss-contrast-table { display: block; overflow-x: auto; } }
+@media (max-width: 560px) {
+  .ss-contrast-table { overflow-wrap: normal; }
+  .ss-contrast-table :is(th, td, caption) { padding-inline: 0; }
+  .ss-contrast-table tr > :not(:first-child) { padding-inline-start: 2.5vw; }
+}

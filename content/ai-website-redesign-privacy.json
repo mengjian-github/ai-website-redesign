@@ -2,7 +2,7 @@
   "title": "AI Website Redesign Privacy: Does It Upload My Screenshot?",
   "description": "Does AI website redesign upload your screenshot? Where the file is processed, what data is collected, and how to verify it yourself in DevTools' Network panel.",
   "h1": "Does AI Website Redesign Upload Your Screenshot?",
-  "heroText": "No. You drop a file from your device and it is decoded, measured and edited inside this browser tab — no upload step, no account, no server job.",
+  "heroText": "You can select an image, check colors and save a draft offline after the editor loads. See what we tested and where your filename can appear in a download.",
   "ctas": [
     {
       "label": "Open the free editor",
@@ -13,206 +13,198 @@
   "sections": [
     {
       "id": "answer",
-      "title": "The short answer",
-      "body": "When you drop a screenshot into the editor, the file stays on your machine. It is read from disk by your browser, displayed and measured in this tab, and every edit you make lives in memory on your device. Nothing is transmitted, nothing waits in a queue, and there is no account to create first. If you want to see it working before touching your own file, the editor on the home page carries an original working sample that runs through the same local path."
+      "title": "What we could do without a connection",
+      "body": "We loaded the [editor](/#editor), took the browser offline and only then chose a screenshot. We could open the image, measure a button, edit the draft and save three files. Our test used a made-up pottery workshop, so there was no client material in the experiment. It answers a useful question before you choose your own file. The editor can carry out those tasks in the browser without sending the screenshot away for processing. There are two other questions worth asking separately. What connections does the site make when you open it? What details will a colleague receive if you send one of the downloads? The answers depend on the stage of the review and on which file you share."
     },
     {
       "id": "how-it-works",
-      "title": "How the file is handled technically",
-      "body": "The pipeline is ordinary browser plumbing, and each step is one you can reason about and audit.",
-      "items": [
+      "title": "How a file becomes a working image",
+      "body": "The browser works with the picture you select. A page address by itself cannot supply the pixels for this exercise.",
+      "steps": [
         {
-          "title": "Reading from disk",
-          "body": "The File API reads your PNG, JPEG or WebP directly from your drive. The file's bytes enter the browser tab's memory — they are not sent anywhere first."
+          "title": "Choose a local copy",
+          "body": "Use PNG, JPEG or WebP. The editor reads the file through a temporary browser address. If you inspect the page and see a blob address, it refers to an object the browser can read locally."
         },
         {
-          "title": "Displaying it",
-          "body": "An object URL shows the image in the editor's canvas and comparison panes. The object URL points back into your own tab's memory, not a server."
+          "title": "Check the dimensions",
+          "body": "The editor decodes the image and checks its dimensions before drawing it. A very tall capture can exceed the limit of 16 million pixels. Cropping a long page to the section under review also removes details outside that section."
         },
         {
-          "title": "Measuring colors",
-          "body": "A canvas element reads the sRGB pixels you select to produce the foreground and background candidates and their contrast readings. The measurements are deterministic calculations on your pixels, done locally."
+          "title": "Inspect the working image",
+          "body": "The browser draws the image onto a white canvas. Transparent areas can therefore look different from the same image on a dark page. For a comparison, capture the design against the background on which people actually read it."
         },
         {
-          "title": "Holding your edits",
-          "body": "Your color, typography, spacing and layout choices live in an in-memory model in the tab. Nothing is persisted server-side and there is no project history."
-        },
-        {
-          "title": "Building the exports",
-          "body": "The three downloads — CSS design variables, a standalone HTML one-page mock, and a prioritized checklist — are assembled in the tab and handed to you with Blob downloads. The standalone HTML opens offline."
+          "title": "Choose a region",
+          "body": "The color controls use pixels from the selected rectangle. A list of colors and coordinates can describe a button even when nobody has typed its label into the draft."
         }
       ]
     },
     {
       "id": "collected",
-      "title": "What is collected: nothing",
-      "body": "Nothing about your screenshot or your edits is collected — no analytics on them, no telemetry, no saved project history, no consent banner needed because there is nothing to consent to. Clearing the image, replacing it or simply closing the tab discards the in-memory state; the next session starts blank. The runtime privacy setting is analytics:none, which is why you will never see a cookie popup from this site. For the legal details that do apply to any website visit, see the [privacy notice](/privacy/) and the [cookies page](/cookies/); those pages cover the static delivery of the site itself, not anything the editor sends — because the editor sends nothing."
+      "title": "Separate opening the site from choosing a file",
+      "body": "Opening a website normally involves requests for the page and its resources. In a controlled browser session we saw attempts to load stylesheets and a script from other origins while the page was opening. Our test browser blocked those requests. We also observed a request to check the page itself. These events took place before we chose a file. An entry in a network log needs that timing context. Our restricted run cannot tell you what every service would do in a browser with different settings. Read the [privacy notice](/privacy/) and [cookie information](/cookies/) for the wider site. A message you decide to send through a contact form is another action altogether. Keep names, screenshots and project information out of that message unless you intend to disclose them.\n\nFor the workshop exercise, we watched for the distinctive filename and draft heading during selection, editing, export and reset. Our restricted session recorded no further network requests during those steps. That observation covers the actions we performed in that session. It cannot establish how an extension, an account feature or a separate browser profile handles data. If your browser has a different set of permissions, repeat the exercise with a harmless picture under those conditions. Keep the original notes so you can distinguish a change in browser settings from a change in the page."
     },
     {
       "id": "verify",
-      "title": "Verify it yourself in DevTools",
-      "body": "You do not have to take this page's word for it. Every modern browser can show you exactly what a web page sends over the network, and the check takes about a minute. This is the part no upload-based tool invites you to do.",
-      "items": [
+      "title": "Run your own check with a harmless image",
+      "body": "Start with a small drawing or an invented event page that you would be comfortable sharing. Give the file a distinctive name. Use different words for the image name and the draft heading so you can identify which part of the exercise a saved value came from.",
+      "steps": [
         {
-          "title": "Step 1: Open DevTools",
-          "body": "Press F12, or Cmd-Opt-I on a Mac, and switch to the Network tab."
+          "title": "Record the page load",
+          "body": "Open the browser developer tools and choose Network before opening the editor. Keep the initial log long enough to identify the requests that occur before you choose an image. Note the time at which the file picker becomes available."
         },
         {
-          "title": "Step 2: Enable Preserve log",
-          "body": "Tick \"Preserve log\" so the record survives page activity. Filter the request list to Img and Fetch/XHR — those are the categories an image upload would appear in."
+          "title": "Separate the steps",
+          "body": "Clear the list, choose the picture and wait for its name to appear. Mark a region and change a heading. Watch the log again when you open Downloads and save each file. A short note after each action is more useful than a single count at the end."
         },
         {
-          "title": "Step 3: Work normally",
-          "body": "Drag in your own screenshot, select a foreground and background color, and make one edit — change a color, swap a preset. Watch the Network panel as you do."
+          "title": "Examine an unexpected entry",
+          "body": "Look at its time, destination, method and request details. Check whether the browser reports a blocked attempt or a completed request. A style request and a transfer containing a picture would have very different implications."
         },
         {
-          "title": "Step 4: Read the result",
-          "body": "No image request is sent. Your file appears in the editor without ever appearing as a network entry, because it was read from disk and decoded in the tab."
-        },
-        {
-          "title": "Step 5: Cut the cord",
-          "body": "For the strongest check, switch the Network panel to Offline after loading the editor. Continue editing and produce all three exports — the editor keeps working with zero network, so a website redesign without uploading a screenshot is not a promise that quietly means a cloud queue elsewhere."
-        },
-        {
-          "title": "Worked example, end to end",
-          "body": "Drop a 1440px homepage screenshot in, select the headline text as foreground and the page background behind it: the reading appears with the sampled color values and the calculation, locally. Flip the background to a darker candidate, adjust the spacing preset, then download the CSS variables, the standalone HTML and the checklist — all while Offline is on. The original file is untouched on your drive, and nothing left the tab at any point."
+          "title": "Keep the record private",
+          "body": "A network log can contain unrelated page addresses or account information. Record only the details needed to describe the observation. Avoid posting an entire log or a screenshot that includes other tabs."
         }
       ]
     },
     {
       "id": "difference",
-      "title": "How this differs from upload-based tools",
-      "body": "A service that accepts a screenshot or a URL receives that input on its servers by definition — the file has to travel to their infrastructure before any processing can happen. That is not a criticism of every such service, but it is a structural fact worth weighing when your screenshot contains a client's unreleased design or anything else you would rather not transmit.",
-      "items": [
+      "title": "What each download reveals",
+      "body": "We used the same heading and colors in four runs. The checklist disclosed a detail that did not appear in either of the other files.",
+      "steps": [
         {
-          "title": "Redesignr",
-          "body": "Accepts URL or screenshot input and charges for generation credits and web hosting, so the redesign work happens on the vendor's side (checked 2026-05-19, redesignr.ai)."
+          "title": "Ranked checklist",
+          "body": "The text began with the original image name Workshop-Z19.png and its dimensions. It also included our draft heading and a region we named Booking button. A filename containing a customer name or an internal project code would be visible here. Rename the working image before starting if the checklist will go outside your team."
         },
         {
-          "title": "Shuffle",
-          "body": "Positions itself as a generation-based builder, with the same structural implication: inputs and output assembly live remotely (checked 2026-05-19, shuffle.dev)."
+          "title": "CSS tokens",
+          "body": "The stylesheet listed our chosen text and background colors, font and spacing. It also contained six sampled colors. Someone who only needs to check the heading has little use for a file that carries your palette."
         },
         {
-          "title": "This editor",
-          "body": "No generation, no inference, no upload step — the trade-off is that you mark regions and make the edits yourself, which is exactly why the file can stay on your device."
+          "title": "Standalone HTML",
+          "body": "The saved page displayed the heading, supporting sentence and action label we typed. We found the styles in the file as well. Read the text carefully for unpublished dates, prices or names before attaching it to a message."
         }
       ]
     },
     {
       "id": "worked-example",
-      "title": "A worked example: verifying before your client's unreleased design",
-      "body": "Here is the check a real workflow runs, end to end, with the evidence a careful reviewer keeps. The scenario: your agency has a client whose product page redesign is not public yet, and the client asked for contrast fixes before launch. You cannot risk that file leaving the building, so before touching it you prove the path it will take.",
+      "title": "A worked check using a workshop page",
+      "body": "Our test picture showed an invented class schedule at 390 by 760 pixels. We repeated the same actions in browser windows 390 and 1366 pixels wide. The source image stayed the same size throughout.",
       "steps": [
         {
-          "title": "Open the editor on a throwaway copy",
-          "body": "Duplicate the screenshot, rename the copy probe.png and drop that in first, never the client file. The Network tab shows what this one file does, and if anything unexpected appeared you have exposed a disposable image rather than confidential work."
+          "title": "Identify the input",
+          "body": "We saved a copy as Workshop-Z19.png and chose it in the editor. The draft opened with “Welcome to our studio.” The heading inside the screenshot was “Get started with clay.” The difference is a useful reminder to check which words came from the draft."
         },
         {
-          "title": "Record with DevTools open",
-          "body": "Open DevTools, choose the Network tab, tick the Preserve log box and clear the list. Preserve log matters: a page navigation clears the panel by default, so a request fired at load time can vanish before you look. With the log pinned, nothing from this session escapes your view."
+          "title": "Save one measurement",
+          "body": "We marked a rectangle starting at 20, 200, with width 350 and height 64. We chose white lettering over a blue grey background and saved the reading of 3.64:1. The checklist recorded the pixel locations as well as the colors."
         },
         {
-          "title": "Make one edit and export",
-          "body": "Select a heading region, read the contrast measurement, apply the fix and export. Watch the panel the whole time. What you should see: requests only to the site's own static asset hosts, all of type script, stylesheet or font, fetched once at page load. No request appears during selection, measurement or export."
+          "title": "Make an unmistakable edit",
+          "body": "We replaced the draft heading with “Reserve a pottery wheel” and the action with “Choose a time.” This gave us two phrases to look for when we opened the downloaded HTML."
         },
         {
-          "title": "Read the evidence and keep it",
-          "body": "Filter the panel by type fetch or xhr — the request types an upload would use. The list should be empty for the whole session. Take a screenshot of the empty filtered panel with the timestamp visible; that image is the record you can show a client alongside the privacy notice."
+          "title": "Compare the files",
+          "body": "Each width produced the three downloads. We opened the HTML with the browser offline and could read the new heading in both windows. The button label appeared as text in the draft. There was no booking form to submit."
         }
       ]
     },
     {
       "id": "decision-criteria",
-      "title": "Deciding whether this editor is safe for your file",
-      "body": "Not every screenshot needs a verification round. Use these criteria to decide quickly, in increasing order of care:",
-      "items": [
+      "title": "Choose what a reviewer needs",
+      "body": "Before you capture a page, decide what decision the recipient has to make. That decision can often be made with a much smaller amount of information than the original design contains.",
+      "steps": [
         {
-          "title": "Routine public pages",
-          "body": "A screenshot of your own published marketing site or a public competitor page carries nothing confidential. Any editor is fine; use whichever gives the best measurements. The local guarantee is a bonus here, not the deciding factor."
+          "title": "For a copy review",
+          "body": "Replace private names and appointment details with fictitious values of roughly the same length. You can still check where a heading wraps on a phone. Open the exported HTML and read it once from the point of view of someone seeing the project for the first time."
         },
         {
-          "title": "Internal or pre-launch work",
-          "body": "Wireframes, unreleased redesigns, dashboards with real numbers: the file must not reach a server. This editor qualifies by construction, and one DevTools pass as in the worked example turns that claim into evidence you can file."
+          "title": "For a color review",
+          "body": "Crop to the smallest useful region. Retain the actual foreground and background colors, including any image behind the text. Give the region a plain description such as “First booking button” and read the saved entry before sharing."
         },
         {
-          "title": "Client-confidential or regulated material",
-          "body": "Screenshots of medical, financial or legal interfaces. Local processing is necessary but not sufficient — also work on a machine and network your compliance rules approve of, because no web page can protect the environment it runs in. Pair the editor with the client's own confidentiality terms."
+          "title": "For a restricted project",
+          "body": "Check your agreement and the rules for the device you are using. If the design cannot be opened in a browser tool, use the built-in sample to understand the workflow and keep the restricted file in the approved environment."
         }
       ]
     },
     {
       "id": "troubleshooting",
-      "title": "Troubleshooting the verification",
-      "body": "If your DevTools pass shows something unexpected, work through these in order before concluding anything about the editor:",
+      "title": "When the result is hard to interpret",
+      "body": "A failed download or an empty log can have several explanations. Change one condition at a time and keep using the harmless image.",
       "steps": [
         {
-          "title": "Requests appear before you interact",
-          "body": "Requests fired at page load — scripts, fonts, analytics beacons from the site itself — are the site's delivery, not your file travelling. Judge only requests that appear between dropping the file and finishing the export. The browser's Initiator column names what started each one."
+          "title": "The editor will not open offline",
+          "body": "Load the page and wait for the screenshot picker before disconnecting. Refreshing while offline asks the browser to load the page again. Our exercise began with a loaded tab and required no refresh."
         },
         {
-          "title": "An extension is making requests",
-          "body": "Browser extensions run in the same tab and can send their own traffic. If the panel shows requests you cannot attribute, reopen the page in your browser's guest profile or a clean window with extensions disabled, and repeat the check. The editor's behavior is the same either way."
+          "title": "The file name appears to be right, but the image will not open",
+          "body": "For a harmless test, we gave a short text file the name not-an-image.png. The picker accepted the selection, then the editor asked for a readable PNG, JPEG or WebP. Choosing the actual workshop image in the same tab restored the controls while offline. If a picture fails to load, try opening it in a local image viewer. Export a valid copy in a supported format before trying again. Changing the extension alone cannot turn a document into an image."
         },
         {
-          "title": "The export seems to pause on the network",
-          "body": "Blob downloads are built entirely in the tab and handed to the browser's download manager; the Network panel shows nothing for them because no request exists. If the file appears in your downloads folder, it arrived by your disk, not by a wire."
+          "title": "The file links disappeared",
+          "body": "Check the two draft color fields. Entering #12345 in the text color field hid all three links in our test. Entering #203857 restored them. This happened before a download began."
         },
         {
-          "title": "You want a second opinion",
-          "body": "Repeat the check with a different capture method: many systems can trace a process's sockets, and a hardware-level packet capture sees every connection the machine makes. Both should agree with the DevTools result for the editor session."
+          "title": "The log looks empty",
+          "body": "Remove text and resource filters. Check that recording is on and that you are watching the tab containing the editor. An empty filtered list by itself tells you very little about the rest of the session."
+        },
+        {
+          "title": "The old file is still on disk",
+          "body": "Starting over in the editor returns you to the picker. Open your download folder separately and look for the files you saved. Check for duplicate names or numbered copies before handing a file to someone else."
         }
       ]
     },
     {
       "id": "verification-checklist",
-      "title": "The one-minute verification checklist",
-      "body": "Print this once and keep it beside your keyboard. Each line is something you can see directly in the browser, so the whole pass takes under a minute after the first rehearsal:",
-      "items": [
+      "title": "Repeat the check after loading the page",
+      "body": "An offline run is particularly useful when you want to find out whether a connection is required partway through a task. Keep the editor open in the same tab for this comparison.",
+      "steps": [
         {
-          "title": "Drop a probe file first",
-          "body": "Open DevTools → Network, tick Preserve log, clear the panel, then drop a disposable copy of a screenshot. Nothing new should appear in the panel between the drop and the editor's preview."
+          "title": "Prepare the comparison",
+          "body": "Write down the image name and dimensions. Choose a harmless heading and a pair of colors. Save the three files from your first run in a separate folder."
         },
         {
-          "title": "Edit and export once",
-          "body": "Take a measurement, apply an edit, export. The panel still shows no request of type fetch or xhr during this window; a Blob download never appears there at all."
+          "title": "Disconnect before selecting the image",
+          "body": "Return to the file picker. Use the browser network controls to go offline, choose the same image and repeat your edits. Make sure the new heading is visible in the preview."
         },
         {
-          "title": "Save the evidence",
-          "body": "Screenshot the empty filtered panel with the clock visible. That single image, kept with the project folder, is the record a client or an auditor can check without trusting anyone's word."
+          "title": "Open the downloads",
+          "body": "Check the heading and action in the HTML, the ink and fill in the CSS and the region entry in the checklist. In our exercise the draft colors were #203857 and #FFFFFF. All three files could be saved with the connection off."
         },
         {
-          "title": "Repeat after updates",
-          "body": "Re-run the pass whenever the browser or the site ships a new version — the guarantee is about behavior, and behavior is worth re-measuring rather than assuming. The pass costs a minute; the answer is current."
+          "title": "Finish the session",
+          "body": "Return the network setting to its usual state when you finish. Keep your notes with the browser version and the date of the test. A later version of the editor may behave differently."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "What this privacy guarantee does not cover",
-      "body": "Honest scope matters as much as the guarantee. Local processing covers the editor's input and output; it does not make this site a VPN or anonymizer, and it does not apply to other websites you visit. If your screenshot is sensitive enough that even loading this page in a monitored network matters, that is a network question outside any web tool's control. The site's own static delivery, hosting and any site-level analytics are described on the [privacy notice](/privacy/) — the editor's zero-upload behavior is a separate, verifiable fact, and the DevTools walkthrough above is how you confirm it."
+      "title": "Where local copies can remain",
+      "body": "A downloaded file follows the browser and device settings for the folder where you save it. That folder might sync to another device. A shared computer can also show recent filenames to another user. Closing the editor cannot recall an attachment you sent or remove a copy in a shared folder. Check the destination before you choose to save anything. The same caution applies to the original screenshot and to any cropped copies you made for the exercise. If you need a record of a review, a short note giving the measurement, the decision and the date may be enough. Keep the image only when the next person actually needs to see it.\n\nConsider a shared studio laptop used for several classes. A teacher may have signed in to a browser profile that saves downloads in a folder the next instructor can open. In that setting even a filename can disclose the subject of a workshop before the announcement. Use a neutral name and check the destination with a disposable sample before saving your review."
     },
     {
       "id": "sample-recheck",
-      "title": "Recheck the sample before you export",
-      "body": "Check the same input again: Start from one crowded narrow screenshot and make a readable local draft.\n\nIf you export now, re-read this first: Start from one crowded narrow screenshot and make a readable local draft.\n\nA second pass should still show the following: Start from one crowded narrow screenshot and make a readable local draft.\n\nWrite the first result down and compare it with this: Start from one crowded narrow screenshot and make a readable local draft.\n\nCheck the same input again: The draft is not a runnable copy of the original site and does not recover its links or fonts.\n\nIf you export now, re-read this first: The draft is not a runnable copy of the original site and does not recover its links or fonts.\n\nA second pass should still show the following: The draft is not a runnable copy of the original site and does not recover its links or fonts.\n\nWrite the first result down and compare it with this: The draft is not a runnable copy of the original site and does not recover its links or fonts.\n\nCheck the same input again: The privacy page is the evidence that the screenshot stays in the tab, and the legal notice is a separate page.\n\nIf you export now, re-read this first: The privacy page is the evidence that the screenshot stays in the tab, and the legal notice is a separate page.\n\nA second pass should still show the following: The privacy page is the evidence that the screenshot stays in the tab, and the legal notice is a separate page.\n\nWhen this recheck matches, open [the related page](/pricing/) and repeat the same input there."
+      "title": "A final check before sharing",
+      "body": "Imagine sending the workshop result to a colleague who needs to approve the wording. Open the exact attachment you plan to send. Read the heading and sentence, then ask whether the class time and studio number are intended for that colleague. If you chose the checklist, look at the line immediately after “Contrast review.” That is where we found the image name. If the name gives away the project, return to the editor with a neutrally named copy and make a new checklist. When you are ready to repeat the test, [open the editor](/#editor) with a fictional example first."
     }
   ],
   "faq": [
     {
-      "question": "Is my screenshot uploaded?",
-      "answer": "No. It is read from disk, decoded and edited entirely inside the browser tab."
+      "question": "Can I try the editor without a client screenshot?",
+      "answer": "Choose Try a sample or make a fictional event page with a similar layout. Use that image to check the whole process before working with an approved file."
     },
     {
-      "question": "Does any AI model see my screenshot?",
-      "answer": "No model inference runs, remote or local. The measurements are deterministic calculations on the pixels you select, and the edits are yours."
+      "question": "Does the editor read the wording in the image?",
+      "answer": "The editor samples colors from the image. The proposed heading and supporting text start with editable examples. Enter the wording you want to review."
     },
     {
-      "question": "What if my file is corrupt or the wrong format?",
-      "answer": "A specific error appears in the editor, and you can drop in a valid file without losing anything — there was nothing stored to lose."
+      "question": "Does the saved checklist contain the filename?",
+      "answer": "Yes. Open the text file and inspect the line below Contrast review. Rename a working copy of the image before you begin if its original name is sensitive."
     },
     {
-      "question": "Where do my exports go?",
-      "answer": "They are built in the tab and saved by your browser with Blob downloads — straight to your device, no server round-trip."
+      "question": "Does Start over remove my downloads?",
+      "answer": "Start over returns the editor to the file picker. Look in your download folder for the copies you saved and manage them there."
     }
   ]
 }
